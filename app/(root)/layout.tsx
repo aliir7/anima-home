@@ -1,26 +1,18 @@
 import Footer from "@/components/shared/Footer/Footer";
 import Header from "@/components/shared/Header/Header";
+import { PublicMain } from "@/components/shared/Header/PublicShell";
 import { APP_DESCRIPTION } from "@/lib/constants";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  description:
-    `${APP_DESCRIPTION}` ||
-    "انیما هوم؛ طراحی و اجرای تخصصی دکوراسیون داخلی، کمد، کابینت و تی‌وی‌وال با متریال روز و کیفیت بالا.",
-};
+export const metadata: Metadata = { description: APP_DESCRIPTION };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="flex min-h-dvh flex-col pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+    <div className="relative flex min-h-dvh flex-col pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <Header />
-
-      <main className="container mx-auto flex-1 px-4 md:px-6" aria-label="محتوای اصلی">
-        {children}
-      </main>
+      <PublicMain>{children}</PublicMain>
       <Footer />
     </div>
   );

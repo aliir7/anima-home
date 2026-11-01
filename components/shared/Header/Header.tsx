@@ -1,49 +1,65 @@
 import { getCartItemsCount } from "@/lib/actions/cart.actions";
 import { getCurrentSession } from "@/lib/auth/authGuard";
-import UserDropdown from "../Account/UserDropdown";
-import CartBtn from "./CartBtn";
+import { UserRound, ShoppingCart } from "lucide-react";
+import Link from "next/link";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
+import SignOutForm from "../Account/SignOutForm";
 import Logo from "./Logo";
+import BrandMark from "./BrandMark";
 import MobileBottomNav from "./MobileBottomNav";
 import ModeToggle from "./ModeToggle";
 import NavBar from "./NavBar";
-import SignupBtn from "./SignupBtn";
+import { PublicHeaderFrame } from "./PublicShell";
 
-async function Header() {
+const accountClass = "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-black/10 px-4 text-sm font-medium text-[#F3E9D7] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7C38C]";
+
+export default async function Header() {
   const session = await getCurrentSession();
   const cartItemsNumber = await getCartItemsCount(session);
-  const accountHref = !session?.user ? "/sign-in" : session.user.role === "admin" ? "/admin" : "/my-account";
+  const admin = session?.user?.role === "admin";
+  const accountHref = !session?.user ? "/sign-in" : admin ? "/admin" : "/my-account";
+
   return (
     <>
-    <header className="bg-primary dark:bg-muted w-full border-b text-white shadow-sm">
-      <div className="wrapper flex-between gap-3 py-3 md:py-4">
-        <div className="flex-start gap-2 md:gap-5 lg:gap-8">
-          <Logo />
-
-          <div className="hidden md:flex">
+      <PublicHeaderFrame>
+        <div className="mx-auto flex min-h-[68px] w-full max-w-[1920px] items-center justify-between gap-3 px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-4 md:gap-y-0 md:px-6 md:py-3 lg:min-h-[86px] xl:px-10 2xl:px-14">
+          <div className="md:hidden"><Logo /></div>
+          <div className="hidden md:col-span-3 md:col-start-1 md:row-start-2 md:block lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:justify-self-start">
             <NavBar />
           </div>
-        </div>
-        <div className="flex items-center justify-end gap-2 md:gap-3">
-          <ModeToggle />
-          <CartBtn cartItemsNumber={cartItemsNumber} />
-          <div className="hidden md:block">
-          {session?.user ? (
-            <UserDropdown
-              user={{
-                ...session.user,
-                role: session.user.role as "admin" | "user",
-              }}
-            />
-          ) : (
-            <SignupBtn />
-          )}
+          <Link href="/" aria-label="آنیماهوم، صفحه اصلی" className="hidden flex-col items-center gap-0.5 text-[#F3E9D7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E7C38C] md:col-start-2 md:row-start-1 md:flex">
+            <BrandMark className="h-7 w-10 text-[#E7D1A8]" />
+            <span dir="ltr" className="whitespace-nowrap text-xs font-medium tracking-[0.3em] xl:text-sm">ANIMA HOME</span>
+          </Link>
+          <div className="flex items-center justify-end gap-2 md:col-start-3 md:row-start-1 md:justify-self-end">
+            <ModeToggle className="bg-black/15 text-[#F3E9D7] hover:bg-white/10 hover:text-white dark:hover:bg-white/10" />
+            <Link href="/shop/cart" aria-label={`سبد خرید، ${cartItemsNumber} کالا`} className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-black/15 text-[#F3E9D7] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7C38C]">
+              <ShoppingCart aria-hidden="true" className="size-6" strokeWidth={1.7} />
+              {cartItemsNumber > 0 && <span className="absolute -start-0.5 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#EFE2C8] px-1 text-[11px] font-semibold leading-none text-[#302D21]">{cartItemsNumber.toLocaleString("fa-IR")}</span>}
+            </Link>
+            <div className="hidden md:block">
+              {session?.user ? (
+                <DropdownMenu dir="rtl">
+                  <DropdownMenuTrigger asChild>
+                    <button type="button" className={accountClass}>
+                      <UserRound aria-hidden="true" size={19} /> حساب من
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-52">
+                    <DropdownMenuItem asChild><Link href={accountHref}>{admin ? "پنل مدیریت" : "حساب کاربری"}</Link></DropdownMenuItem>
+                    {!admin && <DropdownMenuItem asChild><Link href="/my-account/orders">سفارش‌ها</Link></DropdownMenuItem>}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild><SignOutForm className="w-full" /></DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Link href="/sign-in" className={accountClass}><UserRound aria-hidden="true" size={19} /> حساب من</Link>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </header>
-    <MobileBottomNav accountHref={accountHref} />
+      </PublicHeaderFrame>
+      <MobileBottomNav accountHref={accountHref} />
     </>
   );
 }
-
-export default Header;
