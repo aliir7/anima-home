@@ -1,69 +1,69 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { plans } from "@/lib/constants";
+import { Check, ChevronsLeftRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { useId, useState } from "react";
+import RenovationComparison from "./RenovationComparison";
 
-function CabinetOfferSection() {
+export default function CabinetOfferSection() {
+  const plan = plans[0];
+  if (!plan) return null;
+
   return (
-    <section className="mx-auto max-w-4xl px-2 py-8 md:px-6 md:py-12">
-      <div className={`mx-auto grid grid-cols-1 items-stretch gap-5 ${plans.length === 1 ? "max-w-xl" : "md:grid-cols-2"}`}>
-        {plans.map((plan, i) => (
-          <div
-            key={i}
-            className={`bg-card text-card-foreground relative flex flex-col rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md md:p-8 dark:border-neutral-800 ${
-              plan.popular
-                ? "border-primary ring-primary/20 ring-1"
-                : "border-muted"
-            }`}
-          >
-            {/* {plan.popular && (
-              <span className="bg-primary absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold text-white dark:bg-neutral-950">
-                {/* محبوب‌ترین */}
-            {/* </span> */}
-
-            <h3 className="mb-6 text-center text-lg font-bold md:mb-3 md:text-xl">
-              {plan.title}
-            </h3>
-            <p className="text-muted-foreground mb-8 text-center text-xs md:text-sm dark:text-neutral-300">
-              {plan.description}
-            </p>
-            {/* {plans.price && (
-              <p className="text-primary mb-6 text-center text-2xl font-bold">
-                {plan.price}
-              </p>
-            )} */}
-
-            <ul className="mb-10 flex-1 space-y-2 text-xs md:text-sm">
-              {plan.features.map((feature, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-green-500" />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <Button
-              asChild
-              className={`w-full min-h-11 rounded-full py-2 text-xs md:text-sm dark:bg-neutral-950 dark:hover:bg-neutral-700 ${
-                plan.popular ? "bg-primary text-white" : "bg-muted text-foreground"
-              }`}
-            >
-              <Link
-                target="_blank"
-                href="https://ble.ir/AnimaHome"
-                rel="noopener noreferrer"
-                aria-label="دریافت مشاوره در بله"
+    <section
+      aria-labelledby="cabinet-renovation-title"
+      className="mx-auto max-w-6xl px-2 py-8 md:px-6 md:py-12"
+    >
+      <div className="mx-auto mb-7 max-w-2xl space-y-3 text-center md:mb-10">
+        <p className="text-primary dark:text-primaryDark text-sm font-medium">
+          {plan.title}
+        </p>
+        <h2
+          id="cabinet-renovation-title"
+          className="text-2xl leading-relaxed font-bold md:text-3xl"
+        >
+          آشپزخانه قدیمی، ظاهری تازه
+        </h2>
+        <p className="text-muted-foreground text-sm leading-7 md:text-base">
+          بدون تعویض کامل کابینت، آشپزخانه‌تان را زیباتر و کاربردی‌تر کنید.
+        </p>
+      </div>
+      <div className="bg-card text-card-foreground grid items-center gap-6 rounded-2xl border p-3 md:gap-8 md:p-6 lg:grid-cols-[1.1fr_1fr]">
+        <RenovationComparison />
+        <div className="space-y-5 px-2 pb-3 md:px-3 md:pb-0">
+          <p className="text-muted-foreground text-sm leading-8 md:text-base">
+            {plan.description}
+          </p>
+          <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            {plan.features.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-start gap-2 text-sm leading-6"
               >
-                دریافت مشاوره
-              </Link>
-            </Button>
-          </div>
-        ))}
+                <span className="bg-primary/10 text-primary dark:text-primaryDark mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full">
+                  <Check aria-hidden="true" className="size-4" />
+                </span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <Button
+            asChild
+            className="min-h-11 w-full rounded-full font-medium md:w-auto md:px-8"
+          >
+            <Link
+              href="https://ble.ir/AnimaHome"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              مشاوره نوسازی کابینت
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );
 }
-
-export default CabinetOfferSection;
