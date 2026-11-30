@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/pagination";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
+import { projectListPath } from "@/lib/utils/projectSeo";
 
 type PaginationControlsProps = {
   totalPages: number;
@@ -32,14 +33,17 @@ function PaginationControls({
   // محاسبه شماره صفحه فعلی (در صورتی که currentPage پاس داده نشود، از URL می‌خواند)
   const page = currentPage || Number(searchParams.get(urlParamName)) || 1;
 
+  const crawlable = basePath === "/projects" && !onPageChange;
+
   // تابع ایجاد URL جدید با حفظ سایر پارامترها (مثل query)
   const createPageUrl = useCallback(
     (pageNumber: number) => {
+      if (crawlable) return projectListPath(pageNumber, searchParams.get("category") ?? "");
       const params = new URLSearchParams(searchParams.toString());
       params.set(urlParamName, pageNumber.toString());
       return `${basePath || "?"}?${params.toString()}`;
     },
-    [searchParams, basePath, urlParamName],
+    [searchParams, basePath, urlParamName, crawlable],
   );
 
   const handlePageChange = (newPage: number) => {
@@ -79,7 +83,9 @@ function PaginationControls({
         {/* دکمه قبلی */}
         <PaginationItem>
           <PaginationPrevious
-            onClick={() => handlePageChange(page - 1)}
+            href={crawlable && page > 1 ? createPageUrl(page - 1) : undefined}
+            aria-disabled={page === 1}
+            onClick={crawlable ? undefined : () => handlePageChange(page - 1)}
             className={`${
               page === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"
             } rounded-full`}
@@ -91,7 +97,8 @@ function PaginationControls({
           <>
             <PaginationItem>
               <PaginationLink
-                onClick={() => handlePageChange(1)}
+                href={crawlable ? createPageUrl(1) : undefined}
+                onClick={crawlable ? undefined : () => handlePageChange(1)}
                 className="cursor-pointer rounded-full"
               >
                 1
@@ -110,7 +117,8 @@ function PaginationControls({
             <PaginationItem key={p}>
               <PaginationLink
                 isActive={isActive}
-                onClick={() => handlePageChange(p)}
+                href={crawlable ? createPageUrl(p) : undefined}
+                onClick={crawlable ? undefined : () => handlePageChange(p)}
                 className={`cursor-pointer rounded-full transition-colors ${
                   isActive
                     ? "bg-primary hover:bg-primary/90 text-white dark:bg-neutral-900 dark:hover:bg-neutral-700"
@@ -131,7 +139,8 @@ function PaginationControls({
             )}
             <PaginationItem>
               <PaginationLink
-                onClick={() => handlePageChange(totalPages)}
+                href={crawlable ? createPageUrl(totalPages) : undefined}
+                onClick={crawlable ? undefined : () => handlePageChange(totalPages)}
                 className="cursor-pointer rounded-full"
               >
                 {totalPages}
@@ -143,7 +152,9 @@ function PaginationControls({
         {/* دکمه بعدی */}
         <PaginationItem>
           <PaginationNext
-            onClick={() => handlePageChange(page + 1)}
+            href={crawlable && page < totalPages ? createPageUrl(page + 1) : undefined}
+            aria-disabled={page === totalPages}
+            onClick={crawlable ? undefined : () => handlePageChange(page + 1)}
             className={`${
               page === totalPages
                 ? "pointer-events-none opacity-50"

@@ -4,7 +4,6 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,7 +52,7 @@ function ItemCard({
 
       <div className="flex flex-1 flex-col justify-between">
         <CardContent className="space-y-2 px-5 py-5 text-right">
-          <CardTitle className="text-lg leading-7"><Link href={href} className="hover:text-primary">{title}</Link></CardTitle>
+          <h2 className="text-lg leading-7 font-semibold"><Link href={href} className="hover:text-primary">{title}</Link></h2>
 
           {description && showDescription && (
             <p className="text-muted-foreground line-clamp-3 text-sm leading-7">

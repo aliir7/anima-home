@@ -11,7 +11,7 @@ type ImageGalleryProps = {
   title?: string;
 };
 
-function ImageGallery({ images }: ImageGalleryProps) {
+function ImageGallery({ images, title }: ImageGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const selectedImage = selectedIndex !== null ? images[selectedIndex] : null;
 
@@ -50,10 +50,10 @@ function ImageGallery({ images }: ImageGalleryProps) {
           >
             <Image
               src={getStorageUrl(img)}
-              alt={`تصویر ${idx + 1}`}
+              alt={title ? `${title} - تصویر ${idx + 1}` : `تصویر ${idx + 1}`}
               width={500}
               height={500}
-              priority={true}
+              priority={idx === 0}
               unoptimized={true}
               className="h-48 w-full object-cover"
             />
@@ -93,7 +93,7 @@ function ImageGallery({ images }: ImageGalleryProps) {
               <TransformComponent>
                 <Image
                   src={getStorageUrl(selectedImage)}
-                  alt="پیش‌نمایش"
+                  alt={title ? `${title} - نمای بزرگ تصویر ${(selectedIndex ?? 0) + 1}` : "پیش‌نمایش"}
                   width={1200}
                   height={800}
                   loading="eager"

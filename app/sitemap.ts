@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { db } from "@/db";
 import { products, projects } from "@/db/schema";
 import { sanitizeUrl } from "@/lib/utils/urlUtils";
+import { absoluteProjectUrl, projectPath } from "@/lib/utils/projectSeo";
 
 // Revalidate sitemap every 24 hours (ISR)
 export const revalidate = 86400;
@@ -27,8 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: sanitizeUrl(`${baseUrl}/projects`),
-      lastModified: new Date(),
+      url: absoluteProjectUrl("/projects"),
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -94,9 +94,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     // dynamic projects
-    ...allProjects.map((p) => ({
-      url: sanitizeUrl(`${baseUrl}/projects/${p.seoSlug}`),
-      lastModified: new Date(),
+    ...allProjects.filter((p) => Boolean(p.seoSlug?.trim())).map((p) => ({
+      url: absoluteProjectUrl(projectPath(p.seoSlug)),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
