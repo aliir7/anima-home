@@ -46,12 +46,6 @@ function SchemaScript() {
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "پروژه‌های آنیما هوم",
-      url: "https://anima-home.ir/projects",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
       name: "متریال‌های آنیما هوم",
       url: "https://anima-home.ir/materials",
     },

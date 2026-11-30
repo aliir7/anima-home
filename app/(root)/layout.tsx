@@ -18,7 +18,7 @@ export default function RootLayout({
     <div className="flex min-h-screen flex-col">
       <Header />
 
-      <main className="container mx-auto px-4" aria-label="محتوای اصلی">
+      <main className="container mx-auto flex-1 px-4 sm:px-6" aria-label="محتوای اصلی">
         {children}
       </main>
       <Footer />

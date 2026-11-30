@@ -4,7 +4,6 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,9 +35,9 @@ function ItemCard({
   const imageSrc = getStorageUrl(firstImage);
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden transition-shadow hover:shadow-xl">
-      <CardHeader className="px-4">
-        <div className="relative h-48 w-full">
+    <Card className="group flex h-full flex-col gap-0 overflow-hidden rounded-2xl py-0 shadow-sm transition-shadow hover:shadow-md focus-within:shadow-md">
+      <CardHeader className="gap-0 px-0">
+        <Link href={href} aria-label={`مشاهده ${title}`} className="relative block aspect-4/3 w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
           <Image
             src={imageSrc}
             alt={title}
@@ -46,24 +45,24 @@ function ItemCard({
             priority={priority}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             unoptimized={true}
-            className="rounded-lg object-cover"
+            className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.03]"
           />
-        </div>
+        </Link>
       </CardHeader>
 
       <div className="flex flex-1 flex-col justify-between">
-        <CardContent className="space-y-2 px-8 py-4 text-right">
-          <CardTitle className="mt-1 mb-2 text-lg">{title}</CardTitle>
+        <CardContent className="space-y-2 px-5 py-5 text-right">
+          <h2 className="text-lg leading-7 font-semibold"><Link href={href} className="hover:text-primary">{title}</Link></h2>
 
           {description && showDescription && (
-            <p className="text-muted-foreground mt-2 mb-4 line-clamp-2 text-sm leading-6">
+            <p className="text-muted-foreground line-clamp-3 text-sm leading-7">
               {description}
             </p>
           )}
         </CardContent>
 
-        <CardFooter className="mt-auto px-4 pt-0 pb-6">
-          <Button asChild className="w-full rounded-full">
+        <CardFooter className="mt-auto px-5 pt-0 pb-5">
+          <Button asChild className="w-full min-h-11 rounded-full">
             <Link href={href}>{buttonText}</Link>
           </Button>
         </CardFooter>

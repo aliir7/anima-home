@@ -12,7 +12,7 @@ function Logo() {
         className="hidden md:flex"
       /> */}
       <Link href="/" className="cursor-pointer">
-        <h1 className="text-xl font-bold">آنیماهوم</h1>
+        <span className="text-xl font-bold whitespace-nowrap">آنیماهوم</span>
       </Link>
     </div>
   );

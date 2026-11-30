@@ -1,32 +1,33 @@
 import Image from "next/image";
+import Link from "next/link";
 
 function HeroSection() {
   return (
-    <section className="bg-background text-foreground dark:bg-muted relative w-full overflow-hidden rounded-lg">
-      {/* تصویر */}
+    <section className="relative isolate flex min-h-88 w-full items-end overflow-hidden rounded-2xl bg-neutral-900 sm:min-h-112 lg:min-h-128">
       <Image
         src="/images/hero.webp"
-        alt="hero-image"
-        width={1200}
-        height={600}
-        sizes="100vw"
-        priority={true}
+        alt=""
+        fill
+        sizes="(max-width: 1280px) 100vw, 1280px"
+        priority
         fetchPriority="high"
-        className="h-auto w-full"
+        className="object-cover object-center"
       />
-
-      {/* لایه تیره */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent" />
-
-      {/* متن روی تصویر */}
-      <div className="absolute inset-0 top-3/4 bottom-1/3 flex items-center justify-center md:top-1/2 md:bottom-1/3">
-        <div className="relative z-20 max-w-xl px-4 text-center">
-          <h2 className="text-md font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] md:text-4xl">
-            آنیما هوم یعنی، خانه‌ای با روح
-          </h2>
-          <p className="mt-2 text-xs text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] md:mt-4 md:text-lg">
-            سادگی، زیبایی و حس خوب
-          </p>
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-transparent" />
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 pt-24 pb-8 text-center sm:px-10 sm:pb-12">
+        <h1 className="text-2xl leading-relaxed font-bold text-white sm:text-4xl lg:text-5xl">
+          آنیما هوم یعنی، خانه‌ای با روح
+        </h1>
+        <p className="mt-3 text-sm leading-7 text-white/90 sm:text-lg">
+          سادگی، زیبایی و حس خوب
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link href="/projects" className="bg-white text-neutral-900 inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            مشاهده نمونه‌کارها
+          </Link>
+          <Link href="/contact" className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/70 bg-black/25 px-6 text-sm font-semibold text-white transition-colors hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            دریافت مشاوره
+          </Link>
         </div>
       </div>
     </section>

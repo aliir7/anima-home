@@ -42,8 +42,9 @@ export default function FilterDropdown({
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
+          aria-label={`${title}: ${selectedLabel ?? placeholder}`}
           className={cn(
-            "justify-between gap-2 rounded-full font-normal dark:text-neutral-50",
+            "min-h-11 justify-between gap-2 rounded-full font-normal dark:text-neutral-50",
             className,
           )}
         >

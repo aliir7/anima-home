@@ -40,7 +40,7 @@ export default function ShopContent({
   }));
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 sm:space-y-10">
       <ShopHeader />
 
       {/* Toolbar */}
@@ -81,7 +81,7 @@ export default function ShopContent({
 
       {/* Grid */}
       {items.length > 0 ? (
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {items.map((item, index) => (
             <ProductCard
               key={item.id}
@@ -92,7 +92,7 @@ export default function ShopContent({
           ))}
         </div>
       ) : (
-        <div className="bg-muted/40 flex min-h-100 flex-col items-center justify-center rounded-full border border-dashed text-center">
+        <div className="bg-muted/40 flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed p-6 text-center">
           <h3 className="text-xl font-bold tracking-tight">محصولی یافت نشد</h3>
           <p className="text-muted-foreground mt-1 text-sm">
             {currentQuery

@@ -7,14 +7,14 @@ import Link from "next/link";
 
 function CabinetOfferSection() {
   return (
-    <section className="mx-auto mt-10 max-w-2xl px-6 py-12">
-      <div className="mx-auto flex items-center justify-center gap-8">
+    <section className="mx-auto max-w-4xl px-2 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2">
         {plans.map((plan, i) => (
           <div
             key={i}
-            className={`relative flex flex-col rounded-3xl border bg-white p-8 shadow-md transition hover:shadow-xl dark:border-neutral-800 ${
+            className={`bg-card text-card-foreground relative flex flex-col rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8 dark:border-neutral-800 ${
               plan.popular
-                ? "border-primary ring-primary shadow-lg ring-2"
+                ? "border-primary ring-primary/20 ring-1"
                 : "border-muted"
             }`}
           >
@@ -26,7 +26,7 @@ function CabinetOfferSection() {
             <h3 className="mb-6 text-center text-lg font-bold md:mb-3 md:text-xl">
               {plan.title}
             </h3>
-            <p className="text-muted-foreground mb-8 text-center text-xs md:text-sm dark:text-neutral-500">
+            <p className="text-muted-foreground mb-8 text-center text-xs md:text-sm dark:text-neutral-300">
               {plan.description}
             </p>
             {/* {plans.price && (
@@ -46,14 +46,15 @@ function CabinetOfferSection() {
 
             <Button
               asChild
-              className={`w-full rounded-full py-2 text-xs md:text-sm dark:bg-neutral-950 dark:hover:bg-neutral-700 ${
-                plan.popular ? "bg-primary text-white" : "bg-muted"
+              className={`w-full min-h-11 rounded-full py-2 text-xs md:text-sm dark:bg-neutral-950 dark:hover:bg-neutral-700 ${
+                plan.popular ? "bg-primary text-white" : "bg-muted text-foreground"
               }`}
             >
               <Link
                 target="_blank"
                 href="https://ble.ir/AnimaHome"
-                aria-label="Whatsapp"
+                rel="noopener noreferrer"
+                aria-label="دریافت مشاوره در بله"
               >
                 دریافت مشاوره
               </Link>
