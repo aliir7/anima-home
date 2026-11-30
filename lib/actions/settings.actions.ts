@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import { ActionResult } from "@/types";
@@ -29,6 +30,9 @@ const DEFAULT_SETTINGS = {
 
 // خواندن تنظیمات سایت — عمومی است (فوتر/صفحه‌ی تماس همه از این استفاده می‌کنند)
 export const getSiteSettings = cache(async () => {
+  // Settings are runtime data; do not open database connections during prerender.
+  // Keep the dynamic-render boundary outside the fallback catch.
+  await connection();
   try {
     const row = await db.query.siteSettings.findFirst();
     return row ?? DEFAULT_SETTINGS;
