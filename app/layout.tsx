@@ -11,7 +11,7 @@ import SchemaScript from "@/components/shared/SchemaScript";
 
 const dastkhat = localFont({
   src: "./fonts/Dastkhat-Variable.woff2",
-  weight: "100 900",
+  weight: "400 700",
   variable: "--font-dastkhat",
   display: "swap",
   preload: true,
@@ -84,7 +84,7 @@ export default function RootLayout({
       <head>
         <SchemaScript />
       </head>
-      <body className="font-sans scroll-smooth">
+      <body className="font-sans font-normal scroll-smooth">
         <TooltipProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             {children}
