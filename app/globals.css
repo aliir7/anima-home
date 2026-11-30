@@ -112,10 +112,11 @@ html {
 body {
   background: var(--color-background);
   color: var(--color-foreground);
-  font-family: "Vazir", Helvetica, sans-serif;
+  font-family: var(--font-dastkhat), Arial, sans-serif;
 }
 
 @theme inline {
+  --font-sans: var(--font-dastkhat), Arial, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
