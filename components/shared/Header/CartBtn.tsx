@@ -11,10 +11,10 @@ function CartBtn({ cartItemsNumber }: { cartItemsNumber: number }) {
         asChild
         size="icon"
         variant="ghost"
-        className="relative bg-transparent transition-all"
+        className="relative min-h-11 min-w-11 bg-transparent transition-colors"
       >
-        <Link href="/shop/cart">
-          <ShoppingBag className="h-6 w-6" aria-label="shopping-bag-icon" />
+        <Link href="/shop/cart" aria-label={`سبد خرید، ${cartItemsNumber} کالا`}>
+          <ShoppingBag className="h-6 w-6" aria-hidden="true" />
 
           {/* Badge */}
           <Activity mode={cartItemsNumber > 0 ? "visible" : "hidden"}>

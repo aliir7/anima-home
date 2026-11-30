@@ -19,13 +19,6 @@ function ProjectContent({
   currentPage,
   totalPages,
 }: ProjectContentProps) {
-  if (categories.length === 0 || projects.length === 0) {
-    return (
-      <p className="wrapper text-destructive space-y-6 py-6 text-xl font-bold">
-        فعلا پروژه ای موجود نیست
-      </p>
-    );
-  }
   return (
     <section className="wrapper space-y-6 py-8">
       <BreadcrumbSection
@@ -34,7 +27,10 @@ function ProjectContent({
           { label: "پروژه‌ها", href: "/projects" },
         ]}
       />
-      <h2 className="mt-2 text-xl font-bold">پروژه‌های آنیماهوم</h2>
+      <div className="space-y-2">
+        <h1 className="text-2xl font-bold sm:text-3xl">پروژه‌های آنیماهوم</h1>
+        <p className="text-muted-foreground text-sm leading-7">نمونه‌هایی از طراحی و اجرای دکوراسیون داخلی توسط تیم آنیماهوم</p>
+      </div>
 
       <ClientWrapper
         categories={categories}

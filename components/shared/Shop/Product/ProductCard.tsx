@@ -2,7 +2,6 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import Rating from "@/components/ui/Rating";
 import formatPrice from "@/lib/utils/formatPrice";
 import { getSafeImageSrc } from "@/lib/utils/urlUtils";
 import type { ProductWithRelations } from "@/types"; // مسیر را مطابق پروژه خودت نگه دار
@@ -31,7 +30,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
   const isOutOfStock = firstVariant.stock === 0;
 
   return (
-    <Card className="group bg-background flex h-full min-h-130 flex-col overflow-hidden rounded-3xl border shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+    <Card className="group bg-card flex h-full flex-col gap-0 overflow-hidden rounded-2xl border py-0 shadow-sm transition-shadow duration-300 hover:shadow-md focus-within:shadow-md">
       {/* Image */}
       <Link
         href={href}
@@ -49,7 +48,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
             (max-width: 1024px) 50vw,
             33vw
           "
-          className="object-contain object-center p-3 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="object-contain object-center p-3 transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
         />
 
         {/* Category */}
@@ -67,25 +66,22 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         )}
       </Link>
 
-      <CardContent className="flex flex-1 flex-col p-5">
+      <CardContent className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
         {/* Title + Rating */}
         <div className="flex items-start gap-3">
           <Link href={href} className="min-w-0 flex-1">
-            <h3 className="group-hover:text-primary line-clamp-2 min-h-11 text-lg leading-5 font-bold transition-colors sm:leading-6 md:text-sm">
+            <h3 className="group-hover:text-primary line-clamp-2 text-base leading-7 font-bold transition-colors">
               {product.title}
             </h3>
           </Link>
 
-          <div className="flex shrink-0 items-center gap-1">
-            <Rating rate={5} size={14} />
-          </div>
         </div>
 
         {/* Variant */}
 
         {/* Description */}
-        <div className="mt-2 h-10">
-          {product.description && (
+        <div className="min-h-10">
+          {product.shortDescription && (
             <p className="text-muted-foreground line-clamp-2 text-sm leading-5">
               {product.shortDescription}
             </p>
@@ -93,12 +89,12 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         </div>
 
         {/* Divider */}
-        <div className="my-5 border-t" />
+        <div className="my-1 border-t" />
 
         {/* Bottom */}
-        <div className="mt-auto flex items-center gap-3">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
           {/* Price */}
-          <div className="min-w-0 flex-1 overflow-hidden">
+          <div className="min-w-0 flex-1 basis-24">
             {isOutOfStock ? (
               <span className="block text-xs font-semibold whitespace-nowrap text-red-500 lg:text-sm">
                 تماس بگیرید
@@ -131,7 +127,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
           {/* Button */}
           <Link
             href={href}
-            className="bg-primary text-primary-foreground flex h-11 shrink-0 items-center justify-center rounded-full px-5 text-sm font-medium whitespace-nowrap transition-all duration-300 group-hover:shadow-md hover:opacity-90 sm:px-6"
+            className="bg-primary text-primary-foreground flex h-11 shrink-0 items-center justify-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors hover:opacity-90"
           >
             مشاهده محصول
           </Link>

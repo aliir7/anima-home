@@ -105,11 +105,11 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
       />
 
       <div className="space-y-6 text-right">
-        <h2 className="text-primary pt-2 text-2xl font-bold md:text-3xl dark:text-neutral-900">
+        <h1 className="text-primary pt-2 text-2xl leading-relaxed font-bold md:text-3xl">
           {project.title}
-        </h2>
+        </h1>
 
-        <p className="text-muted-foreground leading-relaxed">
+        <p className="text-muted-foreground max-w-4xl whitespace-pre-line leading-8">
           {project.description}
         </p>
       </div>

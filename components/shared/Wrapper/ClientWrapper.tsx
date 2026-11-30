@@ -14,10 +14,6 @@ type ClientWrapperProps = {
   basePath: string;
   items: ProjectWithCategory[];
 };
-const SORT_OPTIONS = [
-  { label: "جدیدترین", value: "latest" },
-  { label: "قدیمی‌ترین", value: "oldest" },
-];
 
 function ClientWrapper({
   categories,
@@ -26,7 +22,7 @@ function ClientWrapper({
   basePath,
   items,
 }: ClientWrapperProps) {
-  const { currentCategory, currentSort, setFilter } = useDataFilters();
+  const { currentCategory, setFilter } = useDataFilters();
 
   const categoryOptions = categories.map((c) => ({
     label: c.name,
@@ -35,7 +31,7 @@ function ClientWrapper({
 
   return (
     <>
-      <div className="flex flex-col justify-between gap-4 rounded-full px-4 py-6 md:flex-row md:items-center dark:bg-neutral-950">
+      <div className="bg-card flex flex-col justify-between gap-3 rounded-2xl border px-4 py-4 shadow-sm md:flex-row md:items-center">
         <div className="flex gap-3">
           {/* استفاده مجدد برای دسته‌بندی پروژه‌ها */}
           <FilterDropdown
@@ -46,8 +42,9 @@ function ClientWrapper({
             onChange={(val) => setFilter("category", val)}
           />
         </div>
-      </div>{" "}
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      </div>
+      {items.length > 0 ? (
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {items.map((item, index) => (
           <ItemCard
             key={item.id}
@@ -61,11 +58,18 @@ function ClientWrapper({
           />
         ))}
       </div>
-      <PaginationControls
+      ) : (
+        <div className="bg-muted/40 flex min-h-56 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed p-6 text-center">
+          <p className="font-semibold">پروژه‌ای یافت نشد</p>
+          <p className="text-muted-foreground text-sm">دسته‌بندی دیگری را انتخاب کنید.</p>
+          {currentCategory && <button type="button" className="text-primary min-h-11 cursor-pointer underline underline-offset-4" onClick={() => setFilter("category", null)}>نمایش همه پروژه‌ها</button>}
+        </div>
+      )}
+      {totalPages > 1 && <PaginationControls
         totalPages={totalPages}
         currentPage={currentPage}
         basePath={basePath}
-      />
+      />}
     </>
   );
 }

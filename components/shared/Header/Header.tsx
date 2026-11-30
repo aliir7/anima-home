@@ -12,9 +12,9 @@ async function Header() {
   const session = await getCurrentSession();
   const cartItemsNumber = await getCartItemsCount(session);
   return (
-    <header className="bg-primary dark:bg-muted w-full border-b text-white shadow-md">
-      <div className="wrapper flex-between">
-        <div className="flex-start gap-2 md:gap-8">
+    <header className="bg-primary dark:bg-muted w-full border-b text-white shadow-sm">
+      <div className="wrapper flex-between gap-3 py-3 md:py-4">
+        <div className="flex-start gap-2 md:gap-5 lg:gap-8">
           <div className="md:hidden">
             <MobileNav session={session} />
           </div>
@@ -25,7 +25,10 @@ async function Header() {
             <NavBar />
           </div>
         </div>
-        <div className="hidden items-center justify-end gap-4 md:flex">
+        <div className="md:hidden">
+          <CartBtn cartItemsNumber={cartItemsNumber} />
+        </div>
+        <div className="hidden items-center justify-end gap-3 md:flex">
           <ModeToggle />
           <CartBtn cartItemsNumber={cartItemsNumber} />
           {session?.user ? (
