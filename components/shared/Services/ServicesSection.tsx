@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 
 function ServicesSection() {
   return (
-    <section className="bg-muted/60 rounded-2xl px-3 py-8 sm:px-6 sm:py-12 dark:bg-[#1a1a1a]">
+    <section className="bg-muted/60 rounded-2xl px-3 py-8 md:px-6 md:py-12 dark:bg-[#1a1a1a]">
       <div className="wrapper text-center">
-        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 md:gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (

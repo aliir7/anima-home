@@ -19,7 +19,7 @@ function ServiceItem({
   Icon,
 }: ServiceItemProps) {
   return (
-    <div className="group bg-card border-border hover:border-primary/50 focus-within:border-primary/50 flex h-full flex-col justify-between rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md sm:p-7">
+    <div className="group bg-card border-border hover:border-primary/50 focus-within:border-primary/50 flex h-full flex-col justify-between rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md md:p-7">
       <div>
         <div className="mb-4 flex justify-center">
           <div className="bg-primary/10 text-primary group-hover:bg-primary group-active:bg-primary rounded-full p-3 transition group-hover:text-white group-active:text-white">

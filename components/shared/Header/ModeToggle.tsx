@@ -6,23 +6,23 @@ import { Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 function ModeToggle({ className }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  if (!mounted) return null;
+  if (!mounted) return <span aria-hidden="true" className="size-11 shrink-0" />;
 
   return (
     <Button
       aria-label="تغییر تم"
-      className={`rounded-full p-2 transition focus-visible:ring-0 focus-visible:ring-offset-0 ${className}`}
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className={`size-11 shrink-0 rounded-full p-2 transition-colors ${className ?? ""}`}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       variant="ghost"
     >
-      {theme === "dark" ? (
+      {resolvedTheme === "dark" ? (
         <Sun className="h-5 w-5" />
       ) : (
         <Moon className="h-5 w-5" />

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 function HeroSection() {
   return (
-    <section className="relative isolate flex min-h-88 w-full items-end overflow-hidden rounded-2xl bg-neutral-900 sm:min-h-112 lg:min-h-128">
+    <section className="relative isolate flex min-h-88 w-full items-end overflow-hidden rounded-2xl bg-neutral-900 md:min-h-112 lg:min-h-128">
       <Image
         src="/images/hero.webp"
         alt=""
@@ -14,11 +14,11 @@ function HeroSection() {
         className="object-cover object-center"
       />
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-transparent" />
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 pt-24 pb-8 text-center sm:px-10 sm:pb-12">
-        <h1 className="text-2xl leading-relaxed font-bold text-white sm:text-4xl lg:text-5xl">
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 pt-24 pb-8 text-center md:px-10 md:pb-12">
+        <h1 className="text-2xl leading-relaxed font-bold text-white md:text-4xl lg:text-5xl">
           آنیما هوم یعنی، خانه‌ای با روح
         </h1>
-        <p className="mt-3 text-sm leading-7 text-white/90 sm:text-lg">
+        <p className="mt-3 text-sm leading-7 text-white/90 md:text-lg">
           سادگی، زیبایی و حس خوب
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

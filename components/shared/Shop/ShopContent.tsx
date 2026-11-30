@@ -40,7 +40,7 @@ export default function ShopContent({
   }));
 
   return (
-    <div className="space-y-8 sm:space-y-10">
+    <div className="space-y-8 md:space-y-10">
       <ShopHeader />
 
       {/* Toolbar */}

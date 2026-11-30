@@ -66,7 +66,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         )}
       </Link>
 
-      <CardContent className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+      <CardContent className="flex flex-1 flex-col gap-3 p-4 md:p-5">
         {/* Title + Rating */}
         <div className="flex items-start gap-3">
           <Link href={href} className="min-w-0 flex-1">
