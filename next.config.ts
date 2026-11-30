@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 // دامنه‌های واقعی که این پروژه ازشون عکس/فایل لود می‌کنه — دقیقاً همون‌هایی
 // که در images.remotePatterns پایین‌تر هم تعریف شدن
@@ -44,6 +45,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: path.resolve(__dirname),
+  },
   productionBrowserSourceMaps: true,
   poweredByHeader: false,
   async headers() {
