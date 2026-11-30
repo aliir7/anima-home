@@ -15,10 +15,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col pb-[calc(6rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <Header />
 
-      <main className="container mx-auto flex-1 px-4 sm:px-6" aria-label="محتوای اصلی">
+      <main className="container mx-auto flex-1 px-4 md:px-6" aria-label="محتوای اصلی">
         {children}
       </main>
       <Footer />

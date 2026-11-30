@@ -7,12 +7,12 @@ import Link from "next/link";
 
 function CabinetOfferSection() {
   return (
-    <section className="mx-auto max-w-4xl px-2 py-8 sm:px-6 sm:py-12">
-      <div className="mx-auto grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2">
+    <section className="mx-auto max-w-4xl px-2 py-8 md:px-6 md:py-12">
+      <div className={`mx-auto grid grid-cols-1 items-stretch gap-5 ${plans.length === 1 ? "max-w-xl" : "md:grid-cols-2"}`}>
         {plans.map((plan, i) => (
           <div
             key={i}
-            className={`bg-card text-card-foreground relative flex flex-col rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md sm:p-8 dark:border-neutral-800 ${
+            className={`bg-card text-card-foreground relative flex flex-col rounded-2xl border p-6 shadow-sm transition-shadow hover:shadow-md md:p-8 dark:border-neutral-800 ${
               plan.popular
                 ? "border-primary ring-primary/20 ring-1"
                 : "border-muted"
