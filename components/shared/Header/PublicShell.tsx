@@ -9,7 +9,7 @@ export function PublicHeaderFrame({ children }: { children: ReactNode }) {
   return (
     <header
       className={cn(
-        "relative z-30 w-full bg-[#303724] text-[#F3E9D7]",
+        "relative z-30 w-full bg-hero-olive text-hero-cream",
         home && "md:absolute md:inset-x-0 md:top-0 md:bg-transparent",
       )}
     >

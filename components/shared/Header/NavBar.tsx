@@ -16,8 +16,8 @@ export default function NavBar() {
           return (
             <li key={href}>
               <Link href={href} aria-current={active ? "page" : undefined} className={cn(
-                "relative flex min-h-11 items-center whitespace-nowrap text-xs font-medium transition-colors hover:text-[#E7C38C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E7C38C] xl:text-sm",
-                active && "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-[#D9B477]",
+                "relative flex min-h-11 items-center whitespace-nowrap text-xs font-medium transition-colors hover:text-hero-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold xl:text-sm",
+                active && "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-hero-nav-active",
               )}>{label}</Link>
             </li>
           );

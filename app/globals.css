@@ -3,6 +3,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Hero and public header palette. Independent of the global light/dark theme. */
+@theme {
+  --color-hero-olive: #303724;
+  --color-hero-cream: #f3e9d7;
+  --color-hero-gold: #e7c38c;
+  --color-hero-decoration: #b9b26f;
+  --color-hero-cta: #efe2c8;
+  --color-hero-cta-hover: #f8eedd;
+  --color-hero-logo: #e7d1a8;
+  --color-hero-nav-active: #d9b477;
+  --color-hero-cart-ink: #302d21;
+}
+
+@utility hero-image-overlay {
+  background-image: linear-gradient(
+    to left,
+    rgba(24, 28, 17, 0.65) 0%,
+    rgba(24, 28, 17, 0.23) 40%,
+    transparent 67%
+  );
+}
+
 :root {
   --color-background: #f9f9f9;
   --color-foreground: #1e1e1e;

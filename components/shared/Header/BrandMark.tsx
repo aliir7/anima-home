@@ -10,7 +10,7 @@ export default function BrandMark({ className }: { className?: string }) {
       <path d="M24 28C39 27 44 16 45 6c-12 2-21 9-21 22Z" fill="currentColor" />
       <path
         d="M24 31V24M10 12l14 14m14-14L24 26"
-        stroke="#303724"
+        className="stroke-hero-olive"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
