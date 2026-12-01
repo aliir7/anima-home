@@ -3,22 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/utils";
+import { publicRoutes } from "@/lib/constants";
 
-const links = [
-  { href: "/", label: "خانه" },
-  { href: "/projects", label: "پروژه‌ها" },
-  { href: "/materials", label: "متریال" },
-  { href: "/shop", label: "فروشگاه" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
-];
 
 export default function NavBar() {
   const pathname = usePathname();
   return (
     <nav aria-label="منوی اصلی دسکتاپ">
       <ul className="flex items-center justify-center gap-4 lg:justify-start lg:gap-3 xl:gap-6 2xl:gap-8">
-        {links.map(({ href, label }) => {
+        {Object.values(publicRoutes).map(({ href, label }) => {
           const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
           return (
             <li key={href}>

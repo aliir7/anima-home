@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, Images, Layers3, ShoppingBag, UserRound } from "lucide-react";
 import { cn } from "@/lib/utils/utils";
+import { publicRoutes } from "@/lib/constants";
 
 type MobileBottomNavProps = {
   accountHref: "/sign-in" | "/my-account" | "/admin";
@@ -11,11 +12,14 @@ type MobileBottomNavProps = {
 
 export default function MobileBottomNav({ accountHref }: MobileBottomNavProps) {
   const pathname = usePathname();
+  const { projects, materials, home, shop } = publicRoutes;
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   const items = [
-    { href: "/projects", label: "پروژه‌ها", icon: Images, active: pathname === "/projects" || pathname.startsWith("/projects/") },
-    { href: "/materials", label: "متریال", icon: Layers3, active: pathname === "/materials" || pathname.startsWith("/materials/") },
-    { href: "/", label: "خانه", icon: House, active: pathname === "/", central: true },
-    { href: "/shop", label: "فروشگاه", icon: ShoppingBag, active: pathname === "/shop" || pathname.startsWith("/shop/") },
+    { ...projects, icon: Images, active: isActive(projects.href) },
+    { ...materials, icon: Layers3, active: isActive(materials.href) },
+    { ...home, icon: House, active: isActive(home.href), central: true },
+    { ...shop, icon: ShoppingBag, active: isActive(shop.href) },
     { href: accountHref, label: "حساب من", icon: UserRound, active: ["/my-account", "/admin", "/sign-in", "/sign-up"].some((path) => pathname === path || pathname.startsWith(path + "/")) },
   ];
 

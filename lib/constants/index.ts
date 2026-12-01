@@ -32,6 +32,16 @@ export const APP_DESCRIPTION =
 export const PAGE_SIZE = 6;
 
 // static data
+// Public navigation routes, shared by desktop and mobile navigation.
+export const publicRoutes = {
+  home: { href: "/", label: "خانه" },
+  projects: { href: "/projects", label: "پروژه‌ها" },
+  materials: { href: "/materials", label: "متریال" },
+  shop: { href: "/shop", label: "فروشگاه" },
+  about: { href: "/about", label: "درباره ما" },
+  contact: { href: "/contact", label: "تماس با ما" },
+} as const;
+
 // user sidebar menu (used in header's user dropdown — quick links only)
 export const menu = [
   { label: "حساب کاربری", icon: User, sectionLink: "/my-account" },
