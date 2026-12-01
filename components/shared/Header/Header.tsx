@@ -10,7 +10,6 @@ import { getCurrentSession } from "@/lib/auth/authGuard";
 import { ShoppingCart, UserRound } from "lucide-react";
 import Link from "next/link";
 import SignOutForm from "../Account/SignOutForm";
-import BrandMark from "./BrandMark";
 import Logo from "./Logo";
 import MobileBottomNav from "./MobileBottomNav";
 import ModeToggle from "./ModeToggle";
@@ -33,27 +32,14 @@ export default async function Header() {
   return (
     <>
       <PublicHeaderFrame>
-        <div className="mx-auto flex min-h-[68px] w-full max-w-[1920px] items-center justify-between gap-3 px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-4 md:gap-y-0 md:px-6 md:py-3 lg:min-h-[86px] xl:px-10 2xl:px-14">
-          <div className="md:hidden">
-            <Logo />
-          </div>
-          <div className="hidden md:col-span-3 md:col-start-1 md:row-start-2 md:block lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:justify-self-start">
+        <div className="mx-auto flex min-h-[68px] w-full max-w-[1920px] items-center justify-between gap-3 px-4 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-4 md:gap-y-2 md:px-6 md:py-3 xl:min-h-[86px] xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:gap-y-0 xl:px-10 2xl:px-14">
+          <div className="hidden md:col-start-1 md:row-start-1 md:block md:justify-self-start">
             <NavBar />
           </div>
-          <Link
-            href="/"
-            aria-label="آنیماهوم، صفحه اصلی"
-            className="hidden flex-col items-center gap-0.5 text-hero-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hero-gold md:col-start-2 md:row-start-1 md:flex"
-          >
-            <BrandMark className="h-7 w-10 text-hero-logo" />
-            <span
-              dir="ltr"
-              className="text-xs font-medium tracking-[0.3em] whitespace-nowrap xl:text-sm"
-            >
-              ANIMA HOME
-            </span>
-          </Link>
-          <div className="flex items-center justify-end gap-2 md:col-start-3 md:row-start-1 md:justify-self-end">
+          <div className="shrink-0 md:col-span-2 md:col-start-1 md:row-start-2 md:justify-self-center xl:col-span-1 xl:col-start-2 xl:row-start-1">
+            <Logo />
+          </div>
+          <div className="flex items-center justify-end gap-2 md:col-start-2 md:row-start-1 md:justify-self-end xl:col-start-3">
             <ModeToggle className="bg-black/15 text-hero-cream hover:bg-white/10 hover:text-white dark:hover:bg-white/10" />
             <Link
               href="/shop/cart"
