@@ -28,7 +28,7 @@ export default function HeroSection() {
     <section
       dir="rtl"
       aria-labelledby="hero-heading"
-      className="relative isolate flex w-full flex-col overflow-hidden bg-hero-olive text-hero-cream md:min-h-[clamp(620px,56.25vw,1000px)] md:justify-center"
+      className="relative isolate flex w-full flex-col overflow-hidden bg-hero-surface text-hero-cream md:min-h-[clamp(620px,56.25vw,1000px)] md:justify-center"
     >
       <picture className="relative block aspect-4/3 w-full overflow-hidden md:absolute md:inset-0 md:aspect-auto">
         <source
@@ -43,7 +43,7 @@ export default function HeroSection() {
       </picture>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden hero-image-overlay md:block"
+        className="pointer-events-none absolute inset-0 hidden hero-image-overlay dark:hero-image-overlay-dark md:block"
       />
       <div
         aria-hidden="true"
@@ -73,7 +73,7 @@ export default function HeroSection() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start xl:gap-4">
           <Link
             href="/projects"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-hero-cta px-5 py-2 text-sm font-semibold text-hero-olive transition-colors hover:bg-hero-cta-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hero-cta xl:px-7 xl:text-base"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-hero-cta px-5 py-2 text-sm font-semibold text-hero-surface transition-colors hover:bg-hero-cta-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hero-cta xl:px-7 xl:text-base"
           >
             <Images aria-hidden="true" size={19} strokeWidth={1.8} />{" "}
             نمونه‌کارها

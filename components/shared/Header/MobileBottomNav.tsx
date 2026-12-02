@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, Images, Layers3, ShoppingBag, UserRound } from "lucide-react";
+import { House, Images, Layers3, ShoppingBag, UserRound, LogIn } from "lucide-react";
 import { cn } from "@/lib/utils/utils";
 import { publicRoutes } from "@/lib/constants";
 
@@ -20,7 +20,7 @@ export default function MobileBottomNav({ accountHref }: MobileBottomNavProps) {
     { ...materials, icon: Layers3, active: isActive(materials.href) },
     { ...home, icon: House, active: isActive(home.href), central: true },
     { ...shop, icon: ShoppingBag, active: isActive(shop.href) },
-    { href: accountHref, label: "حساب من", icon: UserRound, active: ["/my-account", "/admin", "/sign-in", "/sign-up"].some((path) => pathname === path || pathname.startsWith(path + "/")) },
+    { href: accountHref, label: accountHref === "/sign-in" ? "ورود" : "حساب من", icon: accountHref === "/sign-in" ? LogIn : UserRound, active: ["/my-account", "/admin", "/sign-in", "/sign-up"].some((path) => pathname === path || pathname.startsWith(path + "/")) },
   ];
 
   return (

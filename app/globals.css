@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Hero and public header palette. Independent of the global light/dark theme. */
+/* Hero and public header palette. Brand accents are shared across themes. */
 @theme {
   --color-hero-olive: #303724;
   --color-hero-cream: #f3e9d7;
@@ -16,6 +16,15 @@
   --color-hero-cart-ink: #302d21;
 }
 
+@utility hero-image-overlay-dark {
+  background-image: linear-gradient(
+    to left,
+    color-mix(in srgb, var(--color-neutralDark) 65%, transparent) 0%,
+    color-mix(in srgb, var(--color-neutralDark) 23%, transparent) 40%,
+    transparent 67%
+  );
+}
+
 @utility hero-image-overlay {
   background-image: linear-gradient(
     to left,
@@ -26,6 +35,7 @@
 }
 
 :root {
+  --hero-surface: var(--color-hero-olive);
   --color-background: #f9f9f9;
   --color-foreground: #1e1e1e;
   --radius: 0.625rem;
@@ -76,6 +86,7 @@
   --color-hoverBtnDark: #96a489;
 }
 .dark {
+  --hero-surface: var(--color-neutralDark);
   --main-color: #a6c0a0;
   --accent-color: #e6b4ff;
   --neutral-color: #1f1f1f;
@@ -138,6 +149,7 @@ body {
 }
 
 @theme inline {
+  --color-hero-surface: var(--hero-surface);
   --font-sans: var(--font-dastkhat), Arial, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

@@ -1,23 +1,13 @@
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { getCartItemsCount } from "@/lib/actions/cart.actions";
 import { getCurrentSession } from "@/lib/auth/authGuard";
-import { ShoppingCart, UserRound } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
-import SignOutForm from "../Account/SignOutForm";
+import HeaderAccount from "./HeaderAccount";
 import Logo from "./Logo";
 import MobileBottomNav from "./MobileBottomNav";
 import ModeToggle from "./ModeToggle";
 import NavBar from "./NavBar";
 import { PublicHeaderFrame } from "./PublicShell";
-
-const accountClass =
-  "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-black/10 px-4 text-sm font-medium text-hero-cream transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold";
 
 export default async function Header() {
   const session = await getCurrentSession();
@@ -58,35 +48,7 @@ export default async function Header() {
               )}
             </Link>
             <div className="hidden md:block">
-              {session?.user ? (
-                <DropdownMenu dir="rtl">
-                  <DropdownMenuTrigger asChild>
-                    <button type="button" className={accountClass}>
-                      <UserRound aria-hidden="true" size={19} /> حساب من
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-52">
-                    <DropdownMenuItem asChild>
-                      <Link href={accountHref}>
-                        {admin ? "پنل مدیریت" : "حساب کاربری"}
-                      </Link>
-                    </DropdownMenuItem>
-                    {!admin && (
-                      <DropdownMenuItem asChild>
-                        <Link href="/my-account/orders">سفارش‌ها</Link>
-                      </DropdownMenuItem>
-                    )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <SignOutForm className="w-full" />
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <Link href="/sign-in" className={accountClass}>
-                  <UserRound aria-hidden="true" size={19} /> حساب من
-                </Link>
-              )}
+              <HeaderAccount accountHref={accountHref} />
             </div>
           </div>
         </div>
