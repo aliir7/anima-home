@@ -26,11 +26,11 @@ async function ContactPage() {
 
       {/* Hero */}
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-primary text-2xl font-bold md:text-3xl dark:text-neutral-950">
+        <h1 className="text-primary text-2xl font-bold md:text-3xl">
           ارتباط با آنیماهوم
         </h1>
 
-        <p className="text-muted-foreground mt-5 text-xs leading-6 md:text-lg md:leading-8 dark:text-neutral-800">
+        <p className="text-muted-foreground mt-5 text-xs leading-6 md:text-lg md:leading-8">
           اگر درباره طراحی و اجرای کابینت، دکوراسیون داخلی، ثبت سفارش یا همکاری
           با آنیماهوم سوالی دارید، خوشحال می‌شویم پاسخگوی شما باشیم. از طریق فرم
           تماس یا اطلاعات ارتباطی زیر، پیام خود را برای ما ارسال کنید.
@@ -51,7 +51,7 @@ async function ContactPage() {
 
           <div className="space-y-5">
             <div className="flex items-start gap-3">
-              <div className="bg-primary/10 text-primary rounded-full p-2">
+              <div className="bg-secondary text-secondary-foreground rounded-full p-2">
                 <Mail size={18} />
               </div>
 
@@ -67,7 +67,7 @@ async function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="bg-primary/10 text-primary rounded-full p-2">
+              <div className="bg-secondary text-secondary-foreground rounded-full p-2">
                 <Phone size={18} />
               </div>
 
@@ -95,7 +95,7 @@ async function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="bg-primary/10 text-primary rounded-full p-2">
+              <div className="bg-secondary text-secondary-foreground rounded-full p-2">
                 <MapPin size={18} />
               </div>
 

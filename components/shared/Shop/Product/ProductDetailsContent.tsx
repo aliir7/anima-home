@@ -71,7 +71,7 @@ function ProductDetailsContent({
         <div className="p-5 md:col-span-2">
           <div className="flex flex-col gap-6">
             {/* Brand / Category / SKU */}
-            <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm dark:text-neutral-600">
+            <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
               {product.brand && <span>{product.brand}</span>}
 
               {product.brand && product.category?.name && <span>•</span>}
@@ -82,7 +82,7 @@ function ProductDetailsContent({
 
               <span>
                 کد محصول:{" "}
-                <span className="text-foreground font-medium dark:text-neutral-500">
+                <span className="text-foreground font-medium">
                   {firstVariant.sku}
                 </span>
               </span>

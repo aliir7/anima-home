@@ -18,11 +18,11 @@ export default function PrivacyPage() {
         ]}
       />
 
-      <h1 className="text-primary text-center text-3xl font-bold md:text-4xl dark:text-neutral-900">
+      <h1 className="text-primary text-center text-3xl font-bold md:text-4xl">
         حریم خصوصی
       </h1>
 
-      <article className="text-muted-foreground space-y-8 text-right leading-loose dark:text-neutral-800">
+      <article className="text-muted-foreground space-y-8 text-right leading-loose">
         <p>
           آنیماهوم متعهد است از اطلاعات شخصی کاربران با نهایت دقت و
           مسئولیت‌پذیری محافظت کند. اطلاعات کاربران صرفاً در چارچوب ارائه خدمات،
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         </p>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۱. اطلاعات جمع‌آوری‌شده
           </h2>
           <ul className="list-inside list-disc space-y-2">
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۲. نحوه استفاده از اطلاعات
           </h2>
           <p>
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۳. امنیت اطلاعات و پرداخت
           </h2>
           <p>
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۴. حقوق کاربران
           </h2>
           <p>

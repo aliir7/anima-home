@@ -17,11 +17,11 @@ function AboutPage() {
           { label: "درباره ما", href: "/about" },
         ]}
       />
-      <h1 className="text-primary py-4 text-center text-3xl font-bold md:text-4xl dark:text-neutral-900">
+      <h1 className="text-primary py-4 text-center text-3xl font-bold md:text-4xl">
         درباره ما
       </h1>
 
-      <div className="text-muted-foreground space-y-6 px-4 pb-4 text-right leading-loose dark:text-neutral-800">
+      <div className="text-muted-foreground space-y-6 px-4 pb-4 text-right leading-loose">
         <p>
           همه‌چیز از کارگاه کوچک و کم‌نور پدربزرگم شروع شد. جایی که بوی
           خاک‌ارّه‌، صدای ارّه‌ی دستی، و نورِ کمِ لامپ زرد، بخشی از حال‌وهوای هر

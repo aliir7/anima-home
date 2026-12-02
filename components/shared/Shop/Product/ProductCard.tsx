@@ -53,7 +53,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
 
         {/* Category */}
         {product.category?.name && (
-          <Badge className="absolute top-4 right-4 z-10 max-w-[42%] truncate rounded-full border-0 bg-white/95 px-3.5 py-2 text-xs font-medium text-gray-900 shadow-md backdrop-blur-sm">
+          <Badge className="absolute top-4 right-4 z-10 max-w-[42%] truncate rounded-full border-0 bg-hero-cream/95 px-3.5 py-2 text-xs font-medium text-hero-olive shadow-md backdrop-blur-sm">
             {product.category.name}
           </Badge>
         )}

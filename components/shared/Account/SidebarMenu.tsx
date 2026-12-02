@@ -34,7 +34,7 @@ function SidebarMenu({ user }: SidebarMenuProps) {
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium dark:text-neutral-100">
+          <p className="truncate text-sm font-medium text-foreground">
             {user.name || "کاربر"}
           </p>
           {user.email && (
@@ -62,7 +62,7 @@ function SidebarMenu({ user }: SidebarMenuProps) {
               "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition",
               isActive
                 ? "bg-primary text-primary-foreground"
-                : "text-neutral-700 hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800",
+                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
             )}
           >
             <item.icon className="h-4 w-4 shrink-0" />

@@ -11,7 +11,7 @@ function ProductDescription({ content }: ProductDescriptionProps) {
   return (
     <section className="mt-12">
       <div className="border-border border-t pt-8">
-        <h2 className="text-primary mb-6 text-xl font-bold dark:text-neutral-900">
+        <h2 className="text-primary mb-6 text-xl font-bold">
           توضیحات محصول
         </h2>
 
@@ -23,73 +23,73 @@ function ProductDescription({ content }: ProductDescriptionProps) {
             remarkPlugins={[remarkGfm]}
             components={{
               h1: ({ children }) => (
-                <h2 className="text-foreground mt-8 mb-5 text-2xl leading-10 font-bold dark:text-neutral-800">
+                <h2 className="text-foreground mt-8 mb-5 text-2xl leading-10 font-bold">
                   {children}
                 </h2>
               ),
 
               h2: ({ children }) => (
-                <h3 className="text-foreground mt-8 mb-4 text-xl leading-9 font-bold dark:text-neutral-700">
+                <h3 className="text-foreground mt-8 mb-4 text-xl leading-9 font-bold">
                   {children}
                 </h3>
               ),
 
               h3: ({ children }) => (
-                <h4 className="text-foreground mt-6 mb-3 text-lg leading-8 font-bold dark:text-neutral-700">
+                <h4 className="text-foreground mt-6 mb-3 text-lg leading-8 font-bold">
                   {children}
                 </h4>
               ),
 
               p: ({ children }) => (
-                <p className="mb-5 leading-8 dark:text-neutral-600">
+                <p className="mb-5 leading-8">
                   {children}
                 </p>
               ),
 
               strong: ({ children }) => (
-                <strong className="text-foreground font-bold dark:text-neutral-600">
+                <strong className="text-foreground font-bold">
                   {children}
                 </strong>
               ),
 
               em: ({ children }) => (
-                <em className="text-foreground/90 italic dark:text-neutral-600">
+                <em className="text-foreground/90 italic">
                   {children}
                 </em>
               ),
 
               ul: ({ children }) => (
-                <ul className="my-5 list-disc space-y-2 pe-6 dark:text-neutral-600">
+                <ul className="my-5 list-disc space-y-2 pe-6">
                   {children}
                 </ul>
               ),
 
               ol: ({ children }) => (
-                <ol className="my-5 list-decimal space-y-2 pe-6 dark:text-neutral-600">
+                <ol className="my-5 list-decimal space-y-2 pe-6">
                   {children}
                 </ol>
               ),
 
               li: ({ children }) => (
-                <li className="ps-1 leading-8 dark:text-neutral-600">
+                <li className="ps-1 leading-8">
                   {children}
                 </li>
               ),
 
               blockquote: ({ children }) => (
-                <blockquote className="border-primary bg-muted/50 text-foreground my-6 rounded-e-lg border-e-4 px-5 py-3 dark:text-neutral-600">
+                <blockquote className="border-primary bg-muted/50 text-foreground my-6 rounded-e-lg border-e-4 px-5 py-3">
                   {children}
                 </blockquote>
               ),
 
               code: ({ children }) => (
-                <code className="bg-muted text-foreground rounded-md px-1.5 py-0.5 font-mono text-[0.9em] dark:text-neutral-600">
+                <code className="bg-muted text-foreground rounded-md px-1.5 py-0.5 font-mono text-[0.9em]">
                   {children}
                 </code>
               ),
 
               pre: ({ children }) => (
-                <pre className="bg-muted text-foreground my-6 overflow-x-auto rounded-xl border p-4 text-sm leading-7 dark:text-neutral-600">
+                <pre className="bg-muted text-foreground my-6 overflow-x-auto rounded-xl border p-4 text-sm leading-7">
                   {children}
                 </pre>
               ),

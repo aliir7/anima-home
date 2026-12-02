@@ -18,10 +18,10 @@ export default function TermsPage() {
         ]}
       />
 
-      <h1 className="text-primary text-center text-3xl font-bold md:text-4xl dark:text-neutral-900">
+      <h1 className="text-primary text-center text-3xl font-bold md:text-4xl">
         قوانین و مقررات
       </h1>
-      <article className="text-muted-foreground space-y-8 text-right leading-loose dark:text-neutral-800">
+      <article className="text-muted-foreground space-y-8 text-right leading-loose">
         <p>
           استفاده از وب‌سایت آنیماهوم به‌منزله پذیرش کامل قوانین و مقررات حاضر
           است. لطفاً پیش از ثبت سفارش یا استفاده از خدمات، این موارد را با دقت
@@ -29,7 +29,7 @@ export default function TermsPage() {
         </p>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۱. معرفی خدمات
           </h2>
           <p>
@@ -41,7 +41,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۲. ثبت سفارش
           </h2>
           <ul className="list-inside list-disc space-y-2">
@@ -62,7 +62,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۳. پرداخت
           </h2>
           <p>
@@ -74,7 +74,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-primary mb-2 text-xl font-semibold dark:text-neutral-700">
+          <h2 className="text-primary mb-2 text-xl font-semibold">
             ۴. تغییر قوانین
           </h2>
           <p>

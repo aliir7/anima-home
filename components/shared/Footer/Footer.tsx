@@ -8,7 +8,7 @@ export default async function Footer() {
   const settings = await getSiteSettings();
 
   return (
-    <footer className="bg-muted text-muted-foreground border-border mt-16 border-t py-8">
+    <footer className="bg-muted text-muted-foreground border-border dark:bg-card mt-16 border-t py-8">
       <div className="container mx-auto grid grid-cols-1 gap-8 px-4 sm:grid-cols-2 md:grid-cols-4">
         {/* برند */}
         <div>
