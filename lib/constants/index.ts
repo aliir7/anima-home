@@ -19,6 +19,8 @@ import {
   Smartphone,
   Image as ImageIcon,
   MapPin,
+  DraftingCompass,
+  Hammer,
 } from "lucide-react";
 
 export const isProduction = process.env.NODE_ENV === "production";
@@ -89,6 +91,43 @@ export const services = [
   //   href: "/tools",
   // },
 ];
+
+// Home page expertise — informational, not navigation.
+export const expertise = [
+  {
+    id: "kitchen",
+    title: "طراحی و اجرای کابینت",
+    description: "آشپزخانه‌ای متناسب با فضای خانه، نیازهای روزمره و سلیقه شما؛ از سبک مدرن تا نئوکلاسیک.",
+    image: "/images/hero-olive-mobile.webp",
+    imageAlt: "تصویر الهام‌بخش کابینت زیتونی و جزیره چوبی",
+    imagePosition: "object-center",
+    featured: true,
+  },
+  {
+    id: "interior",
+    title: "دکوراسیون داخلی",
+    description: "طراحی هماهنگ تی‌وی‌وال، عناصر چوبی و جزئیات فضای زندگی.",
+    image: "/images/hero.webp",
+    imageAlt: "تصویر الهام‌بخش تی‌وی‌وال چوبی در نشیمن",
+    imagePosition: "object-[center_72%]",
+    featured: false,
+  },
+  {
+    id: "bespoke",
+    title: "کمد و فضاهای سفارشی",
+    description: "استفاده هوشمندانه از فضا با کمد دیواری و نظم‌دهنده‌های اختصاصی.",
+    image: "/images/expertise/wardrobe-concept.svg",
+    imageAlt: "تصویرسازی معماری کمد سفارشی با درب‌های کرم و فضای داخلی چوبی",
+    imagePosition: "object-center",
+    featured: false,
+  },
+] as const;
+
+export const brandValues = [
+  { title: "طراحی اختصاصی", description: "متناسب با فضا و سبک زندگی شما", icon: DraftingCompass },
+  { title: "انتخاب دقیق متریال", description: "هماهنگی زیبایی و کارایی", icon: Layers3 },
+  { title: "دقت در اجرا", description: "توجه به کیفیت ساخت و جزئیات", icon: Hammer },
+] as const;
 
 // plans for packages
 export const plans = [

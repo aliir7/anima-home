@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <title>Wardrobe architecture concept</title>
+  <defs>
+    <linearGradient id="wall" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f8eedd"/><stop offset="1" stop-color="#c5b69d"/></linearGradient>
+    <linearGradient id="oak" x1="0" x2="1"><stop stop-color="#9b7853"/><stop offset=".45" stop-color="#c4a17a"/><stop offset="1" stop-color="#97704c"/></linearGradient>
+    <linearGradient id="cream" x1="0" x2="1"><stop stop-color="#e6d6ba"/><stop offset=".5" stop-color="#f3e9d7"/><stop offset="1" stop-color="#d8c6a9"/></linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b39a79"/><stop offset="1" stop-color="#d1bc9e"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="3" dy="10" stdDeviation="9" flood-color="#302d21" flood-opacity=".28"/></filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1000v640H0z"/>
+  <path fill="url(#floor)" d="M0 525h1000v115H0z"/>
+  <g stroke="#8f7759" stroke-opacity=".22" fill="none"><path d="M0 562h1000M0 600h1000M100 640l80-115M300 640l55-115M500 640V525M700 640l-55-115M900 640l-80-115"/></g>
+  <g filter="url(#shadow)">
+    <rect x="96" y="46" width="808" height="495" rx="3" fill="#655640"/>
+    <rect x="110" y="60" width="780" height="460" fill="url(#oak)"/>
+    <g fill="url(#cream)" stroke="#a99172" stroke-width="2">
+      <rect x="112" y="62" width="185" height="457" rx="2"/>
+      <rect x="301" y="62" width="185" height="457" rx="2"/>
+      <rect x="704" y="62" width="184" height="457" rx="2"/>
+    </g>
+    <g stroke="#c7af8e" stroke-width="3" fill="none">
+      <rect x="126" y="76" width="157" height="429" rx="2"/>
+      <rect x="315" y="76" width="157" height="429" rx="2"/>
+      <rect x="718" y="76" width="156" height="429" rx="2"/>
+    </g>
+    <g fill="#816545"><rect x="269" y="244" width="5" height="64" rx="2"/><rect x="323" y="244" width="5" height="64" rx="2"/><rect x="722" y="244" width="5" height="64" rx="2"/></g>
+    <rect x="490" y="62" width="210" height="457" fill="url(#oak)" stroke="#765b40" stroke-width="2"/>
+    <rect x="502" y="74" width="186" height="432" fill="#5a4a39"/>
+    <path d="M504 138h182v9H504zM504 362h182v10H504zM504 439h182v9H504z" fill="#b18c64"/>
+    <path d="M518 161h154" stroke="#d9b477" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#e7c38c" stroke-width="2.5" fill="none">
+      <path d="M539 161v8l-24 19h48l-24-19M579 161v8l-24 19h48l-24-19M619 161v8l-24 19h48l-24-19M653 161v8l-23 19h46l-23-19"/>
+    </g>
+    <g stroke="#6e6555" stroke-width="1">
+      <path d="M520 187l19-9 19 9 10 16-9 15-7-5v112h-27V213l-7 5-9-15z" fill="#e1d7c5"/>
+      <path d="M558 187l21-9 20 9 9 16-8 15-7-5v123h-28V213l-7 5-9-15z" fill="#b9b26f"/>
+      <path d="M598 187l21-9 20 9 9 16-8 15-7-5v114h-28V213l-7 5-9-15z" fill="#c6a88b"/>
+      <path d="M636 187l17-9 19 9 10 16-8 15-7-5v110h-27V213l-7 5-9-15z" fill="#8d8a70"/>
+    </g>
+    <g fill="#e5d4ba"><rect x="514" y="91" width="65" height="43" rx="3"/><rect x="585" y="96" width="89" height="38" rx="3"/></g>
+    <g fill="url(#cream)" stroke="#a99172" stroke-width="1"><rect x="509" y="376" width="172" height="59" rx="2"/><rect x="509" y="451" width="172" height="51" rx="2"/></g>
+    <g stroke="#816545" stroke-width="3" stroke-linecap="round"><path d="M576 393h38M576 466h38"/></g>
+    <rect x="107" y="520" width="786" height="12" fill="#746044"/>
+  </g>
+  <path d="M0 0h1000v640H0z" fill="url(#wall)" opacity=".035"/>
+</svg>

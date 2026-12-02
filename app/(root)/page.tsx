@@ -1,7 +1,7 @@
 import CabinetOfferSection from "@/components/shared/CabinetOfferSection";
 import Divider from "@/components/shared/Divider";
 import HeroSection from "@/components/shared/HeroSection";
-import ServicesSection from "@/components/shared/Services/ServicesSection";
+import ExpertiseSection from "@/components/shared/Expertise/ExpertiseSection";
 import { APP_DESCRIPTION } from "@/lib/constants";
 import type { Metadata } from "next";
 
@@ -16,8 +16,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <div className="container mx-auto space-y-8 px-4 py-8 md:space-y-10 md:px-6 md:py-12 lg:space-y-12">
-        <Divider text="خدمات ما" />
-        <ServicesSection />
+        <ExpertiseSection />
         <Divider />
         <CabinetOfferSection />
       </div>
