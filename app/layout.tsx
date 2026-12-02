@@ -10,7 +10,7 @@ import { Toaster } from "@/components/ui/Toaster";
 import SchemaScript from "@/components/shared/SchemaScript";
 
 const dastkhat = localFont({
-  src: "./fonts/Dastkhat-Variable.woff2",
+  src: "./fonts/DastkhatFaNum-Variable.woff2",
   weight: "400 700",
   variable: "--font-dastkhat",
   display: "swap",
