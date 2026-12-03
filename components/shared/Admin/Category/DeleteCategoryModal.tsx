@@ -51,7 +51,7 @@ function DeleteCategoryModal({
   };
   return (
     <Dialog open={!!categoryId} onOpenChange={onOpenChange}>
-      <DialogContent className="admin-dialog max-w-sm">
+      <DialogContent dir="rtl" data-admin-dialog-size="compact" className="admin-dialog">
         <DialogHeader>
           <DialogTitle className="text-start">
             آیا از حذف دسته بندی مطمئن هستید؟

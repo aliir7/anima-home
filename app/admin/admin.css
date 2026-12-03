@@ -35,7 +35,6 @@
 .admin-content [data-slot="table-row"] { border-color: var(--border); }
 .admin-content [data-slot="table-row"]:hover { background: color-mix(in srgb, var(--muted) 55%, var(--card)); }
 .admin-content .admin-table { border: 1px solid var(--border); background: var(--card); border-radius: 1rem; min-width: 0; max-width: 100%; }
-.admin-content .admin-kpi { gap: 1rem; padding-block: 1.25rem; }
 .admin-content .admin-wide-table { --admin-table-min-width: 50rem; }
 .admin-content .admin-coming-soon h2 { color: var(--foreground); }
 .admin-content .admin-coming-soon p { color: var(--muted-foreground); }
@@ -44,14 +43,128 @@
 .admin-content .admin-table [data-slot="button"][data-size="icon"] { min-width: 2.75rem; min-height: 2.75rem; }
 .admin-content .admin-table [data-slot="table-cell"]:has([data-slot="button"]) { white-space: nowrap; }
 .admin-content .admin-table td[colspan] { padding-block: 2.75rem; }
-.admin-content .admin-kpi [data-slot="card-header"] svg { width: 2.5rem; height: 2.5rem; padding: .6rem; border-radius: .75rem; color: var(--primary); background: var(--secondary); flex-shrink: 0; }
-.admin-content .admin-kpi-featured { background: var(--hero-surface); color: var(--color-hero-cream); border-color: transparent; }
-.admin-content .admin-kpi-featured [data-slot="card-header"] svg { color: var(--color-hero-gold); background: color-mix(in srgb, var(--color-hero-cream) 12%, transparent); }
-.admin-content .admin-kpi [data-slot="card-content"] { overflow-wrap: anywhere; }
-.admin-content form [data-slot="input"], .admin-dialog [data-slot="input"], .admin-content form select, .admin-dialog select { min-height: 2.75rem; border-radius: .75rem; background: var(--background); box-shadow: none; }
-.admin-content form [data-slot="textarea"], .admin-dialog [data-slot="textarea"] { border-radius: .75rem; background: var(--background); box-shadow: none; }
-.admin-dialog { border-radius: 1.25rem; color: var(--foreground); background: var(--card); border-color: var(--border); max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; }
-.admin-dialog [data-slot="dialog-title"], .admin-dialog [data-slot="alert-dialog-title"] { font-size: 1.125rem; line-height: 1.65; }
-.admin-dialog [data-slot="button"], .admin-content form [data-slot="button"] { min-height: 2.75rem; }
+.admin-content form [data-slot="input"], .admin-content form select { min-height: 2.75rem; border-radius: .75rem; background: var(--background); box-shadow: none; }
+.admin-content form [data-slot="textarea"] { border-radius: .75rem; background: var(--background); box-shadow: none; }
+.admin-content form [data-slot="button"] { min-height: 2.75rem; }
 .admin-content .admin-error { padding: 1rem; border: 1px solid color-mix(in srgb, var(--destructive) 30%, var(--border)); border-radius: 1rem; background: color-mix(in srgb, var(--destructive) 7%, var(--card)); color: var(--foreground); }
 @media (prefers-reduced-motion: reduce) { .admin-shell [data-slot="sidebar-container"], .admin-shell [data-slot="sidebar-gap"] { transition-duration: 0s; } }
+
+/* Radix portals are mounted under body, not inside admin-content.
+   Scope shared dialogs by the active admin shell, including order/coupon
+   deletion dialogs that reuse the public UI primitives. */
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  direction: rtl;
+  box-sizing: border-box;
+  width: calc(100% - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px)));
+  max-width: 100%;
+  max-height: calc(100dvh - max(12px, env(safe-area-inset-top, 0px)) - max(12px, env(safe-area-inset-bottom, 0px)));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 14%);
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) > * {
+  min-width: 0;
+}
+body:has(.admin-shell) :is([data-slot="dialog-header"], [data-slot="alert-dialog-header"]) {
+  text-align: start;
+  align-items: flex-start;
+  justify-items: start;
+}
+body:has(.admin-shell) [data-slot="dialog-content"]:has(> [data-slot="dialog-close"]) > [data-slot="dialog-header"] {
+  padding-inline-end: 3rem;
+}
+body:has(.admin-shell) :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+  line-height: 1.65;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+body:has(.admin-shell) :is([data-slot="dialog-description"], [data-slot="alert-dialog-description"]) {
+  line-height: 1.8;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+body:has(.admin-shell) [data-slot="dialog-content"] > [data-slot="dialog-close"] {
+  inset-inline-start: auto;
+  inset-inline-end: .75rem;
+  top: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .75rem;
+  background: var(--muted);
+  color: var(--foreground);
+  opacity: 1;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) :is([data-slot="input"], select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  border-radius: .75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  box-shadow: none;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) [data-slot="textarea"] {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: .75rem;
+  background: var(--background);
+  font-size: 1rem;
+  box-shadow: none;
+}
+body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: .75rem;
+}
+body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) > * {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) :is([data-slot="button"], [data-slot="alert-dialog-action"], [data-slot="alert-dialog-cancel"]) {
+  min-height: 2.75rem;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) form {
+  min-width: 0;
+}
+body:has(.admin-shell):has([data-slot="dialog-content"][data-state="open"]) [data-slot="popover-content"] {
+  max-width: calc(100vw - 24px);
+  max-height: min(var(--radix-popover-content-available-height, 70dvh), 70dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 48rem) {
+  body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+    max-width: 32rem;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    border-radius: 1.5rem;
+  }
+  body:has(.admin-shell) [data-slot="dialog-content"][data-admin-dialog-size="wide"] { max-width: 42rem; }
+  body:has(.admin-shell) [data-slot="dialog-content"][data-admin-dialog-size="regular"] { max-width: 36rem; }
+  body:has(.admin-shell) [data-slot="dialog-content"][data-admin-dialog-size="compact"],
+  body:has(.admin-shell) [data-slot="alert-dialog-content"] { max-width: 24rem; }
+  body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) > * { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]) {
+    animation: none;
+    transition-duration: 0s;
+  }
+}

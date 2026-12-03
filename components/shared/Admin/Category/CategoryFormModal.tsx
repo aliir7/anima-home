@@ -24,7 +24,7 @@ function CategoryFormModal({ open, onOpenChange, initialData, mode }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="admin-dialog max-w-xl">
+      <DialogContent dir="rtl" data-admin-dialog-size="regular" className="admin-dialog">
         <DialogHeader>
           <DialogTitle className="pt-2 text-start">
             {isEdit ? "ویرایش دسته‌بندی" : "ایجاد دسته‌بندی جدید"}

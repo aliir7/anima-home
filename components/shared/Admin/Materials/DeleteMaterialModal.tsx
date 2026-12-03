@@ -49,7 +49,7 @@ function DeleteMaterialModal({
   };
   return (
     <Dialog open={!!materialId} onOpenChange={onClose}>
-      <DialogContent className="admin-dialog max-w-sm">
+      <DialogContent dir="rtl" data-admin-dialog-size="compact" className="admin-dialog">
         <DialogHeader>
           <DialogTitle className="text-start">
             آیا از حذف متریال مطمئن هستید؟

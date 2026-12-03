@@ -45,10 +45,10 @@ function CouponFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         dir="rtl"
-        className="admin-dialog max-w-xl"
+        data-admin-dialog-size="regular" className="admin-dialog"
       >
-        <DialogHeader className="items-end text-right sm:text-right dark:text-neutral-50">
-          <DialogTitle className="mt-4 w-full text-right text-lg font-semibold">
+        <DialogHeader className="text-start">
+          <DialogTitle className="w-full text-start">
             {isEdit ? "ویرایش کد تخفیف" : "ایجاد کد تخفیف جدید"}
           </DialogTitle>
           <DialogDescription className="w-full text-right text-sm leading-6">

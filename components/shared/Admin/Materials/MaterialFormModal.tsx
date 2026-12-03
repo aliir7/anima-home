@@ -26,7 +26,7 @@ function MaterialFormModal({
 }: MaterialFormModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="admin-dialog max-w-2xl">
+      <DialogContent dir="rtl" data-admin-dialog-size="wide" className="admin-dialog">
         <DialogHeader>
           <DialogTitle className="pt-2 text-start">
             {type === "create" ? "ایجاد متریال جدید" : "ویرایش متریال"}

@@ -59,7 +59,7 @@ export default function DeleteModal({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="admin-dialog max-w-sm">
+      <DialogContent dir="rtl" data-admin-dialog-size="compact" className="admin-dialog">
         <DialogHeader>
           <DialogTitle className="text-start">
             آیا از حذف {type === "project" ? "پروژه" : "محصول"} مطمئن هستید؟
