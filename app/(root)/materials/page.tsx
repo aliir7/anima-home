@@ -1,10 +1,10 @@
-import { Metadata } from "next";
-import { PAGE_SIZE, services } from "@/lib/constants";
 import {
   getAllMaterials,
   getMaterialsCount,
 } from "@/db/queries/materialsQueries";
+import { PAGE_SIZE, services } from "@/lib/constants";
 import { Material } from "@/types";
+import { Metadata } from "next";
 import MaterialsPageContent from "./MaterialsPageContent";
 
 const pageTitle = services.at(1)?.title;
@@ -27,6 +27,7 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
     getAllMaterials({ page: currentPage, pageSize: PAGE_SIZE }),
     getMaterialsCount(materialsId),
   ]);
+
   if (!materialsResult.success) {
     return (
       <p className="wrapper text-destructive space-y-6 py-6 text-xl font-bold">
@@ -45,6 +46,7 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
 
   const materials: Material[] = materialsResult.data;
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
   return (
     <MaterialsPageContent
       materials={materials}
