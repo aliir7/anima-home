@@ -1,6 +1,10 @@
-import type { InformationPage } from "@/lib/constants/informationPages";
+export type PageHeadingContent = {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+};
 
-export default function PageHeading({ page }: { page: Pick<InformationPage, "eyebrow" | "heading" | "intro"> }) {
+export default function PageHeading({ page }: { page: PageHeadingContent }) {
   return (
     <header className="mx-auto max-w-2xl space-y-3 text-center">
       <span aria-hidden="true" className="bg-hero-decoration dark:bg-hero-gold mx-auto block h-[3px] w-8 rounded-full" />

@@ -1,16 +1,15 @@
 import type { ReactNode } from "react";
 import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
-import PageHeading from "./PageHeading";
+import PageHeading, { type PageHeadingContent } from "./PageHeading";
+
+type CollectionFrameProps = PageHeadingContent & {
+  label: string;
+  children: ReactNode;
+};
 
 export default function CollectionFrame({
   label, eyebrow, heading, intro, children,
-}: {
-  label: string;
-  eyebrow: string;
-  heading: string;
-  intro: string;
-  children: ReactNode;
-}) {
+}: CollectionFrameProps) {
   return (
     <section className="mx-auto w-full max-w-6xl px-1 pt-6 pb-4 md:pt-10 md:pb-8 lg:px-2">
       <BreadcrumbSection items={[{ label: "صفحه اصلی", href: "/" }, { label }]} />

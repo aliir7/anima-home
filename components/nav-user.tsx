@@ -62,7 +62,6 @@ export function NavUser({ user }: NavUserProps) {
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            dir="rtl"
             className="bg-popover text-popover-foreground border-border w-64 min-w-0 max-w-[calc(100vw-2rem)] rounded-2xl p-2 shadow-lg motion-reduce:animate-none"
             side={isMobile ? "top" : "left"}
             align={isMobile ? "center" : "end"}
