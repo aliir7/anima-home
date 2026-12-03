@@ -1,5 +1,4 @@
 import CabinetOfferSection from "@/components/shared/CabinetOfferSection";
-import Divider from "@/components/shared/Divider";
 import HeroSection from "@/components/shared/HeroSection";
 import ExpertiseSection from "@/components/shared/Expertise/ExpertiseSection";
 import { APP_DESCRIPTION } from "@/lib/constants";
@@ -15,9 +14,8 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <div className="container mx-auto space-y-8 px-4 py-8 md:space-y-10 md:px-6 md:py-12 lg:space-y-12">
+      <div className="container mx-auto flex flex-col gap-14 px-4 py-14 md:gap-20 md:px-6 md:py-20">
         <ExpertiseSection />
-        <Divider />
         <CabinetOfferSection />
       </div>
     </>

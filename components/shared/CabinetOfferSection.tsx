@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { plans } from "@/lib/constants";
 import RenovationComparison from "./RenovationComparison";
+import SectionHeading from "./SectionHeading";
 
 export default function CabinetOfferSection() {
   const plan = plans[0];
@@ -13,25 +14,14 @@ export default function CabinetOfferSection() {
   return (
     <section
       aria-labelledby="cabinet-renovation-title"
-      className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-14"
+      className="mx-auto w-full max-w-6xl"
     >
-      {/* Section heading */}
-      <div className="mx-auto mb-8 max-w-2xl space-y-3 text-center md:mb-10">
-        <p className="text-primary text-sm font-medium dark:text-hero-gold">
-          {plan.title}
-        </p>
-
-        <h2
-          id="cabinet-renovation-title"
-          className="text-2xl leading-relaxed font-bold md:text-3xl"
-        >
-          آشپزخانه قدیمی، ظاهری تازه
-        </h2>
-
-        <p className="text-muted-foreground text-sm leading-7 md:text-base">
-          بدون تعویض کامل کابینت، آشپزخانه‌تان را زیباتر و کاربردی‌تر کنید.
-        </p>
-      </div>
+      <SectionHeading
+        id="cabinet-renovation-title"
+        eyebrow={plan.title}
+        title="آشپزخانه قدیمی، ظاهری تازه"
+        description="بدون تعویض کامل کابینت، آشپزخانه‌تان را زیباتر و کاربردی‌تر کنید."
+      />
 
       {/* Offer card */}
       <div className="bg-card text-card-foreground border-border grid items-center gap-7 rounded-2xl border p-4 shadow-sm sm:p-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-8">

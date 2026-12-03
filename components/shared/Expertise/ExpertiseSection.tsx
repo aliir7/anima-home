@@ -1,36 +1,20 @@
 import Image from "next/image";
 import { brandValues, expertise } from "@/lib/constants";
-import BrandMark from "@/components/shared/Header/BrandMark";
+import SectionHeading from "@/components/shared/SectionHeading";
 import { cn } from "@/lib/utils/utils";
 
 export default function ExpertiseSection() {
   return (
     <section
       aria-labelledby="expertise-heading"
-      className="mx-auto max-w-6xl py-8 md:py-12"
+      className="mx-auto w-full max-w-6xl"
     >
-      <div className="mx-auto mb-7 max-w-2xl space-y-3 text-center md:mb-10">
-        <div
-          aria-hidden="true"
-          className="mx-auto flex w-28 items-center gap-3 text-hero-decoration"
-        >
-          <span className="h-px flex-1 bg-current" />
-          <BrandMark className="h-7 w-7 shrink-0" />
-          <span className="h-px flex-1 bg-current" />
-        </div>
-        <p className="text-primary text-sm font-medium dark:text-hero-gold">
-          هنر طراحی، اصالت در اجرا
-        </p>
-        <h2
-          id="expertise-heading"
-          className="text-foreground text-2xl leading-relaxed font-bold md:text-3xl lg:text-4xl"
-        >
-          فضایی که برای شما ساخته می‌شود
-        </h2>
-        <p className="text-muted-foreground text-sm leading-7 md:text-base md:leading-8">
-          از طراحی آشپزخانه تا جزئیات دکوراسیون داخلی، متناسب با سبک زندگی شما.
-        </p>
-      </div>
+      <SectionHeading
+        id="expertise-heading"
+        eyebrow="هنر طراحی، اصالت در اجرا"
+        title="فضایی که برای شما ساخته می‌شود"
+        description="از طراحی آشپزخانه تا جزئیات دکوراسیون داخلی، متناسب با سبک زندگی شما."
+      />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-[1.05fr_1fr] md:gap-4">
         {expertise.map((item, index) => (
