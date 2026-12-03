@@ -42,7 +42,7 @@ export default async function AdminDetailsOrder({
     : "نامشخص";
 
   return (
-    <div className="space-y-8 py-6">
+    <div className="min-w-0 space-y-6">
       {/* هدر صفحه */}
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
@@ -52,18 +52,18 @@ export default async function AdminDetailsOrder({
           >
             ← بازگشت به لیست سفارش‌ها
           </Link>
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
-            <Receipt className="text-primary h-6 w-6 dark:text-neutral-500" />
+          <h2 className="text-foreground flex items-center gap-2 text-2xl font-bold md:text-3xl">
+            <Receipt className="text-primary size-6 shrink-0" />
             جزئیات سفارش
           </h2>
-          <p className="text-muted-foreground mt-2 text-sm dark:text-neutral-500">
+          <p className="text-muted-foreground mt-2 break-all text-sm">
             کد پیگیری سفارش: {order.refNumber}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {order.isPaid ? (
-            <Badge className="rounded-full bg-green-600 px-3 py-1 text-sm text-white">
+            <Badge className="rounded-full bg-green-100 px-3 py-1 text-sm text-green-800 dark:bg-green-950 dark:text-green-300">
               پرداخت شده
             </Badge>
           ) : (
@@ -77,16 +77,16 @@ export default async function AdminDetailsOrder({
 
           <Badge
             variant="outline"
-            className="outline-primary rounded-full px-3 py-1 text-sm outline-1 dark:text-neutral-700 dark:outline-1 dark:outline-neutral-600"
+            className="border-border text-foreground rounded-full px-3 py-1 text-sm"
           >
             {order.isDelivered ? "تحویل داده شده" : "در حال پردازش"}
           </Badge>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-3">
         {/* ستون راست: اطلاعات خریدار، آدرس، محصولات */}
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-5 xl:col-span-2">
           {/* اطلاعات خریدار — فقط ادمین این را می‌بیند */}
           <Card>
             <CardHeader>
@@ -147,7 +147,7 @@ export default async function AdminDetailsOrder({
                 {order.items.map((item) => (
                   <div
                     key={`${item.productId}-${item.variantId ?? "default"}`}
-                    className="flex items-center gap-4 py-4"
+                    className="flex min-w-0 flex-wrap items-center gap-3 py-4"
                   >
                     <div className="bg-muted relative h-16 w-16 shrink-0 overflow-hidden rounded-md border">
                       <Image
@@ -158,7 +158,7 @@ export default async function AdminDetailsOrder({
                       />
                     </div>
 
-                    <div className="flex-1 space-y-1">
+                    <div className="min-w-0 flex-1 space-y-1">
                       <h4 className="line-clamp-1 text-sm font-medium sm:text-base">
                         {item.name}
                       </h4>
@@ -184,7 +184,7 @@ export default async function AdminDetailsOrder({
 
         {/* ستون چپ: خلاصه فاکتور + اقدامات ادمین */}
         <div className="space-y-6">
-          <Card className="sticky top-24">
+          <Card className="xl:sticky xl:top-24">
             <CardHeader>
               <CardTitle className="text-lg">خلاصه فاکتور</CardTitle>
             </CardHeader>
@@ -200,30 +200,30 @@ export default async function AdminDetailsOrder({
               <Separator />
 
               <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">
                     مبلغ کل محصولات:
                   </span>
                   <span>{formatPrice(order.itemsPrice)}</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">
                     مالیات بر ارزش افزوده:
                   </span>
                   <span>{formatPrice(order.taxPrice)}</span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">روش پرداخت:</span>
                   <span>{paymentMethodLabel}</span>
                 </div>
                 {order.isPaid && order.paidAt && (
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2">
                     <span className="text-muted-foreground">تاریخ پرداخت:</span>
                     <span>{format(order.paidAt, "yyyy/MM/dd HH:mm")}</span>
                   </div>
                 )}
                 {order.isDelivered && order.deliveredAt && (
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-2">
                     <span className="text-muted-foreground">تاریخ تحویل:</span>
                     <span>{format(order.deliveredAt, "yyyy/MM/dd HH:mm")}</span>
                   </div>

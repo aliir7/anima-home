@@ -49,9 +49,9 @@ function DeleteMaterialModal({
   };
   return (
     <Dialog open={!!materialId} onOpenChange={onClose}>
-      <DialogContent className="max-w-sm dark:text-white">
+      <DialogContent className="admin-dialog max-w-sm">
         <DialogHeader>
-          <DialogTitle className="mr-4 text-right">
+          <DialogTitle className="text-start">
             آیا از حذف متریال مطمئن هستید؟
           </DialogTitle>
           <DialogDescription></DialogDescription>
@@ -60,14 +60,14 @@ function DeleteMaterialModal({
           <Button
             variant="outline"
             onClick={onClose}
-            className="cursor-pointer transition-all duration-300 dark:hover:bg-neutral-700"
+            className="min-h-11 cursor-pointer rounded-full"
           >
             انصراف
           </Button>
           <Button
             variant="destructive"
             onClick={handleDelete}
-            className="dark:hover:bg-destructive/50 cursor-pointer transition-all duration-300"
+            className="min-h-11 cursor-pointer rounded-full"
             disabled={isPending}
           >
             {isPending ? "در حال حذف..." : "حذف"}

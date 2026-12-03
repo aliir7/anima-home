@@ -6,7 +6,7 @@ type MaterialsTableSkeletonProps = {
 
 function MaterialsTableSkeleton({ rows = 6 }: MaterialsTableSkeletonProps) {
   return (
-    <div className="rounded-lg border">
+    <div className="admin-table overflow-x-auto">
       <table className="w-full">
         <thead className="bg-muted">
           <tr>

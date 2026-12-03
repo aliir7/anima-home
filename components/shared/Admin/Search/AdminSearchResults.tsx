@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   FolderKanban,
   Layers,
-  Loader2,
   Package,
   Search,
   ShoppingBag,
@@ -14,6 +13,7 @@ import {
 import Link from "next/link";
 import type { RefObject } from "react";
 
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/utils";
 import type { AdminSearchResult } from "@/types";
@@ -29,12 +29,12 @@ const TYPE_CONFIG: Record<
     color: string;
   }
 > = {
-  order: { label: "سفارش", icon: ShoppingBag, color: "text-blue-500" },
-  user: { label: "کاربر", icon: Users, color: "text-green-500" },
-  product: { label: "محصول", icon: Package, color: "text-purple-500" },
-  coupon: { label: "کد تخفیف", icon: Ticket, color: "text-orange-500" },
-  material: { label: "متریال", icon: Layers, color: "text-teal-500" },
-  project: { label: "پروژه", icon: FolderKanban, color: "text-pink-500" },
+  order: { label: "سفارش", icon: ShoppingBag, color: "text-primary" },
+  user: { label: "کاربر", icon: Users, color: "text-primary" },
+  product: { label: "محصول", icon: Package, color: "text-primary" },
+  coupon: { label: "کد تخفیف", icon: Ticket, color: "text-primary" },
+  material: { label: "متریال", icon: Layers, color: "text-primary" },
+  project: { label: "پروژه", icon: FolderKanban, color: "text-primary" },
 };
 
 type AdminSearchResultsProps = {
@@ -61,7 +61,7 @@ function AdminSearchResults({
   if (isLoading) {
     return (
       <div className="text-muted-foreground flex items-center justify-center gap-2 px-4 py-7 text-sm">
-        <Loader2 className="text-primary size-4 animate-spin" />
+        <Spinner className="text-primary size-4 motion-reduce:animate-none" />
         <span>در حال جستجو...</span>
       </div>
     );

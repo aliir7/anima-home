@@ -6,6 +6,8 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Separator } from "@/components/ui/separator";
+import ModeToggle from "@/components/shared/Header/ModeToggle";
+import "./admin.css";
 import type { Metadata } from "next";
 import AdminSearch from "@/components/shared/Admin/Search/AdminSearch";
 import AdminBreadcrumb from "@/components/shared/Admin/AdminBreadcrumb";
@@ -28,21 +30,22 @@ export default async function AdminLayout({
   const session = await requireAdmin();
 
   return (
-    <SidebarProvider>
+    <SidebarProvider dir="rtl" className="admin-shell bg-background text-foreground">
       <AppSidebar session={session} />
 
-      <SidebarInset className="md:mr-[--sidebar-width] md:ml-0">
+      <SidebarInset className="min-w-0 bg-background">
         {/* Header */}
-        <header className="flex h-16 items-center gap-2 px-4">
-          <SidebarTrigger className="dark:text-neutral-50" />
+        <header className="admin-toolbar bg-card border-border sticky top-0 z-20 flex min-h-16 flex-wrap items-center gap-2 border-b px-4 py-2 md:px-6">
+          <SidebarTrigger className="size-11 rounded-xl" />
           <Separator orientation="vertical" className="h-4" />
 
-          <AdminBreadcrumb />
+          <div className="min-w-0 flex-1"><AdminBreadcrumb /></div>
           <AdminSearch />
+          <ModeToggle className="text-muted-foreground" />
         </header>
 
         {/* Page Content */}
-        <main className="flex flex-1 flex-col gap-6 p-6">{children}</main>
+        <div className="admin-content mx-auto flex w-full max-w-[1600px] min-w-0 flex-1 flex-col gap-6 p-4 md:p-6 xl:p-8">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

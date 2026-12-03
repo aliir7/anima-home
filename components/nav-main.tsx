@@ -35,7 +35,7 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel className="text-sidebar-foreground/75">مدیریت سایت</SidebarGroupLabel>
 
       <SidebarMenu>
         {items.map((item) => {
@@ -47,8 +47,9 @@ export function NavMain({
                   asChild
                   isActive={item.isActive}
                   tooltip={item.title}
+                  className="min-h-11 rounded-xl gap-3 data-[active=true]:font-semibold"
                 >
-                  <Link href={item.url}>
+                  <Link href={item.url} aria-current={item.isActive ? "page" : undefined}>
                     {item.icon && <item.icon />}
                     <span>{item.title}</span>
                   </Link>
@@ -67,10 +68,10 @@ export function NavMain({
             >
               <SidebarMenuItem>
                 <CollapsibleTrigger asChild>
-                  <SidebarMenuButton tooltip={item.title}>
+                  <SidebarMenuButton tooltip={item.title} className="min-h-11 rounded-xl gap-3">
                     {item.icon && <item.icon />}
                     <span>{item.title}</span>
-                    <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                    <ChevronRight className="ms-auto motion-safe:transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                   </SidebarMenuButton>
                 </CollapsibleTrigger>
 

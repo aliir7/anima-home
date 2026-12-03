@@ -63,7 +63,7 @@ export default function UserRoleToggle({
       </div>
 
       <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent className="max-w-sm dark:text-white">
+        <AlertDialogContent className="admin-dialog max-w-sm">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-right">
               {isAdmin
@@ -84,9 +84,9 @@ export default function UserRoleToggle({
               <button
                 onClick={handleConfirm}
                 disabled={isPending}
-                className="bg-primary hover:bg-primary/90 flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {isPending && <Spinner width={3} height={3} />}
+                {isPending && <Spinner className="size-4 motion-reduce:animate-none" />}
                 تایید
               </button>
             </AlertDialogAction>

@@ -1,6 +1,8 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import DeleteDialog from "@/components/shared/DeleteDialog";
 import PaginationControls from "@/components/shared/Pagination/PaginationControls";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -45,7 +47,7 @@ export default async function AdminOrdersPage({
   // 4. مدیریت حالت خطا (Guard Clause)
   if (!result.success) {
     return (
-      <div className="rounded-md border border-red-200 bg-red-50 p-4 text-red-600">
+      <div role="alert" className="admin-error">
         <h2>متاسفانه مشکلی پیش آمد:</h2>
         <p>
           {result.error.type === "custom"
@@ -60,8 +62,10 @@ export default async function AdminOrdersPage({
   const { ordersList, totalPages } = result.data!;
 
   return (
-    <div className="overflow-x-auto">
-      <Table className="w-full table-fixed dark:text-neutral-50">
+    <div className="min-w-0 space-y-6">
+      <AdminPageHeading title="مدیریت سفارش‌ها" description="پیگیری سفارش‌ها، پرداخت و ارسال." />
+      <div className="admin-table admin-wide-table">
+      <Table className="w-full min-w-[800px]">
         <TableHeader>
           <TableRow>
             <TableHead className="w-35 text-right">شماره ارجاع</TableHead>
@@ -77,7 +81,7 @@ export default async function AdminOrdersPage({
         <TableBody>
           {ordersList.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={7} className="py-6 text-center">
+              <TableCell colSpan={7} className="py-12 text-center text-muted-foreground">
                 هیچ سفارشی یافت نشد.
               </TableCell>
             </TableRow>
@@ -101,15 +105,15 @@ export default async function AdminOrdersPage({
                 </TableCell>
 
                 <TableCell className="w-40 text-right">
-                  {order.isPaid && order.paidAt
-                    ? format(order.paidAt, "yyyy/MM/dd")
-                    : "پرداخت نشده"}
+                  <Badge variant="outline" className={order.isPaid && order.paidAt ? "rounded-full border-transparent bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300" : "rounded-full border-transparent bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300"}>
+                    {order.isPaid && order.paidAt ? format(order.paidAt, "yyyy/MM/dd") : "پرداخت نشده"}
+                  </Badge>
                 </TableCell>
 
                 <TableCell className="w-40 text-right">
-                  {order.isDelivered && order.deliveredAt
-                    ? format(order.deliveredAt, "yyyy/MM/dd")
-                    : "ارسال نشده"}
+                  <Badge variant="outline" className={order.isDelivered && order.deliveredAt ? "rounded-full border-transparent bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300" : "rounded-full border-transparent bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300"}>
+                    {order.isDelivered && order.deliveredAt ? format(order.deliveredAt, "yyyy/MM/dd") : "ارسال نشده"}
+                  </Badge>
                 </TableCell>
 
                 {/* ✅ Actions – FIXED */}
@@ -129,6 +133,7 @@ export default async function AdminOrdersPage({
           )}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 }

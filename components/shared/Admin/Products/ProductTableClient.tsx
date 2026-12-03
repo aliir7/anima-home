@@ -56,19 +56,19 @@ function ProductTableClient({
   return (
     <>
       {/* دکمه ساخت پروژه */}
-      <div className="mb-4 flex justify-start">
+      <div className="mb-4 flex flex-wrap items-center justify-start gap-3">
         <Button
-          className="bg-primary hover:bg-primary/80 cursor-pointer rounded-full text-white dark:bg-neutral-800 dark:hover:bg-neutral-600"
+          className="min-h-11 cursor-pointer rounded-full px-5"
           onClick={() => router.push(`${basePath}/new`)}
         >
           <Plus className="ml-2 h-4 w-4" /> ایجاد محصول جدید
         </Button>
       </div>
-      <div className="rounded-lg border">
+      <div className="admin-table">
         <Table>
           <TableHeader className="bg-muted">
             <TableRow>
-              <TableHead className="text-right">نام پروژه</TableHead>
+              <TableHead className="text-right">نام محصول</TableHead>
               <TableHead className="text-right">در گروه</TableHead>
               <TableHead className="text-right">دسته‌بندی</TableHead>
               <TableHead className="text-right">تاریخ ایجاد</TableHead>
@@ -93,7 +93,7 @@ function ProductTableClient({
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" aria-label="عملیات محصول" className="size-11 rounded-xl">
                           <MoreVertical className="h-5 w-5" />
                         </Button>
                       </DropdownMenuTrigger>
@@ -119,7 +119,7 @@ function ProductTableClient({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={5} className="py-6 text-center">
+                <TableCell colSpan={5} className="py-12 text-center text-muted-foreground">
                   هیچ محصولی یافت نشد.
                 </TableCell>
               </TableRow>

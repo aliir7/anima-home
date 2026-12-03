@@ -11,11 +11,11 @@ type CouponStatusProps = Pick<SectionCommonProps, "setValue"> & {
 
 function CouponStatus({ isActive, setValue }: CouponStatusProps) {
   return (
-    <section className="space-y-3 dark:text-neutral-100">
+    <section className="space-y-3 text-foreground">
       <div className="border-b pb-2 text-right">
         <h3 className="text-sm font-medium">وضعیت کد تخفیف</h3>
       </div>
-      <div className="flex items-center justify-between gap-4 rounded-lg border p-3">
+      <div className="bg-muted border-border flex items-center justify-between gap-4 rounded-xl border p-4">
         <div className="space-y-0.5 text-right">
           <Label
             htmlFor="isActive"

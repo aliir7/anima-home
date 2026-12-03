@@ -45,7 +45,7 @@ function CouponFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         dir="rtl"
-        className="max-h-[90vh] max-w-xl overflow-y-auto"
+        className="admin-dialog max-w-xl"
       >
         <DialogHeader className="items-end text-right sm:text-right dark:text-neutral-50">
           <DialogTitle className="mt-4 w-full text-right text-lg font-semibold">
@@ -96,14 +96,14 @@ function CouponFormDialog({
               variant="outline"
               disabled={isSubmitting}
               onClick={() => handleCancel(() => onOpenChange(false))}
-              className="dark:text-muted-foreground w-full rounded-full sm:w-auto"
+              className="min-h-11 w-full rounded-full sm:w-auto"
             >
               انصراف
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-full sm:w-auto"
+              className="min-h-11 w-full rounded-full sm:w-auto"
             >
               {isSubmitting
                 ? "در حال ذخیره..."

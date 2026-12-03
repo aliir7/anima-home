@@ -75,10 +75,10 @@ function AdminSearch() {
         dir="rtl"
         className={cn(
           "flex w-[min(90vw,25rem)] flex-col overflow-hidden",
-          "max-h-[min(70vh,28rem)] rounded-xl p-0",
+          "max-h-[min(70dvh,28rem)] rounded-2xl p-0",
           // ✅ دارک‌مود: توکن‌های تم + سایه متناسب با تم
           "border-border/60 bg-popover text-popover-foreground",
-          "dark:border-border/40 shadow-lg dark:shadow-black/30",
+          "shadow-md",
         )}
         onOpenAutoFocus={(event) => {
           event.preventDefault();

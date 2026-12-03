@@ -24,13 +24,13 @@ function CategoryFormModal({ open, onOpenChange, initialData, mode }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl">
+      <DialogContent className="admin-dialog max-w-xl">
         <DialogHeader>
-          <DialogTitle className="mt-4 mr-2 mb-2 pt-2 text-right">
+          <DialogTitle className="pt-2 text-start">
             {isEdit ? "ویرایش دسته‌بندی" : "ایجاد دسته‌بندی جدید"}
           </DialogTitle>
 
-          <DialogDescription className="text-muted-foreground mt-1 mr-2 text-right text-sm">
+          <DialogDescription className="text-muted-foreground text-start text-sm leading-7">
             لطفاً اطلاعات دسته‌بندی را وارد کنید.
           </DialogDescription>
         </DialogHeader>

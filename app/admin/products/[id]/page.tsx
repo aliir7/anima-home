@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import ProductForm from "@/components/shared/Admin/Products/ProductForm";
 import { getAllProductCategories } from "@/db/queries/categoriesQueries";
 import { getProductById } from "@/lib/actions/product.actions";
@@ -30,10 +31,8 @@ export default async function AdminProductUpdatePage({
     : [];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8">
-      <h1 className="h2-bold text-2xl font-bold">
-        ویرایش محصول: {product.title}
-      </h1>
+    <div className="mx-auto w-full max-w-6xl min-w-0 space-y-6">
+      <AdminPageHeading title={<>ویرایش محصول: {product.title}</>} description="اطلاعات محصول را بررسی و ویرایش کنید." />
 
       <ProductForm
         type="Update"

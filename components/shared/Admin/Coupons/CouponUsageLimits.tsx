@@ -15,8 +15,8 @@ function CouponUsageLimits({
   expiresAt,
 }: CouponUsageLimitsProps) {
   return (
-    <section className="space-y-6 dark:text-neutral-100">
-      <div className="space-y-2 border-b pb-2 text-right">
+    <section className="space-y-5 text-foreground">
+      <div className="border-border space-y-2 border-b pb-3 text-start">
         <h3 className="text-sm font-medium">محدودیت‌های استفاده</h3>
         <p className="text-muted-foreground mt-2 text-xs">
           شرایط و تعداد دفعات قابل استفاده از این کد را مشخص کنید.

@@ -27,7 +27,7 @@ export default function AdminBreadcrumb() {
   if (pathname === "/admin") {
     return (
       <Breadcrumb>
-        <BreadcrumbList>
+        <BreadcrumbList className="gap-1.5 text-xs md:text-sm">
           <BreadcrumbItem>
             <BreadcrumbPage>داشبورد</BreadcrumbPage>
           </BreadcrumbItem>
@@ -47,7 +47,7 @@ export default function AdminBreadcrumb() {
 
   return (
     <Breadcrumb>
-      <BreadcrumbList>
+      <BreadcrumbList className="gap-1.5 text-xs md:text-sm">
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link href="/admin">داشبورد</Link>

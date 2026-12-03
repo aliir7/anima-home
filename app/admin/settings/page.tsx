@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import { getSiteSettings } from "@/lib/actions/settings.actions";
 import { requireAdmin } from "@/lib/auth/authGuard";
@@ -16,9 +17,7 @@ async function AdminSettingsPage() {
 
   return (
     <section className="space-y-6">
-      <h2 className="text-primary text-xl font-semibold dark:text-neutral-100">
-        تنظیمات سایت
-      </h2>
+      <AdminPageHeading title="تنظیمات سایت" description="اطلاعات تماس و شبکه‌های اجتماعی سایت." />
       <SettingsForm initialValues={settings} />
     </section>
   );

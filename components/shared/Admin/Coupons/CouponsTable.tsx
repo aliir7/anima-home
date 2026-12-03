@@ -37,15 +37,15 @@ export default function CouponsTable({
             setEditing(null);
             setOpenForm(true);
           }}
-          className="rounded-full"
+          className="min-h-11 rounded-xl"
         >
           <Plus className="ml-2 h-4 w-4" />
           کد تخفیف جدید
         </Button>
       </div>
 
-      <div className="overflow-x-auto">
-        <Table className="w-full dark:text-neutral-50">
+      <div className="admin-table">
+        <Table className="w-full">
           <TableHeader>
             <TableRow>
               <TableHead className="text-right">کد</TableHead>
@@ -60,7 +60,7 @@ export default function CouponsTable({
           <TableBody>
             {couponsList.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-6 text-center">
+                <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
                   هیچ کد تخفیفی ثبت نشده است.
                 </TableCell>
               </TableRow>
@@ -90,7 +90,7 @@ export default function CouponsTable({
 
                   <TableCell className="text-right">
                     {coupon.isActive ? (
-                      <Badge className="bg-green-600 text-white">فعال</Badge>
+                      <Badge className="bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300">فعال</Badge>
                     ) : (
                       <Badge variant="outline">غیرفعال</Badge>
                     )}

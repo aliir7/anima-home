@@ -65,7 +65,7 @@ export default function OrderStatusActions({
         <Button
           onClick={handleConfirmPayment}
           disabled={isConfirmingPayment}
-          className="w-full bg-green-600 text-white hover:bg-green-700"
+          className="min-h-11 w-full rounded-full"
         >
           {isConfirmingPayment ? (
             <Spinner className="ml-2 h-4 w-4" />
@@ -81,7 +81,7 @@ export default function OrderStatusActions({
           onClick={handleMarkDelivered}
           disabled={isMarkingDelivered}
           variant="outline"
-          className="w-full"
+          className="min-h-11 w-full rounded-full"
         >
           {isMarkingDelivered ? (
             <Spinner className="ml-2 h-4 w-4" />

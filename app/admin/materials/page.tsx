@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import MaterialsTable from "@/components/shared/Admin/Materials/MaterialsTable";
 import {
   getAllMaterials,
@@ -32,14 +33,12 @@ async function AdminMaterialsPage({ searchParams }: AdminMaterialsPageProps) {
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
   if (!materialsResult.success) {
-    return <p>خطا در دریافت اطلاعات</p>;
+    return <p role="alert" className="admin-error">خطا در دریافت اطلاعات</p>;
   }
 
   return (
-    <section>
-      <div>
-        <h2 className="mx-2 mb-6 text-xl font-semibold">لیست متریال‌ها</h2>
-      </div>
+    <section className="min-w-0 space-y-6">
+      <AdminPageHeading title="مدیریت متریال" description="کاتالوگ‌ها و اطلاعات متریال را مدیریت کنید." />
       <MaterialsTable
         materials={materials}
         currentPage={currentPage}
