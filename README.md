@@ -1,105 +1,108 @@
-# Anima Home
+# Anima Home — Signature Edition
 
-A production-ready **full-stack company website and e-commerce platform** built with Next.js, designed for a Persian RTL audience.
+**Version 2.0.0** · Persian RTL corporate website, interior-design portfolio and e-commerce application.
 
-🔗 **Live:** https://anima-home.ir
+Live website: [anima-home.ir](https://anima-home.ir)  
+Release history: [CHANGELOG.md](CHANGELOG.md)
 
-## 🚀 About the Project
+Anima Home combines a branded public website with project and material showcases, a product catalog, customer accounts and an administrative workspace.
 
-Anima Home is a real-world web application combining a corporate website with an e-commerce platform.
+## Product features
 
-The project covers the complete flow from product management and authentication to shopping cart, checkout, orders, and customer account management.
+### Public website
+- Responsive, mobile-first RTL layout with an app-style bottom navigation.
+- Olive, wood and cream brand palette; semantic light/dark theme tokens; local Dastkhat FaNum typography.
+- Editorial homepage, project galleries and image lightbox, material catalog and informational pages.
+- Metadata, canonical URLs, project structured data, crawlable pagination and sitemap.
 
-## ✨ Key Features
+### Commerce and accounts
+- Product catalog, variants, stock and pricing, shopping cart, coupons, checkout and order history.
+- Email/password and phone OTP authentication with native SMS autofill where supported.
+- Customer account pages, branded loading, error and not-found states, and Sonner notifications.
 
-- 🏢 Corporate website with Projects, Services, Materials and Blog sections
-- 🛍️ Product catalog with variants, pricing, discounts and stock management
-- 🛒 Shopping cart and checkout flow
-- 📦 Order creation and order management
-- 👤 Customer account and order history
-- 🔐 Authentication with email/password and phone OTP
-- 👨‍💼 Admin dashboard for products, projects, users, orders and coupons
-- 📁 Secure image, PDF and video uploads
-- 🔎 SEO-friendly dynamic routes and sitemap
-- 📱 Responsive Persian RTL UI
-- ⚡ Server Actions with server-side validation and authorization
+### Administration
+- Thirteen management routes covering dashboard, projects, materials, products, categories, orders, users, coupons, settings and tools.
+- Sales trend chart, payment distribution for recent orders, recent projects and live Persian calendar clock (Tehran time).
+- Responsive RTL sidebar, searchable navigation, tables, forms and mobile-friendly dialogs.
+- Existing server-side authorization and business workflows retained; tools section remains a placeholder.
 
-## 🛠️ Tech Stack
+## Technology
 
-**Frontend**
+| Layer | Technologies |
+| --- | --- |
+| Application | Next.js 16 App Router, React 19, TypeScript |
+| UI | Tailwind CSS 4, shadcn/ui, Radix UI, Lucide, Sonner |
+| Forms and charts | React Hook Form, Zod, Recharts |
+| Data | PostgreSQL, Drizzle ORM |
+| Auth | Better Auth, email/password and SMS OTP |
+| Storage | S3-compatible object storage |
 
-- Next.js 16 — App Router
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- shadcn/ui
-- React Hook Form
-
-**Backend & Database**
-
-- Next.js Server Actions & Route Handlers
-- Drizzle ORM
-- PostgreSQL
-- Zod
-- Better Auth
-
-**Infrastructure**
-
-- Chabokan PaaS
-- Arvan Cloud Object Storage
-- S3-compatible storage
-
-## 🔐 Security
-
-Security was considered throughout the application:
-
-- Server-side authentication and authorization
-- Protected admin and customer routes
-- Role-based admin access
-- Zod validation for user input
-- Rate limiting for sensitive operations
-- HTTP-only secure cookies
-- Resource ownership checks
-- Security headers and Content Security Policy
-- Restricted upload MIME types and file sizes
-
-## 📁 Architecture
+## Architecture
 
 ```text
 app/
-├── (auth)/          # Authentication pages
-├── (root)/          # Public website & shop
-├── admin/           # Admin dashboard
-└── api/             # API route handlers
+├── (auth)/                  # Authentication
+├── (root)/                  # Public website, shop and customer account
+├── admin/                   # Management routes and scoped admin styles
+├── api/                     # Authentication and storage route handlers
+├── fonts/                   # Local typography
+├── globals.css              # Shared design tokens and global styles
+├── loading.tsx              # Brand loading state
+├── not-found.tsx            # Branded 404
+├── error.tsx                # Error recovery
+└── global-error.tsx         # Root-layout error fallback
 
-components/          # Reusable UI components
-db/                  # Drizzle schema & migrations
+components/
+├── ui/                      # Shared UI primitives and Toaster
+└── shared/                  # Feature components, including Admin
+db/
+├── queries/                 # Database reads
+└── schema/                  # Drizzle schemas
+hooks/                       # Shared client hooks
 lib/
-├── actions/         # Server Actions
-├── auth/            # Authentication & authorization
-├── queries/         # Database queries
-└── validations/     # Zod schemas
+├── actions/                 # Server Actions
+├── auth/                    # Authorization helpers
+├── constants/               # Shared configuration and routes
+├── services/                # Service integrations
+├── utils/                   # Shared utilities
+└── validations/             # Validation schemas
+public/                      # Static assets
 ```
 
-## 💡 What This Project Demonstrates
+## Local development
 
-This project demonstrates practical experience with:
+Use a Node.js version compatible with the project's installed Next.js version. Configure the local environment using the application's existing database, authentication, SMS, email, storage and payment settings. Environment files are intentionally excluded from Git; never commit secrets.
 
-- Building full-stack applications with **Next.js App Router**
-- Designing database schemas with **PostgreSQL + Drizzle ORM**
-- Implementing authentication and authorization
-- Building reusable and responsive UI components
-- Working with Server Actions and server-side data fetching
-- Form handling and validation
-- E-commerce business logic
-- File storage and upload security
-- SEO and performance considerations
-- Deploying and maintaining a production web application
+With the existing local environment configured:
 
-## 📌 Development Focus
+```bash
+npm install
+npm run dev
+```
 
-The project is intentionally kept **simple, maintainable and practical**, avoiding unnecessary abstractions and over-engineering.
+Open http://localhost:3000.
 
----
+Before deployment:
 
-**Built with Next.js, TypeScript and PostgreSQL.**
+```bash
+npx tsc --noEmit
+npm run build
+npm run start
+```
+
+The production server requires the configured services. Do not run schema-changing or seed commands against production solely to deploy the 2.0.0 redesign.
+
+## Security and deployment
+
+The application retains server-side authorization, protected routes, validation, storage restrictions and configured security headers. Release 2.0.0 does not introduce database schema changes or migrations. The existing site-settings read is deferred to request time to avoid connecting to the database during prerendering.
+
+Review the changelog and complete regression testing before publishing. Browser and production checks must be verified in the target environment; release documentation is not a certification of security or build success.
+
+## Release workflow
+
+1. Complete type checking, production build and functional regression tests.
+2. Review and merge the release pull request into `main`.
+3. Tag the merged commit `v2.0.0` and publish a GitHub Release using the changelog.
+4. Verify the deployed website and management workflows.
+
+Built with Next.js, TypeScript and PostgreSQL.
