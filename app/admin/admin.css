@@ -21,7 +21,15 @@
 }
 [data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="menu-button"]:not(.admin-account-trigger) { min-height: 2.75rem; }
 [data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="menu-button"] svg { flex-shrink: 0; }
-.admin-shell [data-collapsible="icon"] [data-sidebar="content"] { overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+/* Hide only the scrollbar; retain wheel, touch and keyboard scrolling. */
+[data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="content"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+[data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="content"]::-webkit-scrollbar {
+  display: none;
+}
 .admin-shell [data-collapsible="icon"] [data-sidebar="menu-item"] { width: 2.75rem; }
 .admin-shell [data-collapsible="icon"] [data-sidebar="footer"] { padding-inline: .75rem; }
 [data-sidebar="sidebar"][data-mobile="true"]:has(.admin-brand) {
