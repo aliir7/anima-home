@@ -84,7 +84,7 @@ export default function ShopContent({
 
       {/* Grid */}
       {items.length > 0 ? (
-        <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 min-[390px]:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid auto-rows-fr grid-cols-1 items-stretch md:auto-rows-auto gap-4 min-[390px]:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {items.map((item, index) => (
             <ProductCard
               key={item.id}
@@ -100,10 +100,11 @@ export default function ShopContent({
 
       {/* Pagination (Uncomment when ready) */}
       {totalPages > 1 && (
-        <div className="flex justify-center pt-8">
+        <div className="flex justify-center">
           <PaginationControls
             totalPages={totalPages}
             currentPage={currentPage}
+            basePath="/shop"
           />
         </div>
       )}

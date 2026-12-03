@@ -66,11 +66,11 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         )}
       </Link>
 
-      <CardContent className="flex min-w-0 flex-1 flex-col gap-3 p-3 md:p-5">
+      <CardContent className="flex min-w-0 flex-1 flex-col gap-3 p-3 md:gap-2 md:p-5">
         {/* Title + Rating */}
         <div className="flex items-start gap-3">
           <Link href={href} className="min-w-0 flex-1">
-            <h2 className="group-hover:text-primary line-clamp-2 min-h-12 text-sm leading-6 font-semibold md:min-h-14 md:text-base md:leading-7">
+            <h2 className="group-hover:text-primary line-clamp-2 min-h-12 text-sm leading-6 font-semibold md:min-h-0 md:text-base md:leading-7">
               {product.title}
             </h2>
           </Link>
@@ -80,7 +80,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         {/* Variant */}
 
         {/* Description */}
-        <div className="min-h-12">
+        <div className="min-h-12 md:min-h-0">
           {product.shortDescription && (
             <p className="text-muted-foreground line-clamp-2 text-sm leading-5">
               {product.shortDescription}
@@ -89,12 +89,12 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         </div>
 
         {/* Divider */}
-        <div className="my-1 border-t" />
+        <div className="my-1 border-t md:hidden" />
 
         {/* Bottom */}
-        <div className="mt-auto flex min-w-0 flex-col gap-3">
+        <div className="mt-auto flex min-w-0 flex-col gap-3 md:gap-2 md:border-t md:pt-3">
           {/* Price */}
-          <div className="min-w-0 min-h-10">
+          <div className="min-w-0 min-h-10 md:min-h-0">
             {isOutOfStock ? (
               <span className="block text-xs font-semibold whitespace-nowrap text-primary lg:text-sm">
                 تماس بگیرید
