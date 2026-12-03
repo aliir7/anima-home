@@ -73,15 +73,15 @@ export function ProductReviewsSection({
   };
 
   return (
-    <div className="mt-12 space-y-6">
-      <Card>
+    <div className="space-y-6">
+      <Card className="border-border rounded-2xl shadow-none md:rounded-3xl">
         <CardHeader>
-          <CardTitle>امتیاز و دیدگاه کاربران</CardTitle>
+          <CardTitle><h2 className="text-foreground text-xl font-bold">امتیاز و دیدگاه کاربران</h2></CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-6">
           {/* Rating summary */}
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Rating rate={Number(product.rating)} size={22} />
             <span className="text-xl font-bold">{product.rating}</span>
             <span className="text-muted-foreground">
@@ -101,7 +101,7 @@ export function ProductReviewsSection({
             ) : (
               <Button
                 variant="outline"
-                className="rounded-full"
+                className="min-h-11 rounded-full"
                 onClick={() => setShowForm(true)}
               >
                 ثبت نظر برای این محصول
@@ -125,7 +125,7 @@ export function ProductReviewsSection({
           ) : (
             <div className="space-y-5">
               {reviewsList.map((review) => (
-                <div key={review.id} className="space-y-1.5">
+                <div key={review.id} className="bg-muted/40 border-border space-y-2 rounded-xl border p-4">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-medium">
                       {review.user.name || "کاربر آنیماهوم"}
@@ -158,7 +158,7 @@ export function ProductReviewsSection({
                   size="sm"
                   onClick={handleLoadMore}
                   disabled={isLoadingMore}
-                  className="w-full rounded-full"
+                  className="min-h-11 w-full rounded-full"
                 >
                   {isLoadingMore ? "در حال بارگذاری..." : "نمایش نظرات بیشتر"}
                 </Button>

@@ -30,7 +30,7 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
   const isOutOfStock = firstVariant.stock === 0;
 
   return (
-    <Card className="group bg-card flex h-full flex-col gap-0 overflow-hidden rounded-2xl border py-0 shadow-none motion-safe:transition-shadow hover:shadow-sm focus-within:shadow-sm">
+    <Card className="group bg-card flex h-full min-w-0 flex-col gap-0 overflow-hidden rounded-2xl border py-0 shadow-none motion-safe:transition-shadow hover:shadow-sm focus-within:shadow-sm">
       {/* Image */}
       <Link
         href={href}
@@ -70,9 +70,9 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         {/* Title + Rating */}
         <div className="flex items-start gap-3">
           <Link href={href} className="min-w-0 flex-1">
-            <h3 className="group-hover:text-primary line-clamp-2 min-h-12 text-sm leading-6 font-semibold md:min-h-14 md:text-base md:leading-7">
+            <h2 className="group-hover:text-primary line-clamp-2 min-h-12 text-sm leading-6 font-semibold md:min-h-14 md:text-base md:leading-7">
               {product.title}
-            </h3>
+            </h2>
           </Link>
 
         </div>
@@ -101,12 +101,12 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
               </span>
             ) : discountPercent > 0 ? (
               <div className="flex min-w-0 flex-col">
-                <span className="text-muted-foreground text-[10px] whitespace-nowrap line-through">
+                <span className="text-muted-foreground break-words text-[10px] line-through">
                   {formatPrice(firstVariant.price)}
                 </span>
 
-                <div className="flex items-baseline gap-1 whitespace-nowrap">
-                  <span className="text-destructive text-sm font-bold lg:text-base">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-1">
+                  <span className="text-destructive break-all text-sm font-bold lg:text-base">
                     {discountedPrice.toLocaleString("fa-IR")}
                   </span>
 
@@ -116,8 +116,8 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
                 </div>
               </div>
             ) : (
-              <div className="flex items-baseline gap-1 whitespace-nowrap">
-                <span className="text-sm font-bold lg:text-base">
+              <div className="flex min-w-0 flex-wrap items-baseline gap-1">
+                <span className="break-words text-sm font-bold lg:text-base">
                   {formatPrice(firstVariant.price)}
                 </span>
               </div>

@@ -47,7 +47,7 @@ function ClientWrapper({
         </div>
       </div>
       {items.length > 0 ? (
-      <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <div className="grid grid-cols-1 md:auto-rows-fr items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {items.map((item, index) => (
           <ItemCard
             key={item.id}

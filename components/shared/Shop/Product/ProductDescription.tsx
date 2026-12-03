@@ -9,15 +9,15 @@ function ProductDescription({ content }: ProductDescriptionProps) {
   if (!content.trim()) return null;
 
   return (
-    <section className="mt-12">
-      <div className="border-border border-t pt-8">
-        <h2 className="text-primary mb-6 text-xl font-bold">
+    <section className="mt-8">
+      <div className="bg-card border-border rounded-2xl border p-5 md:rounded-3xl md:p-8">
+        <h2 className="text-foreground mb-6 text-xl font-bold">
           توضیحات محصول
         </h2>
 
         <div
           dir="rtl"
-          className="text-muted-foreground max-w-4xl text-sm leading-8"
+          className="text-muted-foreground max-w-4xl text-sm leading-8 md:text-base"
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}

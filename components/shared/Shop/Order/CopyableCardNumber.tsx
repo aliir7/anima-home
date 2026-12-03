@@ -52,8 +52,8 @@ export default function CopyableCardNumber({
           <Copy className="size-4" />
         )}
       </Button>
-      <span dir="rtl" className="text-foreground break-words text-sm font-bold tabular-nums md:text-lg">
-        {cardNumber}
+      <span dir="ltr" className="text-foreground break-words text-sm font-bold tabular-nums md:text-lg">
+        {rawValue.replace(/\s/g, "").match(/.{1,4}/g)?.join(" ") || cardNumber}
       </span>
     </div>
   );

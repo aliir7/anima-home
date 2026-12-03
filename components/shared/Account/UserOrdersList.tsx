@@ -28,13 +28,13 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
           className="bg-card text-card-foreground border-border hover:border-ring block rounded-2xl border p-4 motion-safe:transition-colors focus-visible:outline-ring focus-visible:outline-2 md:p-5"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <p className="text-muted-foreground text-sm">
                 {format(order.createdAt, "yyyy/MM/dd")}
               </p>
 
               <div className="space-y-1">
-                <p className="text-xs font-normal">
+                <p className="text-muted-foreground break-all text-xs font-normal">
                   کدرهگیری: {order.refNumber}
                 </p>
                 <p className="font-medium">
@@ -69,7 +69,7 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
               <div className="flex flex-col items-end gap-2">
                 <Badge
                   variant="outline"
-                  className="rounded-full px-2 py-1 dark:bg-neutral-200 dark:text-neutral-800"
+                  className="rounded-full border-border px-3 py-1 text-foreground"
                 >
                   {order.paymentMethod === "ONLINE"
                     ? "پرداخت آنلاین"

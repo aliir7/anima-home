@@ -5,7 +5,7 @@ import {
 import { PAGE_SIZE } from "@/lib/constants";
 import CollectionFrame from "@/components/shared/Page/CollectionFrame";
 import EmptyState from "@/components/shared/Page/EmptyState";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Layers3 } from "lucide-react";
 import { Material } from "@/types";
 import { Metadata } from "next";
 import MaterialsPageContent from "./MaterialsPageContent";
@@ -38,6 +38,13 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
     );
   }
 
+  if (materialsResult.success && materialsResult.data.length === 0) {
+    return (
+      <CollectionFrame label="متریال" eyebrow="MATERIAL LIBRARY" heading="متریال، جزئیات ماندگار" intro="کاتالوگ متریال و روکش‌ها">
+        <EmptyState icon={Layers3} title="متریالی موجود نیست" description="در حال حاضر کاتالوگی برای نمایش وجود ندارد." />
+      </CollectionFrame>
+    );
+  }
 
   const materials: Material[] = materialsResult.data;
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
