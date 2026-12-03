@@ -113,14 +113,14 @@ export default async function Footer() {
           <p>© {new Date().getFullYear()} آنیماهوم — تمام حقوق محفوظ است.</p>
           <p>
             طراحی و توسعه توسط{" "}
-            <Link
+            <a
               href="https://www.alirezaeii.ir/"
               target="_blank"
               rel="noopener noreferrer"
               className={linkClass}
             >
               علی رضایی
-            </Link>
+            </a>
           </p>
         </div>
       </div>
