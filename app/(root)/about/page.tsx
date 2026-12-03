@@ -68,7 +68,7 @@ export default function AboutPage() {
             </p>
           </div>
           <figure className="min-w-0 lg:p-4">
-            <div className="bg-muted relative aspect-4/3 overflow-hidden rounded-2xl md:rounded-3xl lg:shadow-xl lg:[transform:perspective(1100px)_rotateY(15deg)]">
+            <div className="bg-muted relative aspect-4/3 overflow-hidden rounded-2xl md:rounded-3xl lg:transform-[perspective(1100px)_rotateY(15deg)] lg:shadow-xl">
               <Image
                 src="/images/about/craftsmanship.webp"
                 alt="تصویر مفهومی دست‌های نجار هنگام رنده‌کردن چوب در کارگاه"
