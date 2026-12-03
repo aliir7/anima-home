@@ -49,6 +49,15 @@ export const publicRoutes = {
   contact: { href: "/contact", label: "تماس با ما" },
 } as const;
 
+// Supplemental footer navigation; keep legal links out of the primary navbar.
+export const footerRoutes = [
+  publicRoutes.about,
+  publicRoutes.contact,
+  { href: "/faq", label: "سؤالات متداول" },
+  { href: "/terms", label: "قوانین و مقررات" },
+  { href: "/privacy", label: "حریم خصوصی" },
+] as const;
+
 // Mobile navigation reuses public route labels and destinations.
 type MobileNavRoute = {
   href: string;
