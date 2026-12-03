@@ -73,6 +73,7 @@ export default function AboutPage() {
                 src="/images/about/craftsmanship.webp"
                 alt="تصویر مفهومی دست‌های نجار هنگام رنده‌کردن چوب در کارگاه"
                 fill
+                loading="eager"
                 sizes="(min-width: 1280px) 550px, (min-width: 1024px) 50vw, calc(100vw - 40px)"
                 className="object-cover"
               />
