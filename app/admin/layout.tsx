@@ -9,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import ModeToggle from "@/components/shared/Header/ModeToggle";
 import "./admin.css";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import AdminSearch from "@/components/shared/Admin/Search/AdminSearch";
 import AdminBreadcrumb from "@/components/shared/Admin/AdminBreadcrumb";
 
@@ -30,7 +31,7 @@ export default async function AdminLayout({
   const session = await requireAdmin();
 
   return (
-    <SidebarProvider dir="rtl" className="admin-shell bg-background text-foreground">
+    <SidebarProvider dir="rtl" className="admin-shell bg-background text-foreground" style={{ "--sidebar-width-icon": "4.25rem" } as CSSProperties}>
       <AppSidebar session={session} />
 
       <SidebarInset className="min-w-0 bg-background">
