@@ -43,9 +43,13 @@ export default function CartClientWrapper({
   };
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-8">
       {/* لیست آیتم‌ها */}
-      <div className="space-y-4 lg:col-span-8">
+      <div className="min-w-0 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-foreground text-lg font-semibold">اقلام انتخاب‌شده</h2>
+          <p className="text-muted-foreground text-sm">{optimisticCart.length} قلم کالا</p>
+        </div>
         {optimisticCart.map((item) => (
           <CartItems
             key={`${item.productId}-${item.variantId}`}
@@ -57,7 +61,7 @@ export default function CartClientWrapper({
       </div>
 
       {/* صورت‌حساب لحظه‌ای */}
-      <div className="lg:col-span-4">
+      <div className="min-w-0 lg:sticky lg:top-6">
         {/* وقتی روی + کلیک کنید، قیمت کل در CartSummary هم بدون مکث تغییر می‌کند */}
         <CartSummary cart={optimisticCartObject} />
       </div>
