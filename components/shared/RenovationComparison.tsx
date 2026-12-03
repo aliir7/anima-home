@@ -21,7 +21,7 @@ export default function RenovationComparison() {
           alt="آشپزخانه پیش از نوسازی کابینت"
           fill
           loading="lazy"
-          sizes="(min-width: 522px) 440px, calc(100vw - 82px)"
+          sizes="(min-width: 538px) 440px, calc(100vw - 98px)"
           className="object-cover"
         />
 
@@ -37,7 +37,7 @@ export default function RenovationComparison() {
             alt="آشپزخانه پس از نوسازی کابینت"
             fill
             loading="lazy"
-            sizes="(min-width: 522px) 440px, calc(100vw - 82px)"
+            sizes="(min-width: 538px) 440px, calc(100vw - 98px)"
             className="object-cover"
           />
         </div>
@@ -56,13 +56,13 @@ export default function RenovationComparison() {
         {/* Labels */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-3 top-3 z-2 flex justify-between gap-2 text-xs font-medium"
+          className="pointer-events-none absolute inset-x-2 top-2 z-2 flex justify-between gap-1 text-[11px] font-medium md:inset-x-3 md:top-3 md:gap-2 md:text-xs"
         >
-          <span className="bg-primary text-primary-foreground rounded-full px-3 py-1.5">
+          <span className="bg-primary text-primary-foreground rounded-full px-2.5 py-1.5 md:px-3">
             بعد از نوسازی
           </span>
 
-          <span className="rounded-full bg-black/75 px-3 py-1.5 text-white">
+          <span className="rounded-full bg-black/75 px-2.5 py-1.5 text-white md:px-3">
             قبل از نوسازی
           </span>
         </div>

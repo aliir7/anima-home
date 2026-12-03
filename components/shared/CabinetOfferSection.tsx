@@ -24,7 +24,7 @@ export default function CabinetOfferSection() {
       />
 
       {/* Offer card */}
-      <div className="bg-card text-card-foreground border-border grid items-center gap-6 rounded-2xl border p-5 shadow-sm md:gap-8 md:p-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-8">
+      <div className="bg-card text-card-foreground border-border mx-3 grid min-w-0 grid-cols-1 items-center gap-6 rounded-2xl border p-4 shadow-sm md:mx-0 md:gap-8 md:p-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-8">
         {/* Image */}
         <div className="min-w-0">
           <RenovationComparison />
