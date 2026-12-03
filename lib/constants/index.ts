@@ -21,6 +21,11 @@ import {
   MapPin,
   DraftingCompass,
   Hammer,
+  House,
+  Images,
+  UserRound,
+  LogIn,
+  type LucideIcon,
 } from "lucide-react";
 
 export const isProduction = process.env.NODE_ENV === "production";
@@ -43,6 +48,35 @@ export const publicRoutes = {
   about: { href: "/about", label: "درباره ما" },
   contact: { href: "/contact", label: "تماس با ما" },
 } as const;
+
+// Mobile navigation reuses public route labels and destinations.
+type MobileNavRoute = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+};
+
+export const mobileNavRoutes = [
+  { ...publicRoutes.projects, icon: Images },
+  { ...publicRoutes.materials, icon: Layers3 },
+  { ...publicRoutes.home, icon: House },
+  { ...publicRoutes.shop, icon: ShoppingBag },
+] as const satisfies readonly MobileNavRoute[];
+
+const signedInNavItem = { label: "حساب من", icon: UserRound } as const;
+
+export const mobileAccountNavRoutes = {
+  "/sign-in": { label: "ورود", icon: LogIn },
+  "/my-account": signedInNavItem,
+  "/admin": signedInNavItem,
+} as const;
+
+export type AccountHref = keyof typeof mobileAccountNavRoutes;
+
+export const accountNavActivePaths = [
+  ...Object.keys(mobileAccountNavRoutes),
+  "/sign-up",
+] as const;
 
 // user sidebar menu (used in header's user dropdown — quick links only)
 export const menu = [

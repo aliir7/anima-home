@@ -4,6 +4,7 @@ import { publicRoutes } from "@/lib/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/utils";
+import { isRouteActive } from "@/lib/utils/navigation";
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -11,9 +12,7 @@ export default function NavBar() {
     <nav aria-label="منوی اصلی دسکتاپ">
       <ul className="flex items-center justify-start gap-3 xl:gap-6 2xl:gap-8">
         {Object.values(publicRoutes).map(({ href, label }) => {
-          const active =
-            pathname === href ||
-            (href !== "/" && pathname.startsWith(`${href}/`));
+          const active = isRouteActive(pathname, href);
           return (
             <li key={href}>
               <Link
