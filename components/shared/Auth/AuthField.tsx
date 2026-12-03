@@ -19,7 +19,7 @@ export default function AuthField({ id, label, error, className, type, ...props 
   return (
     <div className="min-w-0 space-y-2">
       <Label htmlFor={id} className="text-foreground text-sm font-medium">{label}</Label>
-      <div className="relative">
+      <div dir={props.dir} className="relative">
         <Input
           {...props}
           id={id}

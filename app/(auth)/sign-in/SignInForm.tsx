@@ -41,7 +41,7 @@ export default function SignInForm({ verified }: { verified?: boolean; callbackU
   };
 
   return (
-    <AuthMethodTabs mode="sign-in" callbackUrl={callbackUrl}>
+    <AuthMethodTabs mode="sign-in" callbackUrl={callbackUrl} emailPending={isSubmitting}>
       <form onSubmit={handleSubmit(onEmailSubmit)} noValidate aria-busy={isSubmitting} className="space-y-5">
         <AuthField id="email" label="ایمیل" type="email" dir="ltr" autoComplete="username" placeholder="name@example.com" {...register("email")} error={errors.email?.message} disabled={isSubmitting} />
         <AuthField id="password" label="رمز عبور" type="password" dir="ltr" autoComplete="current-password" {...register("password")} error={errors.password?.message} disabled={isSubmitting} />

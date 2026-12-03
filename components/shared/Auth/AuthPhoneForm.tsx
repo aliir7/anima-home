@@ -44,7 +44,10 @@ export default function AuthPhoneForm({ mode, callbackUrl, active, onBusyChange 
     const tick = () => {
       const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       setTimer(remaining);
-      if (remaining === 0) cancel();
+      if (remaining === 0) {
+        cancel();
+        clearInterval(interval);
+      }
     };
     const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
@@ -163,8 +166,8 @@ export default function AuthPhoneForm({ mode, callbackUrl, active, onBusyChange 
       {step === "mobile" ? (
         <>
           <p className="text-muted-foreground text-sm leading-7">شماره موبایل خود را وارد کنید تا کد تأیید برای شما پیامک شود.</p>
-          <AuthField id={`${id}-mobile`} label="شماره موبایل" type="tel" dir="ltr" inputMode="tel" autoComplete="tel-national" placeholder="09123456789" value={mobile} maxLength={11} required disabled={Boolean(pending)} error={error || undefined} onChange={(event) => {
-            setMobile(asciiDigits(event.target.value).replace(/[^0-9]/g, "").slice(0, 11));
+          <AuthField id={`${id}-mobile`} label="شماره موبایل" type="tel" dir="ltr" inputMode="tel" autoComplete="tel-national" placeholder="09123456789" value={mobile} required disabled={Boolean(pending)} error={error || undefined} onChange={(event) => {
+            setMobile(asciiDigits(event.target.value).replace(/\s/g, ""));
             setError("");
           }} />
           <Button type="submit" disabled={Boolean(pending)} className="min-h-12 w-full rounded-full">{pending === "send" ? "در حال ارسال..." : "دریافت کد تأیید"}</Button>
@@ -186,7 +189,7 @@ export default function AuthPhoneForm({ mode, callbackUrl, active, onBusyChange 
                 maxLength={6}
                 autoComplete="one-time-code"
                 inputMode="numeric"
-                pattern="[0-9۰-۹٠-٩]*"
+                pattern="^[0-9۰-۹٠-٩]*$"
                 pasteTransformer={normalizeCode}
                 autoFocus={active}
                 disabled={Boolean(pending)}

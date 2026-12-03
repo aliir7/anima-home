@@ -32,7 +32,7 @@ export default function SignUpForm() {
   };
 
   return (
-    <AuthMethodTabs mode="sign-up" callbackUrl={callbackUrl}>
+    <AuthMethodTabs mode="sign-up" callbackUrl={callbackUrl} emailPending={isSubmitting}>
       <form onSubmit={handleSubmit(onEmailSubmit)} noValidate aria-busy={isSubmitting} className="space-y-5">
         <AuthField id="name" label="نام و نام خانوادگی" autoComplete="name" {...register("name")} error={errors.name?.message} disabled={isSubmitting} />
         <AuthField id="email" label="ایمیل" type="email" dir="ltr" autoComplete="email" placeholder="name@example.com" {...register("email")} error={errors.email?.message} disabled={isSubmitting} />

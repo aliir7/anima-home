@@ -6,7 +6,7 @@ import ModeToggle from "@/components/shared/Header/ModeToggle";
 
 export default function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <main className="bg-background text-foreground grid min-h-dvh lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]">
+    <main className="bg-background text-foreground grid min-h-dvh grid-rows-[auto_1fr] lg:grid-rows-[1fr] lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]">
       <aside className="bg-hero-surface text-hero-cream dark:bg-card relative isolate flex min-w-0 flex-col overflow-hidden px-6 py-5 lg:min-h-dvh lg:px-10 lg:py-8">
         <BrandMark className="text-hero-logo pointer-events-none absolute -end-24 -bottom-28 hidden w-[28rem] opacity-[0.055] lg:block" />
         <div className="relative flex items-center justify-between gap-3">
