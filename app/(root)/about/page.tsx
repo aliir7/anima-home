@@ -53,7 +53,7 @@ export default function AboutPage() {
       <div className="space-y-12 md:space-y-16">
         <section
           aria-labelledby="heritage-heading"
-          className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10"
+          className="grid items-center gap-6 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-8"
         >
           <div className="space-y-4">
             <p className="text-ring text-sm font-medium">ریشه‌های آنیماهوم</p>
@@ -63,12 +63,12 @@ export default function AboutPage() {
             >
               داستانی که با چوب آغاز شد
             </h2>
-            <p className="text-muted-foreground text-base leading-8">
+            <p className="text-muted-foreground text-justify text-base leading-8">
               {story[0]}
             </p>
           </div>
-          <figure className="space-y-2">
-            <div className="bg-muted relative aspect-4/3 overflow-hidden rounded-2xl md:rounded-3xl">
+          <figure className="min-w-0 lg:p-4">
+            <div className="bg-muted relative aspect-4/3 overflow-hidden rounded-2xl md:rounded-3xl lg:shadow-xl lg:[transform:perspective(1100px)_rotateY(15deg)]">
               <Image
                 src="/images/about/craftsmanship.webp"
                 alt="تصویر مفهومی دست‌های نجار هنگام رنده‌کردن چوب در کارگاه"
@@ -77,10 +77,12 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="text-muted-foreground text-center text-xs">
-              تصویرسازی مفهومی از هنر نجاری
-            </figcaption>
           </figure>
+          <div className="text-muted-foreground mx-auto w-full max-w-3xl space-y-5 text-justify text-base leading-9 lg:col-span-2">
+            {story.slice(1).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="generations-heading" className="space-y-5">
@@ -107,11 +109,6 @@ export default function AboutPage() {
                   </p>
                 </div>
               </article>
-            ))}
-          </div>
-          <div className="text-muted-foreground mx-auto max-w-3xl space-y-5 text-base leading-9">
-            {story.slice(1).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </section>

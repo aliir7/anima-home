@@ -40,7 +40,7 @@ export default function FAQPage() {
             <AccordionItem
               key={id}
               value={id}
-              className="bg-card border-border data-[state=open]:border-hero-decoration dark:data-[state=open]:border-hero-gold/60 rounded-2xl border last:border-b [&>[data-slot=accordion-content][data-state=closed]]:hidden"
+              className="bg-card border-border data-[state=open]:border-hero-decoration dark:data-[state=open]:border-hero-gold/60 rounded-2xl border last:border-b motion-safe:transition-colors motion-safe:duration-200"
             >
               <AccordionTrigger className="text-foreground min-h-14 items-center px-4 py-4 text-start text-base leading-7 hover:no-underline md:px-6 [&>svg]:size-5">
                 {question}

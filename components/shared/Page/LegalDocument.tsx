@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { publicRoutes } from "@/lib/constants";
+import type { InformationPage } from "@/lib/constants/informationPages";
 import TableOfContents from "./TableOfContents";
 
 export type LegalSection = { id: string; title: string; content: ReactNode };
@@ -12,7 +13,7 @@ export default function LegalDocument({
 }: {
   introduction: ReactNode;
   sections: readonly LegalSection[];
-  related: { href: string; label: string };
+  related: Pick<InformationPage, "path" | "label">;
 }) {
   return (
     <div className="mx-auto grid max-w-5xl gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2.2fr)] lg:gap-8">
@@ -33,7 +34,7 @@ export default function LegalDocument({
           <p>برای پرسش یا ثبت درخواست، از طریق راه‌های ارتباطی آنیماهوم با ما در ارتباط باشید.</p>
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href={publicRoutes.contact.href} className="font-semibold underline underline-offset-4">تماس با ما</Link>
-            <Link href={related.href} className="font-semibold underline underline-offset-4">{related.label}</Link>
+            <Link href={related.path} className="font-semibold underline underline-offset-4">{related.label}</Link>
           </div>
         </div>
       </article>
