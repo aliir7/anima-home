@@ -1,0 +1,13 @@
+@keyframes signature-breathing {
+  0%, 100% { transform: scale(0.94); opacity: 0.45; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+.breathing {
+  transform-origin: center;
+  animation: signature-breathing 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing { animation: none; }
+}
