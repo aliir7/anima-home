@@ -79,7 +79,7 @@ function PaginationControls({
 
   return (
     <Pagination className="mt-8 flex justify-center">
-      <PaginationContent className="gap-2">
+      <PaginationContent className="flex-wrap gap-1 md:gap-2">
         {/* دکمه قبلی */}
         <PaginationItem>
           <PaginationPrevious
@@ -121,7 +121,7 @@ function PaginationControls({
                 onClick={crawlable ? undefined : () => handlePageChange(p)}
                 className={`cursor-pointer rounded-full transition-colors ${
                   isActive
-                    ? "bg-primary hover:bg-primary/90 text-white dark:bg-neutral-900 dark:hover:bg-neutral-700"
+                    ? "bg-primary hover:bg-primary/90 text-primary-foreground hover:text-primary-foreground"
                     : "hover:bg-muted"
                 }`}
               >

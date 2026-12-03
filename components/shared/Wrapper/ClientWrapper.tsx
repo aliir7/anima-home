@@ -2,6 +2,8 @@
 
 import { Category, ProjectWithCategory } from "@/types";
 import ItemCard from "../Items/ItemCard";
+import EmptyState from "../Page/EmptyState";
+import { Images } from "lucide-react";
 import PaginationControls from "../Pagination/PaginationControls";
 import { useDataFilters } from "@/hooks/useDataFilters";
 import FilterDropdown from "../Filters/FilterDropDown";
@@ -31,10 +33,11 @@ function ClientWrapper({
 
   return (
     <>
-      <div className="bg-card flex flex-col justify-between gap-3 rounded-2xl border px-4 py-4 shadow-sm md:flex-row md:items-center">
-        <div className="flex gap-3">
+      <div className="bg-card border-border flex flex-col justify-between gap-3 rounded-2xl border p-4 md:flex-row md:items-center">
+        <div className="flex flex-col gap-3 md:flex-row">
           {/* استفاده مجدد برای دسته‌بندی پروژه‌ها */}
           <FilterDropdown
+            className="w-full md:w-auto"
             title="دسته‌بندی پروژه‌ها"
             placeholder="همه پروژه‌ها"
             options={categoryOptions}
@@ -44,14 +47,15 @@ function ClientWrapper({
         </div>
       </div>
       {items.length > 0 ? (
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {items.map((item, index) => (
           <ItemCard
             key={item.id}
             title={item.title}
             description={item.description!}
             showDescription={true}
-            buttonText="مشاهده بیشتر"
+            buttonText="مشاهده پروژه"
+            eyebrow={item.category?.name || "نمونه‌کار"}
             imageUrl={item.images?.[0] || "/images/placeholder.svg"}
             priority={index < 2}
             href={`${basePath}/${item.seoSlug}`}
@@ -59,11 +63,9 @@ function ClientWrapper({
         ))}
       </div>
       ) : (
-        <div className="bg-muted/40 flex min-h-56 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed p-6 text-center">
-          <p className="font-semibold">پروژه‌ای یافت نشد</p>
-          <p className="text-muted-foreground text-sm">دسته‌بندی دیگری را انتخاب کنید.</p>
+        <EmptyState icon={Images} title="پروژه‌ای یافت نشد" description="دسته‌بندی دیگری را انتخاب کنید.">
           {currentCategory && <button type="button" className="text-primary min-h-11 cursor-pointer underline underline-offset-4" onClick={() => setFilter("category", null)}>نمایش همه پروژه‌ها</button>}
-        </div>
+        </EmptyState>
       )}
       {totalPages > 1 && <PaginationControls
         totalPages={totalPages}

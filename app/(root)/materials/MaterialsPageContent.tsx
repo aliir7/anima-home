@@ -1,6 +1,8 @@
 "use client";
 
-import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
+import CollectionFrame from "@/components/shared/Page/CollectionFrame";
+import EmptyState from "@/components/shared/Page/EmptyState";
+import { Layers3 } from "lucide-react";
 import ItemCard from "@/components/shared/Items/ItemCard";
 import PaginationControls from "@/components/shared/Pagination/PaginationControls";
 import { getStorageUrl } from "@/lib/utils/urlUtils";
@@ -30,34 +32,27 @@ function MaterialsPageContent({
     router.push(`${basePath}?page=${newPage}`);
   };
   return (
-    <section className="wrapper space-y-8 py-8">
-      <BreadcrumbSection
-        items={[
-          { label: "صفحه اصلی", href: "/" },
-          { label: "متریال ها", href: "/materials" },
-        ]}
-      />
-      <h2 className="mt-2 text-xl font-bold">متریال ها</h2>
-
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <CollectionFrame label="متریال" eyebrow="MATERIAL LIBRARY" heading="متریال، جزئیات ماندگار" intro="کاتالوگ متریال و روکش‌ها را بررسی کنید و برای انتخاب رنگ و بافت پروژه خود ایده بگیرید.">
+      {materials.length ? <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {materials.map((mat, index) => (
           <ItemCard
             key={mat.id}
             title={mat.title}
             description={mat.description ?? ""}
-            imageUrl={mat.image! ?? ""}
+            imageUrl={mat.image || "/images/placeholder.svg"}
+            eyebrow="کاتالوگ متریال"
             priority={index < 2}
             href={getStorageUrl(mat.pdfUrl)}
             buttonText="نمایش کاتولوگ"
           />
         ))}
-      </div>
+      </div> : <EmptyState icon={Layers3} title="متریالی موجود نیست" description="در حال حاضر کاتالوگی برای نمایش وجود ندارد." />}
       <PaginationControls
         currentPage={page}
         totalPages={totalPages}
         onPageChange={onPageChange}
       />
-    </section>
+    </CollectionFrame>
   );
 }
 
