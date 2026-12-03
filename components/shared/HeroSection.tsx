@@ -63,7 +63,20 @@ export default function HeroSection() {
             سه نسل تجربه،
           </span>
           <span className="block text-[clamp(2rem,3.85vw,4.35rem)]">
-            یک امضای <span className="text-hero-gold">ماندگار</span>
+            یک امضای{" "}
+            <span className="relative inline-block whitespace-nowrap text-hero-gold">
+              ماندگار
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                viewBox="0 0 180 18"
+                preserveAspectRatio="none"
+                fill="currentColor"
+                className="pointer-events-none absolute inset-x-0 -bottom-[0.06em] h-[0.2em] w-full text-hero-decoration/90 dark:text-hero-gold/80"
+              >
+                <path d="M2 12C26 6 54 7 85 5C117 3 151 3 176 6L179 9C150 7 120 10 87 12C55 14 29 13 3 16Z" />
+              </svg>
+            </span>
           </span>
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-8 text-hero-cream/90 md:text-base md:leading-8 xl:text-lg xl:leading-9">
