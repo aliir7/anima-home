@@ -1,136 +1,71 @@
 import ContactForm from "@/components/shared/Account/ContactForm";
-import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 import SocialLinks from "@/components/shared/Footer/SocialLinks";
+import PageContainer from "@/components/shared/Page/PageContainer";
 import { getSiteSettings } from "@/lib/actions/settings.actions";
+import { informationPages } from "@/lib/constants/informationPages";
+import { informationPageMetadata } from "@/lib/utils/informationPageSeo";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "تماس با ما",
-  description: "اطلاعات تماس و راه‌های ارتباط با آنیماهوم",
-};
-
+const page = informationPages.contact;
+export const metadata = informationPageMetadata(page);
 export const revalidate = 86400;
 
-async function ContactPage() {
+const linkClass = "text-hero-cream hover:text-hero-gold focus-visible:outline-hero-gold rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2";
+const iconClass = "text-hero-logo mt-1 size-5 shrink-0";
+
+export default async function ContactPage() {
   const settings = await getSiteSettings();
+  const phones = Array.from(new Set([settings.phonePrimary, settings.phoneSecondary].map((phone) => phone?.trim()).filter((phone): phone is string => Boolean(phone))));
+  const email = settings.email?.trim();
 
   return (
-    <section className="wrapper rtl space-y-12 px-4 py-16">
-      <BreadcrumbSection
-        items={[
-          { label: "صفحه اصلی", href: "/" },
-          { label: "تماس با ما", href: "/contact" },
-        ]}
-      />
-
-      {/* Hero */}
-      <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-primary text-2xl font-bold md:text-3xl">
-          ارتباط با آنیماهوم
-        </h1>
-
-        <p className="text-muted-foreground mt-5 text-xs leading-6 md:text-lg md:leading-8">
-          اگر درباره طراحی و اجرای کابینت، دکوراسیون داخلی، ثبت سفارش یا همکاری
-          با آنیماهوم سوالی دارید، خوشحال می‌شویم پاسخگوی شما باشیم. از طریق فرم
-          تماس یا اطلاعات ارتباطی زیر، پیام خود را برای ما ارسال کنید.
-        </p>
-      </div>
-
-      <div className="grid items-start gap-8 lg:grid-cols-[420px_1fr]">
-        {/* Contact Info */}
-        <aside className="bg-card space-y-6 rounded-3xl border p-6 shadow-sm">
-          <div>
-            <h2 className="text-foreground text-lg font-bold">اطلاعات تماس</h2>
-
-            <p className="text-muted-foreground mt-2 text-sm leading-7">
-              تیم آنیماهوم در سریع‌ترین زمان ممکن پاسخگوی سوالات، درخواست‌ها و
-              پیام‌های شما خواهد بود.
-            </p>
+    <PageContainer page={page}>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
+        <aside className="bg-hero-surface text-hero-cream min-w-0 space-y-6 rounded-2xl p-5 md:rounded-3xl md:p-8">
+          <div className="space-y-2">
+            <h2 className="text-xl font-bold">ارتباط مستقیم</h2>
+            <p className="text-hero-cream/85 text-sm leading-7">برای بررسی نیازهای پروژه و هماهنگی مشاوره با ما تماس بگیرید.</p>
           </div>
-
-          <div className="space-y-5">
-            <div className="flex items-start gap-3">
-              <div className="bg-secondary text-secondary-foreground rounded-full p-2">
-                <Mail size={18} />
+          <address className="space-y-5 text-sm leading-7 not-italic">
+            {phones.length > 0 && (
+              <div className="flex items-start gap-3">
+                <Phone aria-hidden="true" className={iconClass} />
+                <div className="min-w-0 space-y-1">
+                  <p className="text-hero-gold font-medium">شماره تماس</p>
+                  {phones.map((phone) => <a key={phone} href={`tel:${phone}`} dir="ltr" className={`${linkClass} block text-start`}>{phone}</a>)}
+                </div>
               </div>
-
-              <div>
-                <p className="text-sm font-semibold">ایمیل</p>
-                <a
-                  href={`mailto:${settings.email}`}
-                  className="text-muted-foreground hover:text-primary text-sm transition-colors"
-                >
-                  {settings.email}
-                </a>
+            )}
+            {email && (
+              <div className="flex items-start gap-3">
+                <Mail aria-hidden="true" className={iconClass} />
+                <div className="min-w-0 space-y-1">
+                  <p className="text-hero-gold font-medium">ایمیل</p>
+                  <a href={`mailto:${email}`} dir="ltr" className={`${linkClass} block break-all`}>{email}</a>
+                </div>
+              </div>
+            )}
+            <div className="flex items-start gap-3">
+              <MapPin aria-hidden="true" className={iconClass} />
+              <div className="space-y-1">
+                <p className="text-hero-gold font-medium">آدرس</p>
+                <p>{settings.address?.trim() || "تهران، شهرک صنعتی چهاردانگه، خیابان بیست و چهارم"}</p>
               </div>
             </div>
-
-            <div className="flex items-start gap-3">
-              <div className="bg-secondary text-secondary-foreground rounded-full p-2">
-                <Phone size={18} />
-              </div>
-
-              <div className="space-y-1 text-sm">
-                <p className="font-semibold">شماره تماس</p>
-
-                {settings.phonePrimary && (
-                  <a
-                    href={`tel:${settings.phonePrimary}`}
-                    className="text-muted-foreground hover:text-primary block transition-colors"
-                  >
-                    {settings.phonePrimary}
-                  </a>
-                )}
-
-                {settings.phoneSecondary && (
-                  <a
-                    href={`tel:${settings.phoneSecondary}`}
-                    className="text-muted-foreground hover:text-primary block transition-colors"
-                  >
-                    {settings.phoneSecondary}
-                  </a>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <div className="bg-secondary text-secondary-foreground rounded-full p-2">
-                <MapPin size={18} />
-              </div>
-
-              <div>
-                <p className="text-sm font-semibold">آدرس</p>
-
-                <address className="text-muted-foreground text-sm leading-7 not-italic">
-                  {settings.address ??
-                    "تهران، شهرک صنعتی چهاردانگه، خیابان بیست و چهارم"}
-                </address>
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t pt-6">
-            <SocialLinks isFooter={false} settings={settings} />
+          </address>
+          <div className="border-t border-hero-cream/20 pt-6">
+            <SocialLinks isFooter={false} tone="brand" settings={settings} />
           </div>
         </aside>
 
-        {/* Contact Form */}
-        <div className="bg-card rounded-3xl border p-6 shadow-sm md:p-8">
-          <div className="mb-6">
-            <h2 className="text-foreground text-lg font-bold">فرم تماس</h2>
-
-            <p className="text-muted-foreground mt-2 text-sm leading-7">
-              برای دریافت مشاوره، ثبت سفارش یا ارسال پیشنهاد و انتقاد، فرم زیر
-              را تکمیل کنید. کارشناسان ما در اولین فرصت با شما تماس خواهند گرفت.
-            </p>
+        <section aria-labelledby="contact-form-heading" className="bg-card border-border min-w-0 rounded-2xl border p-5 md:rounded-3xl md:p-8">
+          <div className="mb-6 space-y-2">
+            <h2 id="contact-form-heading" className="text-foreground text-xl font-bold">برای ما پیام بگذارید</h2>
+            <p className="text-muted-foreground text-sm leading-7">نوع پروژه، فضای موردنظر و جزئیات درخواست خود را بنویسید تا بتوانیم راهنمایی دقیق‌تری ارائه کنیم.</p>
           </div>
-
           <ContactForm />
-        </div>
+        </section>
       </div>
-    </section>
+    </PageContainer>
   );
 }
-
-export default ContactPage;

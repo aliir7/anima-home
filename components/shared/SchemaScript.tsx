@@ -33,18 +33,6 @@ function SchemaScript() {
     },
     {
       "@context": "https://schema.org",
-      "@type": "AboutPage",
-      name: "درباره ما - آنیما هوم",
-      url: "https://anima-home.ir/about",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "ContactPage",
-      name: "تماس با - آنیما هوم",
-      url: "https://anima-home.ir/contact",
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "CollectionPage",
       name: "متریال‌های آنیما هوم",
       url: "https://anima-home.ir/materials",

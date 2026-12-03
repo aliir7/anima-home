@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import {
   Breadcrumb,
@@ -25,9 +26,11 @@ export default function BreadcrumbSection({ items }: BreadcrumbSectionProps) {
           <Fragment key={index}>
             <BreadcrumbItem>
               {item.href ? (
-                <BreadcrumbLink href={item.href}>{item.label}</BreadcrumbLink>
+                <BreadcrumbLink asChild className="dark:hover:text-foreground">
+                  <Link href={item.href}>{item.label}</Link>
+                </BreadcrumbLink>
               ) : (
-                <span aria-current="page">{item.label}</span>
+                <span aria-current="page" className="text-foreground font-medium">{item.label}</span>
               )}
             </BreadcrumbItem>
             {index < items.length - 1 && (

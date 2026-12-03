@@ -7,6 +7,7 @@ type SocialLinkKey = keyof typeof SOCIAL_LINKS_DEFAULTS;
 
 type SocialLinksProps = {
   isFooter?: boolean;
+  tone?: "brand" | "default";
   settings?: Partial<Record<SocialLinkKey, string | null>>;
 };
 
@@ -25,16 +26,18 @@ const socialPlatforms = [
 
 export default function SocialLinks({
   isFooter = true,
+  tone = isFooter ? "brand" : "default",
   settings,
 }: SocialLinksProps) {
   const Heading = isFooter ? "h2" : "h3";
+  const branded = tone === "brand";
 
   return (
     <div className={cn("min-w-0", isFooter && "text-center md:text-start")}>
       <Heading
         className={cn(
           "mb-4 text-base font-semibold",
-          isFooter ? "text-hero-gold" : "text-foreground",
+          branded ? "text-hero-gold" : "text-foreground",
         )}
       >
         ما را دنبال کنید
@@ -58,7 +61,7 @@ export default function SocialLinks({
               rel="noopener noreferrer"
               className={cn(
                 "flex size-11 shrink-0 items-center justify-center rounded-full border motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
-                isFooter
+                branded
                   ? "border-hero-cream/35 text-hero-cream hover:border-hero-gold hover:bg-hero-cream/10 hover:text-hero-gold focus-visible:outline-hero-gold"
                   : "border-border bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-ring",
               )}
