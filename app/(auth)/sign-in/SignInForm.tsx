@@ -45,7 +45,7 @@ export default function SignInForm({ verified }: { verified?: boolean; callbackU
       <form onSubmit={handleSubmit(onEmailSubmit)} noValidate aria-busy={isSubmitting} className="space-y-5">
         <AuthField id="email" label="ایمیل" type="email" dir="ltr" autoComplete="username" placeholder="name@example.com" {...register("email")} error={errors.email?.message} disabled={isSubmitting} />
         <AuthField id="password" label="رمز عبور" type="password" dir="ltr" autoComplete="current-password" {...register("password")} error={errors.password?.message} disabled={isSubmitting} />
-        <div className="flex justify-end">
+        <div dir="rtl" className="flex justify-start text-start">
           <Link href={`/forgot-password${emailValue ? `?email=${encodeURIComponent(emailValue)}` : ""}`} className="text-primary inline-flex min-h-11 items-center text-sm hover:underline underline-offset-4">رمز عبور را فراموش کرده‌اید؟</Link>
         </div>
         <Button type="submit" disabled={isSubmitting} className="min-h-12 w-full rounded-full">{isSubmitting ? "در حال ورود..." : "ورود به حساب"}</Button>

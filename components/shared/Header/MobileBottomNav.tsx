@@ -26,7 +26,6 @@ export default function MobileBottomNav({ accountHref }: MobileBottomNavProps) {
     <nav
       dir="rtl"
       aria-label="ناوبری اصلی موبایل"
-      data-mobile-bottom-nav
       className="bg-hero-cream text-hero-olive dark:bg-hero-surface dark:text-hero-cream border-border fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] md:hidden"
     >
       <ul className="mx-auto grid min-h-18 max-w-lg grid-cols-5 items-end px-1 pt-1 pb-2">
