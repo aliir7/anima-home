@@ -130,6 +130,8 @@ export const services = [
 export const expertise = [
   {
     id: "kitchen",
+    eyebrow: "KITCHEN DESIGN",
+    tags: ["نئوکلاسیک","مدرن","سفارشی"],
     title: "طراحی و اجرای کابینت",
     description: "آشپزخانه‌ای متناسب با فضای خانه، نیازهای روزمره و سلیقه شما؛ از سبک مدرن تا نئوکلاسیک.",
     image: "/images/expertise/kitchen.webp",
@@ -139,6 +141,8 @@ export const expertise = [
   },
   {
     id: "interior",
+    eyebrow: "INTERIOR DESIGN",
+    tags: ["تی‌وی‌وال","دکور چوبی","طراحی داخلی"],
     title: "دکوراسیون داخلی",
     description: "طراحی هماهنگ تی‌وی‌وال، عناصر چوبی و جزئیات فضای زندگی.",
     image: "/images/expertise/interior.webp",
@@ -148,6 +152,8 @@ export const expertise = [
   },
   {
     id: "bespoke",
+    eyebrow: "BESPOKE JOINERY",
+    tags: ["کمد دیواری","نظم‌دهنده","طراحی سفارشی"],
     title: "کمد و فضاهای سفارشی",
     description: "استفاده هوشمندانه از فضا با کمد دیواری و نظم‌دهنده‌های اختصاصی.",
     image: "/images/expertise/wardrobe.webp",

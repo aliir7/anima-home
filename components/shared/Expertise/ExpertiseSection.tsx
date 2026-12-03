@@ -16,15 +16,13 @@ export default function ExpertiseSection() {
         description="از طراحی آشپزخانه تا جزئیات دکوراسیون داخلی، متناسب با سبک زندگی شما."
       />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.05fr_1fr] md:gap-4">
-        {expertise.map((item, index) => (
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[1.05fr_1fr] md:gap-4">
+        {expertise.map((item) => (
           <article
             key={item.id}
             className={cn(
-              "flex min-w-0 flex-col overflow-hidden rounded-2xl border md:rounded-3xl",
-              item.featured
-                ? "border-hero-cream/15 bg-hero-surface text-hero-cream md:row-span-2"
-                : "border-border bg-secondary text-secondary-foreground",
+              "bg-card text-card-foreground border-border flex min-w-0 flex-col overflow-hidden rounded-2xl border md:rounded-3xl",
+              item.featured && "md:row-span-2",
             )}
           >
             <div
@@ -52,21 +50,24 @@ export default function ExpertiseSection() {
 
             <div
               className={cn(
-                "flex flex-1 flex-col items-start gap-1.5 p-4 md:gap-2 md:p-5",
+                "flex flex-1 flex-col gap-3 p-5",
                 item.featured && "md:flex-none md:p-7",
               )}
             >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "text-xs font-medium tabular-nums",
-                  item.featured
-                    ? "text-hero-gold"
-                    : "text-muted-foreground dark:text-hero-gold",
-                )}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <div className="flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-5 shrink-0 bg-hero-decoration dark:bg-hero-gold"
+                />
+                <span
+                  lang="en"
+                  dir="ltr"
+                  className="text-ring text-xs font-medium tracking-widest dark:text-hero-gold"
+                >
+                  {item.eyebrow}
+                </span>
+              </div>
+
               <h3
                 className={cn(
                   "font-semibold leading-relaxed",
@@ -75,14 +76,23 @@ export default function ExpertiseSection() {
               >
                 {item.title}
               </h3>
-              <p
-                className={cn(
-                  "text-sm leading-7",
-                  item.featured ? "text-hero-cream/90" : "text-muted-foreground",
-                )}
-              >
+              <p className="text-muted-foreground text-sm leading-7">
                 {item.description}
               </p>
+
+              <ul
+                aria-label="زمینه‌های تخصص"
+                className="border-border mt-auto flex flex-wrap gap-2 border-t pt-3"
+              >
+                {item.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="bg-muted text-secondary-foreground rounded-full px-3 py-1 text-xs leading-5"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
