@@ -10,7 +10,7 @@ export default function RenovationComparison() {
   const sliderId = useId();
 
   return (
-    <figure className="max-w-440px mx-auto w-full space-y-3">
+    <figure className="mx-auto w-full max-w-[440px] space-y-3">
       <div
         className="bg-muted focus-within:ring-primary focus-within:ring-offset-background relative isolate aspect-4/3 overflow-hidden rounded-xl focus-within:ring-2 focus-within:ring-offset-2"
         dir="ltr"
@@ -20,8 +20,8 @@ export default function RenovationComparison() {
           src="/images/renovation/kitchen-before.webp"
           alt="آشپزخانه پیش از نوسازی کابینت"
           fill
-          priority={false}
-          sizes="(min-width: 1024px) 440px, (min-width: 640px) 80vw, 100vw"
+          loading="lazy"
+          sizes="(min-width: 522px) 440px, calc(100vw - 82px)"
           className="object-cover"
         />
 
@@ -36,7 +36,8 @@ export default function RenovationComparison() {
             src="/images/renovation/kitchen-after.webp"
             alt="آشپزخانه پس از نوسازی کابینت"
             fill
-            sizes="(min-width: 1024px) 440px, (min-width: 640px) 80vw, 100vw"
+            loading="lazy"
+            sizes="(min-width: 522px) 440px, calc(100vw - 82px)"
             className="object-cover"
           />
         </div>
@@ -86,7 +87,7 @@ export default function RenovationComparison() {
         id={captionId}
         className="text-muted-foreground text-center text-xs leading-6"
       >
-        برای مشاهده تفاوت، نشانگر را به چپ و راست حرکت دهید..
+        برای مشاهده تفاوت، نشانگر را به چپ و راست حرکت دهید.
       </figcaption>
     </figure>
   );

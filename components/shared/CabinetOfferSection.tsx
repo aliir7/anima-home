@@ -24,7 +24,7 @@ export default function CabinetOfferSection() {
       />
 
       {/* Offer card */}
-      <div className="bg-card text-card-foreground border-border grid items-center gap-7 rounded-2xl border p-4 shadow-sm sm:p-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-8">
+      <div className="bg-card text-card-foreground border-border grid items-center gap-6 rounded-2xl border p-5 shadow-sm md:gap-8 md:p-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:p-8">
         {/* Image */}
         <div className="min-w-0">
           <RenovationComparison />
@@ -32,12 +32,12 @@ export default function CabinetOfferSection() {
 
         {/* Content */}
         <div className="min-w-0 space-y-6">
-          <p className="text-muted-foreground text-center text-sm leading-8 md:text-base">
+          <p className="text-muted-foreground text-start text-sm leading-8 md:text-base">
             {plan.description}
           </p>
 
           {/* Features */}
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3 md:grid-cols-2">
             {plan.features.map((feature) => (
               <li
                 key={feature}
@@ -55,7 +55,7 @@ export default function CabinetOfferSection() {
           {/* CTA */}
           <Button
             asChild
-            className="min-h-11 w-full rounded-full font-medium sm:w-auto sm:px-8"
+            className="min-h-11 w-full rounded-full font-medium md:w-auto md:px-8"
           >
             <Link
               href="https://ble.ir/AnimaHome"

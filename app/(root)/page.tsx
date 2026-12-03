@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <div className="container mx-auto flex flex-col gap-14 px-4 py-14 md:gap-20 md:px-6 md:py-20">
+      <div className="container mx-auto flex flex-col gap-20 px-5 py-14 md:gap-24 md:px-6 md:py-20 lg:gap-28 lg:px-8">
         <ExpertiseSection />
         <CabinetOfferSection />
       </div>
