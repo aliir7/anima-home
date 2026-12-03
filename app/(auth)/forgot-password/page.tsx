@@ -1,5 +1,7 @@
+import { KeyRound } from "lucide-react";
+import AuthHeading from "@/components/shared/Auth/AuthHeading";
+import Link from "next/link";
 import { Metadata } from "next";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { getCurrentSession } from "@/lib/auth/authGuard";
 import { redirect } from "next/navigation";
 import ForgotPasswordForm from "./ForgotPasswordForm";
@@ -17,17 +19,12 @@ async function ForgotPasswordPage() {
     redirect("/");
   }
   return (
-    <div className="mx-auto my-12 w-full max-w-md px-4">
-      <Card className="rounded-2xl border shadow-xl">
-        <CardHeader className="text-center">
-          <CardTitle className="text-xl font-semibold md:text-2xl">
-            بازیابی رمز عبور
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ForgotPasswordForm />
-        </CardContent>
-      </Card>
+    <div>
+      <AuthHeading title="بازیابی رمز عبور" description="ایمیل حساب خود را وارد کنید تا لینک بازیابی برای شما ارسال شود." icon={KeyRound} />
+      <ForgotPasswordForm />
+      <p className="text-muted-foreground mt-6 text-center text-sm leading-7">
+         <Link href="/sign-in" className="text-primary inline-flex min-h-11 items-center font-semibold hover:underline underline-offset-4">بازگشت به ورود</Link>
+      </p>
     </div>
   );
 }

@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import AuthField from "@/components/shared/Auth/AuthField";
+import AuthFeedback from "@/components/shared/Auth/AuthFeedback";
 import { sendResetPasswordEmailAction } from "@/lib/actions/auth.actions";
 import { showSuccessToast, showErrorToast } from "@/lib/utils/showToastMessage";
 import { forgotPasswordSchema } from "@/lib/validations/usersValidations";
@@ -10,53 +11,35 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 
-function ForgotPasswordForm() {
+export default function ForgotPasswordForm() {
   const searchParams = useSearchParams();
-  const defaultEmail = searchParams.get("email");
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<{ email: string }>({
+  const defaultEmail = searchParams.get("email") || "";
+  const [sent, setSent] = useState(false);
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<{ email: string }>({
     resolver: zodResolver(forgotPasswordSchema),
-    defaultValues: { email: defaultEmail as string },
+    defaultValues: { email: defaultEmail },
   });
 
   const onSubmit = async (data: { email: string }) => {
     const result = await sendResetPasswordEmailAction(data.email);
     if (result.success) {
       showSuccessToast("ایمیل بازیابی ارسال شد ✅", "bottom-right");
+      setSent(true);
     } else if (result.error.type === "custom") {
       showErrorToast(result.error.message, "bottom-right");
     }
   };
 
+  if (sent) return (
+    <AuthFeedback kind="email" title="ایمیل خود را بررسی کنید" description="لینک بازیابی رمز عبور ارسال شد. پوشه هرزنامه را نیز بررسی کنید.">
+      <Button type="button" variant="outline" className="min-h-12 w-full rounded-full" onClick={() => setSent(false)}>بازگشت به فرم بازیابی</Button>
+    </AuthFeedback>
+  );
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="email">ایمیل</Label>
-        <Input
-          id="email"
-          type="email"
-          placeholder="ایمیل خود را وارد کنید"
-          {...register("email")}
-          className="outline-light dark:outline-dark my-4 mt-2 rounded-full"
-        />
-        {errors.email && (
-          <p className="text-destructive mt-1 text-sm">
-            {errors.email.message}
-          </p>
-        )}
-      </div>
-      <Button
-        type="submit"
-        className="my-4 w-full cursor-pointer rounded-full"
-        disabled={isSubmitting}
-      >
-        {isSubmitting ? "در حال ارسال..." : "ارسال لینک بازیابی"}
-      </Button>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={isSubmitting} className="space-y-5">
+      <AuthField id="email" label="ایمیل حساب کاربری" type="email" dir="ltr" autoComplete="email" placeholder="name@example.com" {...register("email")} error={errors.email?.message} disabled={isSubmitting} />
+      <Button type="submit" className="min-h-12 w-full rounded-full" disabled={isSubmitting}>{isSubmitting ? "در حال ارسال..." : "ارسال لینک بازیابی"}</Button>
     </form>
   );
 }
-
-export default ForgotPasswordForm;

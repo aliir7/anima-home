@@ -1,97 +1,43 @@
 "use client";
+
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import AuthField from "@/components/shared/Auth/AuthField";
+import AuthFeedback from "@/components/shared/Auth/AuthFeedback";
 import { changePasswordAction } from "@/lib/actions/auth.actions";
 import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
 import { changePasswordSchema } from "@/lib/validations/usersValidations";
-import { ChangePasswordValues } from "@/types";
+import type { ChangePasswordValues } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-type ResetPasswordProps = {
-  token: string;
-};
-
-function ResetPasswordForm({ token }: ResetPasswordProps) {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<ChangePasswordValues>({
+export default function ResetPasswordForm({ token }: { token: string }) {
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<ChangePasswordValues>({
     resolver: zodResolver(changePasswordSchema),
   });
   const [success, setSuccess] = useState(false);
   const onSubmit = async (data: ChangePasswordValues) => {
-    // پارامتر اول (ایمیل) توسط changePasswordAction استفاده نمی‌شود —
-    // فقط برای سازگاری با امضای قبلی تابع نگه داشته شده
     const result = await changePasswordAction("", token, data.password);
     if (result.success) {
       showSuccessToast("رمز عبور با موفقیت تغییر کرد", "bottom-right");
       setSuccess(true);
     } else if (!result.success && result.error.type === "custom") {
-      showErrorToast(
-        result.error?.message || "خطا در تغییر رمز",
-        "bottom-right",
-      );
+      showErrorToast(result.error?.message || "خطا در تغییر رمز", "bottom-right");
     }
   };
-  if (success) {
-    return (
-      <div className="p-4 text-center">
-        <p className="mb-4">
-          رمز عبور با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.
-        </p>
-        <Link href="/sign-in" className="text-blue-600 underline">
-          صفحه ورود
-        </Link>
-      </div>
-    );
-  }
+
+  if (success) return (
+    <AuthFeedback title="رمز عبور تغییر کرد" description="اکنون می‌توانید با رمز عبور جدید وارد حساب کاربری خود شوید.">
+      <Button asChild className="min-h-12 w-full rounded-full"><Link href="/sign-in">ورود به حساب</Link></Button>
+    </AuthFeedback>
+  );
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-      <div>
-        <Label htmlFor="password">رمز عبور جدید</Label>
-        <Input
-          id="password"
-          type="password"
-          placeholder="رمز عبور جدید را وارد کنید"
-          {...register("password")}
-          disabled={isSubmitting}
-          className="mt-2 rounded-full"
-        />
-        {errors.password && (
-          <p className="text-destructive mt-1 text-sm">
-            {errors.password.message}
-          </p>
-        )}
-      </div>
-      <div>
-        <Label htmlFor="confirmPassword">تأیید رمز عبور جدید</Label>
-        <Input
-          id="confirmPassword"
-          type="password"
-          placeholder="رمز عبور را مجدداً وارد کنید"
-          {...register("confirmPassword")}
-          disabled={isSubmitting}
-          className="mt-2 rounded-full"
-        />
-        {errors.confirmPassword && (
-          <p className="text-destructive mt-1 text-sm">
-            {errors.confirmPassword.message}
-          </p>
-        )}
-      </div>
-      <Button
-        type="submit"
-        className="w-full rounded-full"
-        disabled={isSubmitting}
-      >
-        {isSubmitting ? "در حال ذخیره..." : "تغییر رمز عبور"}
-      </Button>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={isSubmitting} className="space-y-5">
+      <AuthField id="password" label="رمز عبور جدید" type="password" dir="ltr" autoComplete="new-password" placeholder="حداقل ۶ کاراکتر" {...register("password")} error={errors.password?.message} disabled={isSubmitting} />
+      <AuthField id="confirmPassword" label="تأیید رمز عبور جدید" type="password" dir="ltr" autoComplete="new-password" {...register("confirmPassword")} error={errors.confirmPassword?.message} disabled={isSubmitting} />
+      <Button type="submit" className="min-h-12 w-full rounded-full" disabled={isSubmitting}>{isSubmitting ? "در حال ذخیره..." : "ذخیره رمز عبور جدید"}</Button>
     </form>
   );
 }
-export default ResetPasswordForm;

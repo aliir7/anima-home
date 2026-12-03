@@ -1,14 +1,6 @@
+import AuthHeading from "@/components/shared/Auth/AuthHeading";
 import { Metadata } from "next";
-import Image from "next/image";
-import logoImg from "@/public/images/logo/logo.png";
 import SignUpForm from "./SignUpForm";
-import {
-  CardTitle,
-  CardFooter,
-  Card,
-  CardHeader,
-  CardContent,
-} from "@/components/ui/card";
 import Link from "next/link";
 import { getCurrentSession } from "@/lib/auth/authGuard";
 import { redirect } from "next/navigation";
@@ -33,37 +25,12 @@ async function SignUpPage({ searchParams }: SignUpPageProps) {
     redirect(callbackUrl || "/");
   }
   return (
-    <div className="mx-auto my-8 w-full max-w-md px-4">
-      <Card className="rounded-2xl border shadow-xl">
-        <CardHeader className="text-center">
-          <Link href="/" className="mb-4 inline-block">
-            <Image
-              src={logoImg}
-              alt="Anima Home Logo"
-              width={120}
-              height={40}
-              className="mx-auto bg-transparent"
-              priority={true}
-            />
-          </Link>
-          <CardTitle className="text-xl font-semibold md:text-2xl">
-            به ما بپیوندید
-          </CardTitle>
-        </CardHeader>
-
-        <CardContent>
-          <SignUpForm />
-        </CardContent>
-
-        <CardFooter className="text-muted-foreground mt-2 flex justify-center pb-4 text-sm">
-          <Link href="/sign-in">
-            قبلاً حساب دارید؟{" "}
-            <span className="text-primary hover:underline dark:hover:text-neutral-300">
-              وارد شوید
-            </span>
-          </Link>
-        </CardFooter>
-      </Card>
+    <div>
+      <AuthHeading title="ایجاد حساب کاربری" description="به آنیماهوم خوش آمدید. روش ثبت‌نام خود را انتخاب کنید." />
+      <SignUpForm />
+      <p className="text-muted-foreground mt-6 text-center text-sm leading-7">
+        قبلاً حساب کاربری دارید؟ <Link href="/sign-in" className="text-primary inline-flex min-h-11 items-center font-semibold hover:underline underline-offset-4">وارد شوید</Link>
+      </p>
     </div>
   );
 }
