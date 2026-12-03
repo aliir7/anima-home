@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 
 import { ArrowLeft, Phone, ShoppingCart } from "lucide-react";
 
@@ -59,19 +60,20 @@ function ProductDetailsContent({
       .filter((image): image is string => Boolean(image)) ?? [];
 
   return (
-    <section className="wrapper px-4 py-8">
+    <section className="mx-auto w-full max-w-6xl space-y-8 px-1 pt-6 pb-4 md:pt-10 lg:px-2">
+      <BreadcrumbSection items={[{ label: "صفحه اصلی", href: "/" }, { label: "فروشگاه", href: "/shop" }, { label: product.title }]} />
       {/* Product Main Content */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-10">
         {/* Images */}
-        <div className="md:col-span-2">
+        <div className="min-w-0 lg:sticky lg:top-6">
           <ProductImages images={images} productTitle={product.title} />
         </div>
 
         {/* Details */}
-        <div className="p-5 md:col-span-2">
+        <div className="min-w-0 space-y-5">
           <div className="flex flex-col gap-6">
             {/* Brand / Category / SKU */}
-            <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm dark:text-neutral-600">
+            <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
               {product.brand && <span>{product.brand}</span>}
 
               {product.brand && product.category?.name && <span>•</span>}
@@ -82,14 +84,14 @@ function ProductDetailsContent({
 
               <span>
                 کد محصول:{" "}
-                <span className="text-foreground font-medium dark:text-neutral-500">
+                <span className="text-foreground font-medium">
                   {firstVariant.sku}
                 </span>
               </span>
             </div>
 
             {/* Title */}
-            <h1 className="h3-bold">{product.title}</h1>
+            <h1 className="text-foreground text-2xl leading-relaxed font-bold md:text-3xl">{product.title}</h1>
 
             {/* Rating */}
             <div className="flex items-center">
@@ -104,96 +106,96 @@ function ProductDetailsContent({
                 <ProductSpecs specs={firstVariant.specs} />
               )}
           </div>
-        </div>
 
-        {/* Buy Box */}
-        <div className="md:col-span-1">
-          <Card className="sticky top-24">
-            <CardContent className="space-y-5 p-5">
-              {/* Discount */}
-              {discountPercent > 0 && isInStock && (
-                <Badge variant="destructive" className="w-fit rounded-full">
-                  {discountPercent}٪ تخفیف
-                </Badge>
-              )}
-
-              {/* Price */}
-              <div className="flex flex-col gap-1">
+          {/* Buy Box */}
+          <div className="min-w-0">
+            <Card className="rounded-2xl border-border shadow-none py-0">
+              <CardContent className="space-y-5 p-5 md:p-6">
+                {/* Discount */}
                 {discountPercent > 0 && isInStock && (
-                  <span className="text-muted-foreground text-sm line-through">
-                    {firstVariant.price.toLocaleString("fa-IR")} تومان
-                  </span>
+                  <Badge variant="destructive" className="w-fit rounded-full">
+                    {discountPercent}٪ تخفیف
+                  </Badge>
                 )}
-
-                {isInStock ? (
-                  <span className="text-primary text-xl font-bold">
-                    {discountedPrice.toLocaleString("fa-IR")} تومان
-                  </span>
-                ) : (
-                  <span className="text-primary text-xl font-bold">
-                    تماس بگیرید
-                  </span>
-                )}
-              </div>
-
-              {/* Stock / Contact */}
-              {isInStock ? (
-                <Badge
-                  variant="secondary"
-                  className="w-fit rounded-full px-3 py-1"
-                >
-                  موجودی: {firstVariant.stock}
-                </Badge>
-              ) : (
-                <Button
-                  asChild
-                  variant="outline"
-                  className="w-full justify-between rounded-full"
-                >
-                  <Link href="/contact">
-                    <span className="flex items-center gap-2">
-                      <Phone className="size-4" />
-                      تماس با ما
+  
+                {/* Price */}
+                <div className="flex flex-col gap-1">
+                  {discountPercent > 0 && isInStock && (
+                    <span className="text-muted-foreground text-sm line-through">
+                      {firstVariant.price.toLocaleString("fa-IR")} تومان
                     </span>
-
-                    <ArrowLeft className="size-4" />
-                  </Link>
-                </Button>
-              )}
-
-              {/* Cart */}
-              {isInStock && (
-                <CartActionsHandler
-                  item={{
-                    productId: product.id,
-                    name: product.title,
-                    price: discountedPrice,
-                    slug: product.slug,
-                    qty: 1,
-                    image: firstVariant.images?.[0],
-                    variantId: firstVariant.id,
-                  }}
-                  cart={cart}
-                />
-              )}
-
-              {/* Go To Cart */}
-              {cart?.items?.length! > 0 && (
-                <Button
-                  className="w-full gap-2 rounded-full"
-                  size="lg"
-                  type="button"
-                  variant="outline"
-                  asChild
-                >
-                  <Link href="/shop/cart">
-                    <ShoppingCart className="size-4" />
-                    رفتن به سبد خرید
-                  </Link>
-                </Button>
-              )}
-            </CardContent>
-          </Card>
+                  )}
+  
+                  {isInStock ? (
+                    <span className="text-primary text-xl font-bold">
+                      {discountedPrice.toLocaleString("fa-IR")} تومان
+                    </span>
+                  ) : (
+                    <span className="text-primary text-xl font-bold">
+                      تماس بگیرید
+                    </span>
+                  )}
+                </div>
+  
+                {/* Stock / Contact */}
+                {isInStock ? (
+                  <Badge
+                    variant="secondary"
+                    className="w-fit rounded-full px-3 py-1"
+                  >
+                    موجودی: {firstVariant.stock}
+                  </Badge>
+                ) : (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="w-full justify-between rounded-full"
+                  >
+                    <Link href="/contact">
+                      <span className="flex items-center gap-2">
+                        <Phone className="size-4" />
+                        تماس با ما
+                      </span>
+  
+                      <ArrowLeft className="size-4" />
+                    </Link>
+                  </Button>
+                )}
+  
+                {/* Cart */}
+                {isInStock && (
+                  <CartActionsHandler
+                    item={{
+                      productId: product.id,
+                      name: product.title,
+                      price: discountedPrice,
+                      slug: product.slug,
+                      qty: 1,
+                      image: firstVariant.images?.[0],
+                      variantId: firstVariant.id,
+                    }}
+                    cart={cart}
+                  />
+                )}
+  
+                {/* Go To Cart */}
+                {cart?.items?.length! > 0 && (
+                  <Button
+                    className="w-full gap-2 rounded-full"
+                    size="lg"
+                    type="button"
+                    variant="outline"
+                    asChild
+                  >
+                    <Link href="/shop/cart">
+                      <ShoppingCart className="size-4" />
+                      رفتن به سبد خرید
+                    </Link>
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
 
@@ -203,7 +205,7 @@ function ProductDetailsContent({
       )}
 
       {/* Reviews */}
-      <div className="mt-12">
+      <div>
         <ProductReviewsSection
           product={product}
           initialReviews={initialReviews}

@@ -3,14 +3,14 @@
 import { Metadata } from "next";
 import { getAllProductCategories } from "@/db/queries/categoriesQueries";
 import { getAllProducts, getProductsCount } from "@/db/queries/productQueries";
-import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
+import CollectionFrame from "@/components/shared/Page/CollectionFrame";
 import { PAGE_SIZE } from "@/lib/constants";
 import { ProductWithRelations } from "@/types";
 import ShopContent from "@/components/shared/Shop/ShopContent";
 
 export const metadata: Metadata = {
   title: "فروشگاه",
-  description: "هرآنچه باید از تیم آنیماهوم بخرید",
+  description: "مشاهده تجهیزات و یراق‌آلات کابینت و هماهنگی قیمت روز با کارشناسان آنیماهوم.",
 };
 
 // این صفحه از سرور رندر می‌شود و می‌تواند از Caching بهره ببرد
@@ -56,18 +56,7 @@ export default async function ProductsPage({
   const categories = categoriesRes.success ? categoriesRes.data : [];
 
   return (
-    <section className="wrapper space-y-6 py-8">
-      <BreadcrumbSection
-        items={[{ label: "صفحه اصلی", href: "/" }, { label: "فروشگاه" }]}
-      />
-
-      <h2 className="mt-2 text-xl font-bold">فروشگاه آنیماهوم</h2>
-
-      {/* 
-        تمام داده‌های مورد نیاز به کامپوننت کلاینت پاس داده می‌شود
-        تا UI را رندر کرده و لینک‌های صحیح برای فیلتر و صفحه‌بندی بسازد.
-      */}
-
+    <CollectionFrame label="فروشگاه" eyebrow="ANIMA COLLECTION" heading="فروشگاه آنیماهوم" intro="تجهیزات و جزئیات موردنیاز فضای شما؛ برای قیمت روز و موجودی با کارشناسان هماهنگ کنید.">
       <ShopContent
         items={products ?? []}
         categories={categories}
@@ -75,6 +64,6 @@ export default async function ProductsPage({
         totalItems={totalProductsCount}
         currentPage={currentPage}
       />
-    </section>
+    </CollectionFrame>
   );
 }

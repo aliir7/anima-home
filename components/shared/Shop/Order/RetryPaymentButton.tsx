@@ -48,12 +48,12 @@ export default function RetryPaymentButton({
     <Button
       onClick={handlePayment}
       disabled={isPending}
-      className="w-full bg-green-600 text-white hover:bg-green-700 sm:w-auto"
+      className="min-h-12 w-full rounded-full whitespace-normal"
     >
       {isPending ? (
-        <Spinner className="ml-2 h-4 w-4" />
+        <Spinner className="size-4 shrink-0" />
       ) : (
-        <CreditCard className="ml-2 h-4 w-4" />
+        <CreditCard className="size-4 shrink-0" />
       )}
       پرداخت آنلاین ({formatPrice(amount!)} تومان)
     </Button>

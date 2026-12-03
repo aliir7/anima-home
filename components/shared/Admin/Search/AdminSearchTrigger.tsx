@@ -1,8 +1,9 @@
 "use client";
 
-import { Loader2, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import type { KeyboardEvent, RefObject } from "react";
 
+import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils/utils";
@@ -50,7 +51,7 @@ function AdminSearchTrigger({
         onClick={onExpand}
         aria-label="باز کردن جستجو"
         className={cn(
-          "size-9 rounded-full",
+          "size-11 rounded-xl",
           "text-muted-foreground hover:text-foreground",
           "hover:bg-muted dark:hover:bg-muted/50",
           "focus-visible:ring-primary/40 focus-visible:ring-2",
@@ -72,9 +73,9 @@ function AdminSearchTrigger({
       method="GET"
       onSubmit={onSubmit}
       dir="rtl"
-      className="animate-in fade-in-0 zoom-in-95 duration-150"
+      className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-150"
     >
-      <div className="relative flex w-56 items-center md:w-64 lg:w-72">
+      <div className="relative flex w-[min(60vw,14rem)] items-center md:w-64 lg:w-72">
         <Search
           aria-hidden="true"
           className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 z-10 size-4 -translate-y-1/2"
@@ -95,14 +96,13 @@ function AdminSearchTrigger({
           aria-label="جستجو در پنل مدیریت"
           aria-expanded={isOpen}
           className={cn(
-            "h-9 w-full rounded-full",
-            "bg-background/80 backdrop-blur-sm",
-            "dark:bg-background/60",
+            "min-h-11 w-full rounded-xl",
+            "bg-background",
             "pr-9 pl-10",
             "text-right text-sm",
             "border-border/60 dark:border-border/40",
             "placeholder:text-muted-foreground placeholder:text-xs",
-            "shadow-sm",
+            "shadow-none",
             // ✅ ring با رنگ primary
             "focus-visible:ring-primary/40 focus-visible:ring-2 focus-visible:ring-offset-0",
             "dark:focus-visible:ring-primary/50",
@@ -110,9 +110,9 @@ function AdminSearchTrigger({
         />
 
         {isLoading ? (
-          <Loader2
+          <Spinner
             aria-hidden="true"
-            className="text-primary pointer-events-none absolute top-1/2 left-8 z-10 size-4 -translate-y-1/2 animate-spin"
+            className="text-primary pointer-events-none absolute top-1/2 left-8 z-10 size-4 -translate-y-1/2 motion-reduce:animate-none"
           />
         ) : null}
 

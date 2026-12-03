@@ -16,8 +16,8 @@ function CouponDiscountInfo({
   onTypeChange,
 }: CouponDiscountInfoProps) {
   return (
-    <section className="space-y-6 dark:text-neutral-100">
-      <div className="border-b pb-2 text-right">
+    <section className="space-y-5 text-foreground">
+      <div className="border-border border-b pb-3 text-start">
         <h3 className="text-sm font-medium">اطلاعات تخفیف</h3>
         <p className="text-muted-foreground mt-1 text-xs">
           نوع و مقدار تخفیف را مشخص کنید.

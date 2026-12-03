@@ -58,7 +58,7 @@ function CategoryTableClient<T extends BaseCategory>({
     <>
       {/* Create Button + Search */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <Button onClick={onCreate} className="rounded-full px-4 py-2">
+        <Button onClick={onCreate} className="min-h-11 rounded-full px-4 py-2">
           <Plus className="h-4 w-4" /> دسته‌بندی جدید
         </Button>
 
@@ -68,13 +68,13 @@ function CategoryTableClient<T extends BaseCategory>({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جستجوی دسته‌بندی..."
-            className="rounded-full pr-9"
+            className="min-h-11 rounded-xl pr-9"
           />
         </div>
       </div>
 
       {/* Table */}
-      <div className="rounded-lg border">
+      <div className="admin-table">
         <Table>
           <TableHeader className="bg-muted">
             <TableRow>
@@ -104,7 +104,7 @@ function CategoryTableClient<T extends BaseCategory>({
                   <TableCell className="text-right">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon">
+                        <Button variant="ghost" size="icon" aria-label="عملیات دسته‌بندی" className="size-11 rounded-xl">
                           <MoreVertical className="h-5 w-5" />
                         </Button>
                       </DropdownMenuTrigger>
@@ -130,7 +130,7 @@ function CategoryTableClient<T extends BaseCategory>({
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={4} className="py-6 text-center">
+                <TableCell colSpan={4} className="py-12 text-center text-muted-foreground">
                   {search
                     ? `دسته‌بندی‌ای برای «${search}» یافت نشد.`
                     : "هیچ دسته‌بندی‌ای یافت نشد."}

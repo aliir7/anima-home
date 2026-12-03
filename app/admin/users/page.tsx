@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import {
   Table,
@@ -36,7 +37,7 @@ export default async function AdminUsersPage({
 
   if (!result.success) {
     return (
-      <div className="rounded-md border border-red-200 bg-red-50 p-4 text-red-600">
+      <div role="alert" className="admin-error">
         <h2>متاسفانه مشکلی پیش آمد:</h2>
         <p>
           {result.error.type === "custom"
@@ -51,12 +52,10 @@ export default async function AdminUsersPage({
 
   return (
     <div className="space-y-6">
-      <h2 className="text-primary text-xl font-semibold dark:text-neutral-100">
-        مدیریت کاربران
-      </h2>
+      <AdminPageHeading title="مدیریت کاربران" description="اطلاعات کاربران و نقش‌های دسترسی." />
 
-      <div className="overflow-x-auto">
-        <Table className="w-full table-fixed dark:text-neutral-50">
+      <div className="admin-table">
+        <Table className="w-full min-w-[800px]">
           <TableHeader>
             <TableRow>
               <TableHead className="w-48 text-right">نام</TableHead>
@@ -71,7 +70,7 @@ export default async function AdminUsersPage({
           <TableBody>
             {usersList.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="py-6 text-center">
+                <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
                   هیچ کاربری یافت نشد.
                 </TableCell>
               </TableRow>
@@ -104,7 +103,7 @@ export default async function AdminUsersPage({
 
                   <TableCell className="w-28 text-right">
                     {user.emailVerified ? (
-                      <Badge className="bg-green-600 text-white">
+                      <Badge className="bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300">
                         تایید شده
                       </Badge>
                     ) : (

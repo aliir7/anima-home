@@ -1,0 +1,189 @@
+/* Admin-only presentation. Keep public layouts and primitive behavior unchanged. */
+.admin-shell { min-width: 0; }
+.admin-shell [data-slot="sidebar-gap"] { flex-shrink: 0; }
+.admin-shell [data-slot="sidebar-inset"] { min-width: 0; }
+.admin-shell [data-sidebar="sidebar"],
+[data-sidebar="sidebar"]:has(.admin-brand) {
+  --sidebar: var(--hero-surface);
+  --sidebar-foreground: var(--color-hero-cream);
+  --sidebar-accent: color-mix(in srgb, var(--color-hero-cream) 13%, var(--hero-surface));
+  --sidebar-accent-foreground: var(--color-hero-cream);
+  --sidebar-primary: var(--color-hero-cta);
+  --sidebar-primary-foreground: var(--color-hero-cart-ink);
+  --sidebar-border: color-mix(in srgb, var(--color-hero-cream) 18%, var(--hero-surface));
+  --sidebar-ring: var(--color-hero-gold);
+  color: var(--sidebar-foreground);
+  background: var(--sidebar);
+}
+[data-sidebar="sidebar"]:has(.admin-brand) [data-active="true"] {
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+}
+[data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="menu-button"]:not(.admin-account-trigger) { min-height: 2.75rem; }
+[data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="menu-button"] svg { flex-shrink: 0; }
+/* Hide only the scrollbar; retain wheel, touch and keyboard scrolling. */
+[data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="content"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+[data-sidebar="sidebar"]:has(.admin-brand) [data-sidebar="content"]::-webkit-scrollbar {
+  display: none;
+}
+.admin-shell [data-collapsible="icon"] [data-sidebar="menu-item"] { width: 2.75rem; }
+.admin-shell [data-collapsible="icon"] [data-sidebar="footer"] { padding-inline: .75rem; }
+[data-sidebar="sidebar"][data-mobile="true"]:has(.admin-brand) {
+  width: min(18rem, calc(100vw - 1rem));
+  height: 100dvh;
+  direction: rtl;
+}
+[data-sidebar="sidebar"][data-mobile="true"]:has(.admin-brand) [data-sidebar="footer"] {
+  padding-bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
+}
+.admin-content [data-slot="card"] { border-color: var(--border); border-radius: 1.25rem; box-shadow: none; min-width: 0; }
+.admin-content [data-slot="table-container"] {
+  background: var(--card);
+  border-radius: 1rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.admin-content [data-slot="table"] { min-width: var(--admin-table-min-width, 36rem); color: var(--card-foreground); }
+.admin-content [data-slot="table-header"] { background: var(--muted); }
+.admin-content [data-slot="table-head"] { color: var(--muted-foreground); font-weight: 600; height: 3rem; padding-inline: 1rem; }
+.admin-content [data-slot="table-cell"] { padding: .875rem 1rem; }
+.admin-content [data-slot="table-row"] { border-color: var(--border); }
+.admin-content [data-slot="table-row"]:hover { background: color-mix(in srgb, var(--muted) 55%, var(--card)); }
+.admin-content .admin-table { border: 1px solid var(--border); background: var(--card); border-radius: 1rem; min-width: 0; max-width: 100%; }
+.admin-content .admin-wide-table { --admin-table-min-width: 50rem; }
+.admin-content .admin-coming-soon h2 { color: var(--foreground); }
+.admin-content .admin-coming-soon p { color: var(--muted-foreground); }
+.admin-content .admin-coming-soon svg { color: var(--primary); animation: none; }
+.admin-content .admin-coming-soon > div { background: var(--secondary); }
+.admin-content .admin-table [data-slot="button"][data-size="icon"] { min-width: 2.75rem; min-height: 2.75rem; }
+.admin-content .admin-table [data-slot="table-cell"]:has([data-slot="button"]) { white-space: nowrap; }
+.admin-content .admin-table td[colspan] { padding-block: 2.75rem; }
+.admin-content form [data-slot="input"], .admin-content form select { min-height: 2.75rem; border-radius: .75rem; background: var(--background); box-shadow: none; }
+.admin-content form [data-slot="textarea"] { border-radius: .75rem; background: var(--background); box-shadow: none; }
+.admin-content form [data-slot="button"] { min-height: 2.75rem; }
+.admin-content .admin-error { padding: 1rem; border: 1px solid color-mix(in srgb, var(--destructive) 30%, var(--border)); border-radius: 1rem; background: color-mix(in srgb, var(--destructive) 7%, var(--card)); color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) { .admin-shell [data-slot="sidebar-container"], .admin-shell [data-slot="sidebar-gap"] { transition-duration: 0s; } }
+
+/* Radix portals are mounted under body, not inside admin-content.
+   Scope shared dialogs by the active admin shell, including order/coupon
+   deletion dialogs that reuse the public UI primitives. */
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+  direction: rtl;
+  box-sizing: border-box;
+  width: calc(100% - max(12px, env(safe-area-inset-left, 0px)) - max(12px, env(safe-area-inset-right, 0px)));
+  max-width: 100%;
+  max-height: calc(100dvh - max(12px, env(safe-area-inset-top, 0px)) - max(12px, env(safe-area-inset-bottom, 0px)));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 14%);
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) > * {
+  min-width: 0;
+}
+body:has(.admin-shell) :is([data-slot="dialog-header"], [data-slot="alert-dialog-header"]) {
+  text-align: start;
+  align-items: flex-start;
+  justify-items: start;
+}
+body:has(.admin-shell) [data-slot="dialog-content"]:has(> [data-slot="dialog-close"]) > [data-slot="dialog-header"] {
+  padding-inline-end: 3rem;
+}
+body:has(.admin-shell) :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+  line-height: 1.65;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+body:has(.admin-shell) :is([data-slot="dialog-description"], [data-slot="alert-dialog-description"]) {
+  line-height: 1.8;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+body:has(.admin-shell) [data-slot="dialog-content"] > [data-slot="dialog-close"] {
+  inset-inline-start: auto;
+  inset-inline-end: .75rem;
+  top: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: .75rem;
+  background: var(--muted);
+  color: var(--foreground);
+  opacity: 1;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) :is([data-slot="input"], select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.75rem;
+  border-radius: .75rem;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  box-shadow: none;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) [data-slot="textarea"] {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: .75rem;
+  background: var(--background);
+  font-size: 1rem;
+  box-shadow: none;
+}
+body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: .75rem;
+}
+body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) > * {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) :is([data-slot="button"], [data-slot="alert-dialog-action"], [data-slot="alert-dialog-cancel"]) {
+  min-height: 2.75rem;
+}
+body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) form {
+  min-width: 0;
+}
+body:has(.admin-shell):has([data-slot="dialog-content"][data-state="open"]) [data-slot="popover-content"] {
+  max-width: calc(100vw - 24px);
+  max-height: min(var(--radix-popover-content-available-height, 70dvh), 70dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (min-width: 48rem) {
+  body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+    max-width: 32rem;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    border-radius: 1.5rem;
+  }
+  body:has(.admin-shell) [data-slot="dialog-content"][data-admin-dialog-size="wide"] { max-width: 42rem; }
+  body:has(.admin-shell) [data-slot="dialog-content"][data-admin-dialog-size="regular"] { max-width: 36rem; }
+  body:has(.admin-shell) [data-slot="dialog-content"][data-admin-dialog-size="compact"],
+  body:has(.admin-shell) [data-slot="alert-dialog-content"] { max-width: 24rem; }
+  body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  body:has(.admin-shell) :is([data-slot="dialog-footer"], [data-slot="alert-dialog-footer"]) > * { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.admin-shell) :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]) {
+    animation: none;
+    transition-duration: 0s;
+  }
+}

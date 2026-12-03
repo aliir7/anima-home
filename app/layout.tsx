@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Vazir from "next/font/local";
+import localFont from "next/font/local";
 import "./globals.css";
 import { APP_DESCRIPTION, APP_NAME, ROOT_URL } from "@/lib/constants";
 import openGraphImg from "@/public/opengraph-image.png";
@@ -9,9 +9,12 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/Toaster";
 import SchemaScript from "@/components/shared/SchemaScript";
 
-const vazir = Vazir({
-  src: "./fonts/Vazir.ttf",
+const dastkhat = localFont({
+  src: "./fonts/DastkhatFaNum-Variable.woff2",
+  weight: "400 700",
+  variable: "--font-dastkhat",
   display: "swap",
+  preload: true,
 });
 
 export const metadata: Metadata = {
@@ -72,6 +75,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
+      className={dastkhat.variable}
       lang="fa"
       dir="rtl"
       suppressHydrationWarning={true}
@@ -80,7 +84,7 @@ export default function RootLayout({
       <head>
         <SchemaScript />
       </head>
-      <body className={`${vazir.className} scroll-smooth`}>
+      <body className="font-sans font-normal scroll-smooth">
         <TooltipProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             {children}

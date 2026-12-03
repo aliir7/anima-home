@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import { getAllProductCategories } from "@/db/queries/categoriesQueries";
 import { getAllProducts, getProductsCount } from "@/db/queries/productQueries";
@@ -32,10 +33,8 @@ async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   const categories = categoriesResult.success ? categoriesResult.data : [];
   const products = productsResult.success ? productsResult.data : undefined;
   return (
-    <div>
-      <div>
-        <h2 className="mx-2 mb-6 text-xl font-semibold">لیست محصولات</h2>
-      </div>
+    <div className="min-w-0 space-y-6">
+      <AdminPageHeading title="مدیریت محصولات" description="فهرست محصولات فروشگاه و اطلاعات آن‌ها." />
       <ProductTable
         products={products}
         categories={categories}

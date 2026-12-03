@@ -80,7 +80,7 @@ function CategoryForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       {/* نام دسته‌بندی */}
-      <div className="mt-2 mr-2 mb-4 space-y-4">
+      <div className="space-y-2">
         <Label htmlFor="name" className="mr-2">
           نام دسته‌بندی
         </Label>
@@ -88,7 +88,7 @@ function CategoryForm({
           id="name"
           {...register("name")}
           disabled={isSubmitting}
-          className="rounded-full"
+          className="min-h-11 rounded-xl"
         />
         {errors.name && (
           <p className="text-destructive mt-1 text-sm">{errors.name.message}</p>
@@ -96,7 +96,7 @@ function CategoryForm({
       </div>
 
       {/* کمبوباکس یا input برای والد */}
-      <div className="mt-6 mr-2 mb-4 space-y-4">
+      <div className="space-y-2">
         <Label htmlFor="parentName" className="mr-2">
           دسته‌بندی والد (اختیاری)
         </Label>
@@ -118,7 +118,7 @@ function CategoryForm({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="mt-14 mb-4 w-full rounded-full"
+        className="mt-4 min-h-11 w-full rounded-full"
       >
         {isSubmitting
           ? "در حال ذخیره..."

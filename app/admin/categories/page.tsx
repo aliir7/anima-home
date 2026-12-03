@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import {
   getAllProductCategories,
@@ -20,9 +21,10 @@ export default async function AdminCategoriesPage() {
   const projectCategories = projectResult.success ? projectResult.data : [];
   const productCategories = productResult.success ? productResult.data : [];
   return (
-    <div>
+    <div className="min-w-0 space-y-6">
+      <AdminPageHeading title="مدیریت دسته‌بندی‌ها" description="دسته‌بندی پروژه‌ها و محصولات را مدیریت کنید." />
       <div>
-        <h2 className="mx-2 mb-6 text-xl font-semibold">
+        <h2 className="text-lg font-semibold">
           لیست دسته بندی پروژه ها
         </h2>
       </div>
@@ -30,7 +32,7 @@ export default async function AdminCategoriesPage() {
       {/* ✅ Project */}
       <ProjectCategoryTable categories={projectCategories} />
 
-      <div className="mx-2 mt-8 mb-6 text-xl font-semibold">
+      <div className="border-border border-t pt-6 text-lg font-semibold">
         <h2>لیست دسته بندی محصولات</h2>
       </div>
 

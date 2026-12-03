@@ -75,7 +75,7 @@ export default function SettingsForm({ initialValues }: SettingsFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="max-w-2xl space-y-6">
+    <form onSubmit={handleSubmit(onSubmit)} className="w-full max-w-4xl space-y-6">
       <Card>
         <CardHeader>
           <CardTitle>اطلاعات تماس</CardTitle>
@@ -147,7 +147,7 @@ export default function SettingsForm({ initialValues }: SettingsFormProps) {
         </CardContent>
       </Card>
 
-      <Button type="submit" disabled={isSubmitting} className="rounded-full px-6">
+      <Button type="submit" disabled={isSubmitting} className="min-h-12 w-full rounded-full px-6 md:w-auto">
         {isSubmitting ? "در حال ذخیره..." : "ذخیره‌ی تنظیمات"}
       </Button>
     </form>

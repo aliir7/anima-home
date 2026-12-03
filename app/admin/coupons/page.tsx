@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import { getAllCoupons } from "@/lib/actions/coupon.actions";
 import { requireAdmin } from "@/lib/auth/authGuard";
@@ -25,7 +26,7 @@ export default async function AdminCouponsPage({
 
   if (!result.success) {
     return (
-      <div className="rounded-md border border-red-200 bg-red-50 p-4 text-red-600">
+      <div role="alert" className="admin-error">
         <h2>متاسفانه مشکلی پیش آمد:</h2>
         <p>
           {result.error.type === "custom"
@@ -40,9 +41,7 @@ export default async function AdminCouponsPage({
 
   return (
     <div className="space-y-6">
-      <h2 className="text-primary text-xl font-semibold dark:text-neutral-100">
-        کدهای تخفیف
-      </h2>
+      <AdminPageHeading title="کدهای تخفیف" description="مدیریت کدها، محدودیت‌ها و وضعیت تخفیف." />
 
       <CouponsTable couponsList={couponsList} />
 

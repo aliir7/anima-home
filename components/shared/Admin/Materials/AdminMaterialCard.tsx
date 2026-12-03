@@ -34,7 +34,7 @@ export function AdminMaterialCard({
   };
 
   return (
-    <Card className="flex flex-col overflow-hidden">
+    <Card className="bg-card border-border flex flex-col overflow-hidden rounded-2xl shadow-none">
       {image && (
         <CardHeader className="p-0">
           <div className="relative h-40 w-full">

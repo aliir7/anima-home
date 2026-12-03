@@ -34,10 +34,10 @@ async function UserOrdersPage({
   const orders = data;
 
   return (
-    <section className="wrapper space-y-6 py-12">
-      <h2 className="text-primary text-xl font-semibold dark:text-neutral-950">
+    <section className="space-y-6">
+      <h1 className="text-foreground text-2xl font-bold md:text-3xl">
         سفارش‌های من
-      </h2>
+      </h1>
       <UserOrdersList orders={orders} />
 
       <PaginationControls

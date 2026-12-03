@@ -1,20 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  AudioWaveform,
-  BookOpen,
-  Bot,
-  Command,
-  Frame,
-  GalleryVerticalEnd,
-  Map,
-  PieChart,
-  Settings2,
-  SquareTerminal,
-} from "lucide-react";
-
-import { NavProjects } from "@/components/nav-projects";
+import { X } from "lucide-react";
 import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
@@ -22,6 +9,7 @@ import {
   SidebarFooter,
   SidebarHeader,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import type { Session } from "@/lib/auth";
 import { AdminNavItems } from "./shared/Admin/AdminNavItems";
@@ -31,151 +19,28 @@ type AppSidebarProps = {
   session: Session;
 };
 
-// This is sample data.
-const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  teams: [
-    {
-      name: "Anima Home",
-      logo: GalleryVerticalEnd,
-      plan: "ادمین پنل",
-    },
-    {
-      name: "آنیماهوم",
-      logo: AudioWaveform,
-      plan: "پنل مدیریت",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
-    },
-  ],
-  navMain: [
-    {
-      title: "Playground",
-      url: "#",
-      icon: SquareTerminal,
-      isActive: true,
-      items: [
-        {
-          title: "History",
-          url: "#",
-        },
-        {
-          title: "Starred",
-          url: "#",
-        },
-        {
-          title: "Settings",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Models",
-      url: "#",
-      icon: Bot,
-      items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
-    },
-  ],
-};
-
 export function AppSidebar({
   session,
   ...props
 }: React.ComponentProps<typeof Sidebar> & AppSidebarProps) {
   const user = session.user;
+  const { isMobile, setOpenMobile } = useSidebar();
   return (
     <Sidebar collapsible="icon" {...props} side="right">
-      <SidebarHeader>
-        <AdminSidebarHeader />
+      <SidebarHeader className="admin-sidebar-header p-3">
+        <div className="flex min-w-0 items-center gap-1">
+          <AdminSidebarHeader />
+          {isMobile && (
+            <button type="button" aria-label="بستن منوی مدیریت" onClick={() => setOpenMobile(false)} className="text-hero-cream hover:bg-sidebar-accent focus-visible:ring-sidebar-ring flex size-11 shrink-0 items-center justify-center rounded-xl focus-visible:ring-2">
+              <X aria-hidden="true" className="size-5" />
+            </button>
+          )}
+        </div>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="admin-sidebar-content px-1">
         <AdminNavItems />
-        <NavProjects projects={data.projects} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="admin-sidebar-footer border-t border-sidebar-border p-3 group-data-[collapsible=icon]:items-center">
         <NavUser user={user} />
       </SidebarFooter>
       <SidebarRail />

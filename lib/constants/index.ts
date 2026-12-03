@@ -19,6 +19,13 @@ import {
   Smartphone,
   Image as ImageIcon,
   MapPin,
+  DraftingCompass,
+  Hammer,
+  House,
+  Images,
+  UserRound,
+  LogIn,
+  type LucideIcon,
 } from "lucide-react";
 
 export const isProduction = process.env.NODE_ENV === "production";
@@ -32,6 +39,54 @@ export const APP_DESCRIPTION =
 export const PAGE_SIZE = 6;
 
 // static data
+// Public navigation routes, shared by desktop and mobile navigation.
+export const publicRoutes = {
+  home: { href: "/", label: "خانه" },
+  projects: { href: "/projects", label: "پروژه‌ها" },
+  materials: { href: "/materials", label: "متریال" },
+  shop: { href: "/shop", label: "فروشگاه" },
+  about: { href: "/about", label: "درباره ما" },
+  contact: { href: "/contact", label: "تماس با ما" },
+} as const;
+
+// Supplemental footer navigation; keep legal links out of the primary navbar.
+export const footerRoutes = [
+  publicRoutes.about,
+  publicRoutes.contact,
+  { href: "/faq", label: "سؤالات متداول" },
+  { href: "/terms", label: "قوانین و مقررات" },
+  { href: "/privacy", label: "حریم خصوصی" },
+] as const;
+
+// Mobile navigation reuses public route labels and destinations.
+type MobileNavRoute = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+};
+
+export const mobileNavRoutes = [
+  { ...publicRoutes.projects, icon: Images },
+  { ...publicRoutes.materials, icon: Layers3 },
+  { ...publicRoutes.home, icon: House },
+  { ...publicRoutes.shop, icon: ShoppingBag },
+] as const satisfies readonly MobileNavRoute[];
+
+const signedInNavItem = { label: "حساب من", icon: UserRound } as const;
+
+export const mobileAccountNavRoutes = {
+  "/sign-in": { label: "ورود", icon: LogIn },
+  "/my-account": signedInNavItem,
+  "/admin": signedInNavItem,
+} as const;
+
+export type AccountHref = keyof typeof mobileAccountNavRoutes;
+
+export const accountNavActivePaths = [
+  ...Object.keys(mobileAccountNavRoutes),
+  "/sign-up",
+] as const;
+
 // user sidebar menu (used in header's user dropdown — quick links only)
 export const menu = [
   { label: "حساب کاربری", icon: User, sectionLink: "/my-account" },
@@ -79,6 +134,49 @@ export const services = [
   //   href: "/tools",
   // },
 ];
+
+// Home page expertise — informational, not navigation.
+export const expertise = [
+  {
+    id: "kitchen",
+    eyebrow: "KITCHEN DESIGN",
+    tags: ["نئوکلاسیک","مدرن","سفارشی"],
+    title: "طراحی و اجرای کابینت",
+    description: "آشپزخانه‌ای متناسب با فضای خانه، نیازهای روزمره و سلیقه شما؛ از سبک مدرن تا نئوکلاسیک.",
+    image: "/images/expertise/kitchen.webp",
+    imageAlt: "طراحی کابینت نئوکلاسیک زیتونی با جزیره چوبی و صفحه سنگی",
+    imagePosition: "object-center",
+    featured: true,
+  },
+  {
+    id: "interior",
+    eyebrow: "INTERIOR DESIGN",
+    tags: ["تی‌وی‌وال","دکور چوبی","طراحی داخلی"],
+    title: "دکوراسیون داخلی",
+    description: "طراحی هماهنگ تی‌وی‌وال، عناصر چوبی و جزئیات فضای زندگی.",
+    image: "/images/expertise/interior.webp",
+    imageAlt: "طراحی تی‌وی‌وال چوبی با کابینت زیتونی و مبلمان کرم در نشیمن",
+    imagePosition: "object-[65%_center]",
+    featured: false,
+  },
+  {
+    id: "bespoke",
+    eyebrow: "BESPOKE JOINERY",
+    tags: ["کمد دیواری","نظم‌دهنده","طراحی سفارشی"],
+    title: "کمد و فضاهای سفارشی",
+    description: "استفاده هوشمندانه از فضا با کمد دیواری و نظم‌دهنده‌های اختصاصی.",
+    image: "/images/expertise/wardrobe.webp",
+    imageAlt: "طراحی کمد دیواری سفارشی با درب‌های کرم و زیتونی و جزئیات چوبی",
+    imagePosition: "object-center",
+    featured: false,
+  },
+] as const;
+
+export const brandValues = [
+  { title: "طراحی اختصاصی", description: "متناسب با فضا و سبک زندگی شما", icon: DraftingCompass },
+  { title: "انتخاب دقیق متریال", description: "هماهنگی زیبایی و کارایی", icon: Layers3 },
+  { title: "دقت در اجرا", description: "توجه به کیفیت ساخت و جزئیات", icon: Hammer },
+] as const;
 
 // plans for packages
 export const plans = [

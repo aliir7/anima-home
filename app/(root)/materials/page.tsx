@@ -1,18 +1,20 @@
-import { Metadata } from "next";
-import { PAGE_SIZE, services } from "@/lib/constants";
 import {
   getAllMaterials,
   getMaterialsCount,
 } from "@/db/queries/materialsQueries";
+import { PAGE_SIZE } from "@/lib/constants";
+import CollectionFrame from "@/components/shared/Page/CollectionFrame";
+import EmptyState from "@/components/shared/Page/EmptyState";
+import { AlertCircle, Layers3 } from "lucide-react";
 import { Material } from "@/types";
+import { Metadata } from "next";
 import MaterialsPageContent from "./MaterialsPageContent";
-
-const pageTitle = services.at(1)?.title;
 
 export const revalidate = 86400; // 1 day
 
 export const metadata: Metadata = {
-  title: pageTitle || "متریال",
+  title: "کاتالوگ متریال",
+  description: "مشاهده کاتالوگ متریال و روکش‌های مورد استفاده در طراحی کابینت و دکوراسیون داخلی آنیماهوم.",
 };
 
 type MaterialsPageProps = {
@@ -27,24 +29,26 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
     getAllMaterials({ page: currentPage, pageSize: PAGE_SIZE }),
     getMaterialsCount(materialsId),
   ]);
+
   if (!materialsResult.success) {
     return (
-      <p className="wrapper text-destructive space-y-6 py-6 text-xl font-bold">
-        {materialsResult.error}
-      </p>
+      <CollectionFrame label="متریال" eyebrow="MATERIAL LIBRARY" heading="متریال، جزئیات ماندگار" intro="کاتالوگ متریال و روکش‌ها">
+        <EmptyState icon={AlertCircle} title="دریافت متریال‌ها انجام نشد" description={String(materialsResult.error)} />
+      </CollectionFrame>
     );
   }
 
   if (materialsResult.success && materialsResult.data.length === 0) {
     return (
-      <p className="wrapper text-destructive space-y-6 py-6 text-xl font-bold">
-        فعلا متریالی موجود نیست
-      </p>
+      <CollectionFrame label="متریال" eyebrow="MATERIAL LIBRARY" heading="متریال، جزئیات ماندگار" intro="کاتالوگ متریال و روکش‌ها">
+        <EmptyState icon={Layers3} title="متریالی موجود نیست" description="در حال حاضر کاتالوگی برای نمایش وجود ندارد." />
+      </CollectionFrame>
     );
   }
 
   const materials: Material[] = materialsResult.data;
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+
   return (
     <MaterialsPageContent
       materials={materials}

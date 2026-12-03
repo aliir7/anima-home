@@ -46,7 +46,7 @@ async function PlaceOrderPage() {
     <section className="wrapper w-full max-w-full overflow-hidden px-3 py-8 md:px-6 md:py-12">
       <CheckoutSteps current={3} />
 
-      <h2 className="text-primary py-4 text-xl font-semibold md:text-2xl dark:text-neutral-950">
+      <h2 className="text-primary py-4 text-xl font-semibold md:text-2xl">
         بررسی نهایی و ثبت سفارش
       </h2>
 

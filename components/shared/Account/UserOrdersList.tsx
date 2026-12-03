@@ -5,6 +5,8 @@ import { format } from "date-fns-jalali";
 import formatPrice from "@/lib/utils/formatPrice";
 import { Badge } from "@/components/ui/badge";
 import { Activity } from "react";
+import { ChevronLeft, PackageOpen } from "lucide-react";
+import EmptyState from "../Page/EmptyState";
 
 type UserOrdersListProps = {
   orders: Order[];
@@ -13,9 +15,7 @@ type UserOrdersListProps = {
 export default function UserOrdersList({ orders }: UserOrdersListProps) {
   if (orders.length === 0) {
     return (
-      <p className="text-muted-foreground text-center">
-        هنوز سفارشی ثبت نکرده‌اید
-      </p>
+      <EmptyState icon={PackageOpen} title="هنوز سفارشی ثبت نکرده‌اید" description="سفارش‌های ثبت‌شده در این بخش نمایش داده می‌شوند." />
     );
   }
 
@@ -25,16 +25,16 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
         <Link
           key={order.id}
           href={`/my-account/orders/order/${order.id}`}
-          className="hover:bg-muted dark:hover:bg-muted-foreground block rounded-lg border p-4 transition dark:hover:text-neutral-800"
+          className="bg-card text-card-foreground border-border hover:border-ring block rounded-2xl border p-4 motion-safe:transition-colors focus-visible:outline-ring focus-visible:outline-2 md:p-5"
         >
-          <div className="flex-between dark:text-muted">
-            <div className="space-y-1">
-              <p className="text-muted text-sm">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <p className="text-muted-foreground text-sm">
                 {format(order.createdAt, "yyyy/MM/dd")}
               </p>
 
               <div className="space-y-1">
-                <p className="text-xs font-normal">
+                <p className="text-muted-foreground break-all text-xs font-normal">
                   کدرهگیری: {order.refNumber}
                 </p>
                 <p className="font-medium">
@@ -49,7 +49,7 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
               <div className="flex flex-col items-end gap-2">
                 <Badge
                   variant="outline"
-                  className="rounded-full px-2 py-1 dark:bg-neutral-200 dark:text-neutral-800"
+                  className="rounded-full border-border px-3 py-1 text-foreground"
                 >
                   {order.paymentMethod === "ONLINE"
                     ? "پرداخت آنلاین"
@@ -57,7 +57,7 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
                 </Badge>
                 <Badge
                   variant={order.isPaid ? "default" : "destructive"}
-                  className="rounded-full px-2 py-1"
+                  className={order.isPaid ? "rounded-full border-transparent bg-green-100 px-3 py-1 text-green-800 dark:bg-green-950 dark:text-green-300" : "rounded-full px-3 py-1"}
                 >
                   {order.isPaid ? "پرداخت شده" : "ناموفق"}
                 </Badge>
@@ -69,7 +69,7 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
               <div className="flex flex-col items-end gap-2">
                 <Badge
                   variant="outline"
-                  className="rounded-full px-2 py-1 dark:bg-neutral-200 dark:text-neutral-800"
+                  className="rounded-full border-border px-3 py-1 text-foreground"
                 >
                   {order.paymentMethod === "ONLINE"
                     ? "پرداخت آنلاین"
@@ -79,8 +79,8 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
                   variant={order.isPaid ? "default" : "destructive"}
                   className={
                     !order.isPaid
-                      ? "rounded-full bg-yellow-500 px-2 py-1 text-neutral-950"
-                      : "rounded-full px-2 py-1"
+                      ? "rounded-full border-transparent bg-amber-100 px-3 py-1 text-amber-900 dark:bg-amber-950 dark:text-amber-300"
+                      : "rounded-full border-transparent bg-green-100 px-3 py-1 text-green-800 dark:bg-green-950 dark:text-green-300"
                   }
                 >
                   {order.isPaid ? "پرداخت شده" : "در انتظار پرداخت"}
@@ -88,6 +88,7 @@ export default function UserOrdersList({ orders }: UserOrdersListProps) {
               </div>
             </Activity>
           </div>
+          <div className="border-border text-primary mt-4 flex items-center justify-between gap-2 border-t pt-3 text-sm font-medium"><span>مشاهده جزئیات سفارش</span><ChevronLeft aria-hidden="true" className="size-4" /></div>
         </Link>
       ))}
     </div>

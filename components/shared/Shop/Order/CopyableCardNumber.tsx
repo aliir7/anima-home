@@ -34,7 +34,7 @@ export default function CopyableCardNumber({
   return (
     <div
       className={cn(
-        "dark:bg-accent-foreground flex items-center justify-center gap-3 rounded-full border border-dashed border-neutral-300 bg-neutral-50 px-4 py-3",
+        "bg-card border-border flex flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed px-3 py-2",
         className,
       )}
     >
@@ -42,17 +42,18 @@ export default function CopyableCardNumber({
         variant="ghost"
         size="icon"
         onClick={handleCopy}
-        className="h-4 w-4 text-neutral-500 hover:bg-green-50 hover:text-green-600 md:h-8 md:w-8"
+        className="text-primary hover:bg-accent size-11 shrink-0"
         title="کپی شماره کارت"
+        aria-label="کپی شماره کارت"
       >
         {copied ? (
-          <Check className="h-2 w-2 text-green-600 md:h-4 md:w-4" />
+          <Check className="size-4 text-green-700 dark:text-green-300" />
         ) : (
-          <Copy className="h-2 w-2 md:h-4 md:w-4" />
+          <Copy className="size-4" />
         )}
       </Button>
-      <span className="dir-ltr font-mono text-sm font-bold tracking-widest text-neutral-800 md:text-xl">
-        {cardNumber}
+      <span dir="ltr" className="text-foreground break-words text-sm font-bold tabular-nums md:text-lg">
+        {rawValue.replace(/\s/g, "").match(/.{1,4}/g)?.join(" ") || cardNumber}
       </span>
     </div>
   );

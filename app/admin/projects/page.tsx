@@ -1,3 +1,4 @@
+import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import ProjectTable from "@/components/shared/Admin/Projects/ProjectTable";
 import { getAllProjectCategories } from "@/db/queries/categoriesQueries";
 import { getAllProjects, getProjectsCount } from "@/db/queries/projectQueries";
@@ -34,10 +35,8 @@ async function AdminProjectsPage({ searchParams }: AdminProjectsPageProps) {
     ? projectsResult.data
     : [];
   return (
-    <div>
-      <div>
-        <h2 className="mx-2 mb-6 text-xl font-semibold">لیست پروژه ها</h2>
-      </div>
+    <div className="min-w-0 space-y-6">
+      <AdminPageHeading title="مدیریت پروژه‌ها" description="نمونه‌کارها و محتوای پروژه‌های اجرایی." />
       <ProjectTable
         projects={projects}
         categories={categories}

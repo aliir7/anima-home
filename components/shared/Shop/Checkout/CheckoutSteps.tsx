@@ -39,8 +39,8 @@ function CheckoutSteps({ current }: CheckoutStepsProps) {
                     // shrink-0 باعث می‌شود دایره هرگز له نشود
                     "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-medium transition-colors",
                     step.id <= current
-                      ? "bg-primary text-primary-foreground border-primary dark:border-primaryDark dark:bg-muted dark:text-muted-foreground"
-                      : "bg-muted text-muted-foreground dark:bg-primary dark:text-primary-foreground",
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-muted text-muted-foreground",
                   )}
                 >
                   {step.id}
@@ -52,8 +52,8 @@ function CheckoutSteps({ current }: CheckoutStepsProps) {
                   className={cn(
                     "hidden text-xs whitespace-nowrap sm:block sm:text-sm",
                     step.id <= current
-                      ? "text-foreground font-medium dark:text-neutral-600"
-                      : "text-muted-foreground dark:text-neutral-600",
+                      ? "text-foreground font-medium"
+                      : "text-muted-foreground",
                   )}
                 >
                   {step.title}

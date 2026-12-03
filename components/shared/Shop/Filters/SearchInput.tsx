@@ -33,19 +33,20 @@ export default function SearchInput({
   }, [initialValue]);
 
   return (
-    <div className="relative w-full md:max-w-xs">
-      <Search className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2" />
+    <div className="relative w-full min-w-0 md:max-w-xs">
+      <Search className="text-muted-foreground pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2" />
       <Input
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
-        className="rounded-full pr-9 pl-9"
+        aria-label="جستجوی محصول"
+        className="min-h-11 rounded-full px-10"
       />
       {value && (
         <button
           type="button"
           onClick={() => setValue("")}
-          className="text-muted-foreground hover:text-foreground absolute top-1/2 left-3 -translate-y-1/2"
+          className="text-muted-foreground hover:text-foreground absolute top-1/2 end-1 flex size-9 -translate-y-1/2 items-center justify-center rounded-full"
           aria-label="پاک کردن جستجو"
         >
           <X className="h-4 w-4" />

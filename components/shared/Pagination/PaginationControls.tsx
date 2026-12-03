@@ -4,12 +4,14 @@ import {
   Pagination,
   PaginationContent,
   PaginationItem,
-  PaginationPrevious,
-  PaginationLink,
-  PaginationNext,
+  PaginationEllipsis,
 } from "@/components/ui/pagination";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback } from "react";
+import { useCallback, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils/utils";
+import { projectListPath } from "@/lib/utils/projectSeo";
 
 type PaginationControlsProps = {
   totalPages: number;
@@ -32,14 +34,17 @@ function PaginationControls({
   // محاسبه شماره صفحه فعلی (در صورتی که currentPage پاس داده نشود، از URL می‌خواند)
   const page = currentPage || Number(searchParams.get(urlParamName)) || 1;
 
+  const crawlable = basePath === "/projects" && !onPageChange;
+
   // تابع ایجاد URL جدید با حفظ سایر پارامترها (مثل query)
   const createPageUrl = useCallback(
     (pageNumber: number) => {
+      if (crawlable) return projectListPath(pageNumber, searchParams.get("category") ?? "");
       const params = new URLSearchParams(searchParams.toString());
       params.set(urlParamName, pageNumber.toString());
       return `${basePath || "?"}?${params.toString()}`;
     },
-    [searchParams, basePath, urlParamName],
+    [searchParams, basePath, urlParamName, crawlable],
   );
 
   const handlePageChange = (newPage: number) => {
@@ -73,86 +78,72 @@ function PaginationControls({
     (_, i) => start + i,
   );
 
+  const pageItems: (number | "start-gap" | "end-gap")[] = [
+    ...(start > 1 ? [1] : []),
+    ...(start > 2 ? ["start-gap" as const] : []),
+    ...visiblePages,
+    ...(end < totalPages - 1 ? ["end-gap" as const] : []),
+    ...(end < totalPages ? [totalPages] : []),
+  ];
+
+  const control = (target: number, label: string, children: ReactNode, disabled = false, active = false) => (
+    <PageControl
+      href={crawlable && !disabled ? createPageUrl(target) : undefined}
+      onClick={crawlable ? undefined : () => handlePageChange(target)}
+      label={label}
+      disabled={disabled}
+      active={active}
+    >
+      {children}
+    </PageControl>
+  );
+
   return (
-    <Pagination className="mt-8 flex justify-center">
-      <PaginationContent className="gap-2">
-        {/* دکمه قبلی */}
+    <Pagination aria-label="صفحه‌بندی" dir="rtl" className="mt-4 flex flex-col items-center gap-3 md:mt-6">
+      <PaginationContent className="w-full flex-wrap justify-center gap-1 md:gap-2">
         <PaginationItem>
-          <PaginationPrevious
-            onClick={() => handlePageChange(page - 1)}
-            className={`${
-              page === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"
-            } rounded-full`}
-          />
+          {control(page - 1, "صفحه قبلی", <><ChevronRight aria-hidden="true" className="size-4" /><span className="hidden md:inline">قبلی</span></>, page === 1)}
         </PaginationItem>
-
-        {/* صفحه اول */}
-        {start > 1 && (
-          <>
-            <PaginationItem>
-              <PaginationLink
-                onClick={() => handlePageChange(1)}
-                className="cursor-pointer rounded-full"
-              >
-                1
-              </PaginationLink>
-            </PaginationItem>
-            {start > 2 && (
-              <PaginationItem className="opacity-70">...</PaginationItem>
+        {pageItems.map((item) => (
+          <PaginationItem key={item}>
+            {typeof item === "number" ? (
+              control(item, `صفحه ${item.toLocaleString("fa-IR")}`, item.toLocaleString("fa-IR"), false, item === page)
+            ) : (
+              <PaginationEllipsis className="text-muted-foreground size-7" />
             )}
-          </>
-        )}
-
-        {/* صفحات میانی */}
-        {visiblePages.map((p) => {
-          const isActive = p === page;
-          return (
-            <PaginationItem key={p}>
-              <PaginationLink
-                isActive={isActive}
-                onClick={() => handlePageChange(p)}
-                className={`cursor-pointer rounded-full transition-colors ${
-                  isActive
-                    ? "bg-primary hover:bg-primary/90 text-white dark:bg-neutral-900 dark:hover:bg-neutral-700"
-                    : "hover:bg-muted"
-                }`}
-              >
-                {p}
-              </PaginationLink>
-            </PaginationItem>
-          );
-        })}
-
-        {/* صفحه آخر */}
-        {end < totalPages && (
-          <>
-            {end < totalPages - 1 && (
-              <PaginationItem className="opacity-70">...</PaginationItem>
-            )}
-            <PaginationItem>
-              <PaginationLink
-                onClick={() => handlePageChange(totalPages)}
-                className="cursor-pointer rounded-full"
-              >
-                {totalPages}
-              </PaginationLink>
-            </PaginationItem>
-          </>
-        )}
-
-        {/* دکمه بعدی */}
+          </PaginationItem>
+        ))}
         <PaginationItem>
-          <PaginationNext
-            onClick={() => handlePageChange(page + 1)}
-            className={`${
-              page === totalPages
-                ? "pointer-events-none opacity-50"
-                : "cursor-pointer"
-            } rounded-full`}
-          />
+          {control(page + 1, "صفحه بعدی", <><span className="hidden md:inline">بعدی</span><ChevronLeft aria-hidden="true" className="size-4" /></>, page === totalPages)}
         </PaginationItem>
       </PaginationContent>
+      <p className="text-muted-foreground text-xs">صفحه {page.toLocaleString("fa-IR")} از {totalPages.toLocaleString("fa-IR")}</p>
     </Pagination>
+  );
+}
+
+function PageControl({ href, onClick, label, active, disabled, children }: {
+  href?: string;
+  onClick?: () => void;
+  label: string;
+  active?: boolean;
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  const className = cn(
+    "min-h-11 min-w-11 rounded-full border border-border px-3 tabular-nums shadow-none motion-safe:transition-colors",
+    active
+      ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:hover:bg-primary/90"
+      : "bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent",
+  );
+  return href ? (
+    <Button asChild variant="ghost" className={className}>
+      <a href={href} aria-label={label} aria-current={active ? "page" : undefined}>{children}</a>
+    </Button>
+  ) : (
+    <Button type="button" variant="ghost" className={className} aria-label={label} aria-current={active ? "page" : undefined} disabled={disabled} onClick={onClick}>
+      {children}
+    </Button>
   );
 }
 

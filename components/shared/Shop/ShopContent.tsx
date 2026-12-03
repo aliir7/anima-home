@@ -7,6 +7,8 @@ import FilterDropdown from "../Filters/FilterDropDown";
 import SearchInput from "./Filters/SearchInput";
 import PaginationControls from "../Pagination/PaginationControls";
 import ShopHeader from "./ShopHeader";
+import EmptyState from "../Page/EmptyState";
+import { PackageSearch } from "lucide-react";
 
 type Props = {
   items: ProductWithRelations[];
@@ -40,12 +42,12 @@ export default function ShopContent({
   }));
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 md:space-y-10">
       <ShopHeader />
 
       {/* Toolbar */}
-      <div className="bg-card flex flex-col gap-4 rounded-2xl border px-6 py-6 shadow-sm md:flex-row md:items-center md:justify-between md:rounded-full md:px-8">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="bg-card border-border flex flex-col gap-4 rounded-2xl border p-4 md:flex-row md:items-center md:justify-between md:p-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 md:flex-row md:items-center">
           {/* Search */}
           <SearchInput
             initialValue={currentQuery}
@@ -54,6 +56,7 @@ export default function ShopContent({
 
           {/* Category Filter */}
           <FilterDropdown
+            className="w-full md:w-auto"
             title="دسته‌بندی"
             placeholder="همه دسته‌ها"
             options={categoryOptions}
@@ -81,7 +84,7 @@ export default function ShopContent({
 
       {/* Grid */}
       {items.length > 0 ? (
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-3">
+        <div className="grid auto-rows-fr grid-cols-1 items-stretch md:auto-rows-auto gap-4 min-[390px]:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {items.map((item, index) => (
             <ProductCard
               key={item.id}
@@ -92,22 +95,16 @@ export default function ShopContent({
           ))}
         </div>
       ) : (
-        <div className="bg-muted/40 flex min-h-100 flex-col items-center justify-center rounded-full border border-dashed text-center">
-          <h3 className="text-xl font-bold tracking-tight">محصولی یافت نشد</h3>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {currentQuery
-              ? `نتیجه‌ای برای «${currentQuery}» پیدا نشد.`
-              : "فیلتر خود را تغییر دهید و دوباره امتحان کنید."}
-          </p>
-        </div>
+        <EmptyState icon={PackageSearch} title="محصولی یافت نشد" description={currentQuery ? `نتیجه‌ای برای «${currentQuery}» پیدا نشد.` : "فیلتر خود را تغییر دهید و دوباره امتحان کنید."} />
       )}
 
       {/* Pagination (Uncomment when ready) */}
       {totalPages > 1 && (
-        <div className="flex justify-center pt-8">
+        <div className="flex justify-center">
           <PaginationControls
             totalPages={totalPages}
             currentPage={currentPage}
+            basePath="/shop"
           />
         </div>
       )}

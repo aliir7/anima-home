@@ -1,40 +1,13 @@
-"use client";
-
-import {
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-} from "@/components/ui/sidebar";
-import ModeToggle from "../Header/ModeToggle";
-import { GalleryVerticalEnd } from "lucide-react";
+import BrandMark from "@/components/shared/Header/BrandMark";
 
 export function AdminSidebarHeader() {
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <SidebarMenuButton
-          asChild
-          size="lg"
-          className="cursor-default flex-row justify-between"
-        >
-          <div className="flex w-full items-center justify-between">
-            {/* ✅ Brand (فقط در حالت expanded) */}
-            <div className="flex flex-row items-center justify-between gap-2 overflow-hidden whitespace-nowrap transition-all group-data-[collapsed=true]:pointer-events-none group-data-[collapsed=true]:w-0 group-data-[collapsed=true]:opacity-0 md:gap-5">
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground group flex size-8 shrink-0 items-center justify-center rounded-lg group-hover:cursor-pointer">
-                <GalleryVerticalEnd className="size-4" />
-                <ModeToggle className="cursor-pointer" />
-              </div>
-
-              <div className="text-right leading-tight">
-                <div className="text-sm font-medium">Anima Home</div>
-                <div className="text-muted-foreground text-sm">پنل مدیریت</div>
-              </div>
-            </div>
-
-            {/* ✅ ModeToggle (button مستقل، بدون nesting) */}
-          </div>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    </SidebarMenu>
+    <div className="admin-brand flex min-w-0 flex-1 min-h-16 items-center gap-3 rounded-xl px-2 py-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
+      <BrandMark className="h-10 w-9 shrink-0 text-hero-logo group-data-[collapsible=icon]:size-7" />
+      <div className="min-w-0 space-y-1 group-data-[collapsible=icon]:hidden">
+        <p className="text-lg font-bold leading-tight">آنیماهوم</p>
+        <p className="text-xs opacity-80">پنل مدیریت</p>
+      </div>
+    </div>
   );
 }

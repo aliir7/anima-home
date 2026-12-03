@@ -45,32 +45,32 @@ export default async function UserOrderDetailsPage({
   const shippingAddress = order.shippingAddress as ShippingAddress | null;
 
   // if (order.items.length === 0) {
-  //   return <p className="wrapper space-y-8 py-12">هنوز سفارشی ثبت نکردید</p>;
+  //   return <p className="min-w-0 space-y-6">هنوز سفارشی ثبت نکردید</p>;
   // }
 
   return (
     <div className="wrapper space-y-8 py-12">
       {/* هدر صفحه */}
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:flex-wrap md:items-center">
         <div>
-          <h2 className="flex items-center gap-2 text-2xl font-bold">
-            <Receipt className="text-primary h-6 w-6 dark:text-neutral-500" />
+          <h1 className="text-foreground flex items-center gap-2 text-2xl font-bold md:text-3xl">
+            <Receipt className="text-primary size-6 shrink-0" />
             جزئیات سفارش
-          </h2>
-          <p className="text-muted-foreground mt-2 text-sm dark:text-neutral-500">
+          </h1>
+          <p className="text-muted-foreground mt-2 break-all text-sm">
             کد پیگیری سفارش: {order.refNumber}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {isPaid ? (
-            <Badge className="rounded-full bg-green-600 px-3 py-1 text-sm text-white">
+            <Badge className="rounded-full border-transparent bg-green-100 px-3 py-1 text-sm text-green-800 dark:bg-green-950 dark:text-green-300">
               پرداخت شده
             </Badge>
           ) : (
             <Badge
-              variant="destructive"
-              className="rounded-full px-3 py-1 text-sm"
+              variant="secondary"
+              className="rounded-full border-transparent bg-amber-100 px-3 py-1 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-300"
             >
               در انتظار پرداخت
             </Badge>
@@ -79,7 +79,7 @@ export default async function UserOrderDetailsPage({
           {/* وضعیت کلی ارسال */}
           <Badge
             variant="outline"
-            className="outline-primary rounded-full px-3 py-1 text-sm outline-1 dark:text-neutral-700 dark:outline-1 dark:outline-neutral-600"
+            className="border-border text-foreground rounded-full px-3 py-1 text-sm"
           >
             {/* فرض بر این است که فیلد isDelivered دارید */}
             {order.isDelivered ? "تحویل داده شده" : "در حال پردازش"}
@@ -87,11 +87,11 @@ export default async function UserOrderDetailsPage({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-3 xl:gap-6">
         {/* ستون راست: اطلاعات سفارش و آدرس */}
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-5 xl:col-span-2">
           {/* بخش آدرس و اطلاعات کاربر */}
-          <Card>
+          <Card className="border-border rounded-2xl py-5 shadow-none">
             <CardHeader>
               <CardTitle className="text-lg">اطلاعات ارسال</CardTitle>
             </CardHeader>
@@ -120,7 +120,7 @@ export default async function UserOrderDetailsPage({
           </Card>
 
           {/* لیست محصولات سفارش داده شده */}
-          <Card>
+          <Card className="border-border rounded-2xl py-5 shadow-none">
             <CardHeader>
               <CardTitle className="text-lg">محصولات سفارش</CardTitle>
             </CardHeader>
@@ -129,7 +129,7 @@ export default async function UserOrderDetailsPage({
                 {order.items?.map((item: any) => (
                   <div
                     key={item.id || item.productId}
-                    className="flex items-center gap-4 py-4"
+                    className="flex min-w-0 items-center gap-3 py-4"
                   >
                     {/* تصویر محصول */}
                     <div className="bg-muted relative h-16 w-16 shrink-0 overflow-hidden rounded-md border">
@@ -142,13 +142,14 @@ export default async function UserOrderDetailsPage({
                         }
                         alt={item.product?.name || item.name || "محصول"}
                         fill
+                        sizes="64px"
                         className="object-cover"
                       />
                     </div>
 
                     {/* اطلاعات محصول */}
-                    <div className="flex-1 space-y-1">
-                      <h4 className="line-clamp-1 text-sm font-medium sm:text-base">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <h4 className="line-clamp-2 text-sm font-medium md:text-base">
                         {item.product?.name || item.name}
                       </h4>
                       {item.variant && (
@@ -166,7 +167,7 @@ export default async function UserOrderDetailsPage({
                     </div>
 
                     {/* تعداد */}
-                    <div className="bg-muted rounded-md px-4 py-1 text-center">
+                    <div className="bg-muted shrink-0 rounded-lg px-3 py-1 text-center">
                       <span className="text-muted-foreground block text-[10px] sm:text-xs">
                         تعداد
                       </span>
@@ -182,8 +183,8 @@ export default async function UserOrderDetailsPage({
         </div>
 
         {/* ستون چپ: خلاصه فاکتور و پرداخت */}
-        <div className="space-y-6">
-          <Card className="sticky top-24">
+        <div className="min-w-0 space-y-5">
+          <Card className="border-border rounded-2xl py-5 shadow-none xl:sticky xl:top-6">
             <CardHeader>
               <CardTitle className="text-lg">خلاصه فاکتور</CardTitle>
             </CardHeader>
@@ -200,19 +201,19 @@ export default async function UserOrderDetailsPage({
               <Separator />
 
               <div className="space-y-3 text-sm">
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">
                     مبلغ کل محصولات:
                   </span>
                   <span>{formatPrice(order.itemsPrice)} </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">
                     مالیات بر ارزش افزوده:
                   </span>
                   <span>{formatPrice(order.taxPrice)} </span>
                 </div>
-                <div className="flex justify-between">
+                <div className="flex flex-wrap justify-between gap-2">
                   <span className="text-muted-foreground">هزینه ارسال:</span>
                   <span>پس کرایه (پرداخت در محل)</span>
                 </div>
@@ -220,7 +221,7 @@ export default async function UserOrderDetailsPage({
 
               <Separator />
 
-              <div className="flex items-center justify-between text-lg font-bold">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-base font-bold">
                 <span>مبلغ قابل پرداخت:</span>
                 <span className="text-primary">
                   {formatPrice(order.totalPrice)}
@@ -230,7 +231,7 @@ export default async function UserOrderDetailsPage({
               {/* دکمه پرداخت در صورت نیاز */}
               {!isPaid && isOnlinePayment && (
                 <div className="mt-4 flex flex-col gap-3 border-t pt-4">
-                  <div className="mb-2 rounded-md border border-yellow-200 bg-yellow-50 p-3 text-center text-sm leading-relaxed text-yellow-800">
+                  <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-sm leading-7 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
                     پرداخت این سفارش انجام نشده است. جهت نهایی شدن، لطفاً پرداخت
                     را انجام دهید.
                   </div>

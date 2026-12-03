@@ -1,6 +1,6 @@
 "use client";
 
-import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
+import CollectionFrame from "@/components/shared/Page/CollectionFrame";
 import ClientWrapper from "@/components/shared/Wrapper/ClientWrapper";
 import { Category, ProjectWithCategory } from "@/types";
 
@@ -19,23 +19,8 @@ function ProjectContent({
   currentPage,
   totalPages,
 }: ProjectContentProps) {
-  if (categories.length === 0 || projects.length === 0) {
-    return (
-      <p className="wrapper text-destructive space-y-6 py-6 text-xl font-bold">
-        فعلا پروژه ای موجود نیست
-      </p>
-    );
-  }
   return (
-    <section className="wrapper space-y-6 py-8">
-      <BreadcrumbSection
-        items={[
-          { label: "صفحه اصلی", href: "/" },
-          { label: "پروژه‌ها", href: "/projects" },
-        ]}
-      />
-      <h2 className="mt-2 text-xl font-bold">پروژه‌های آنیماهوم</h2>
-
+    <CollectionFrame label="پروژه‌ها" eyebrow="SELECTED PROJECTS" heading="پروژه‌های آنیماهوم؛ از ایده تا واقعیت" intro="نمونه‌هایی از طراحی و اجرای کابینت و دکوراسیون داخلی توسط تیم آنیماهوم.">
       <ClientWrapper
         categories={categories}
         selectedCategory={selectedCategory}
@@ -44,7 +29,7 @@ function ProjectContent({
         basePath="/projects"
         items={projects}
       />
-    </section>
+    </CollectionFrame>
   );
 }
 

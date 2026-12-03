@@ -1,26 +1,35 @@
-import Link from "next/link";
-import ServicesMenu from "./ServicesMenu";
+"use client";
 
-function NavBar() {
+import { publicRoutes } from "@/lib/constants";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils/utils";
+import { isRouteActive } from "@/lib/utils/navigation";
+
+export default function NavBar() {
+  const pathname = usePathname();
   return (
-    <nav aria-label="منوی اصلی">
-      <ul className="hidden items-center gap-6 md:flex rtl:space-x-reverse">
-        <li>
-          <ServicesMenu />
-        </li>
-        <li>
-          <Link href="/about" className="hover:text-neutral-200">
-            درباره ما
-          </Link>
-        </li>
-        <li>
-          <Link href="/contact" className="hover:text-neutral-200">
-            تماس با ما
-          </Link>
-        </li>
+    <nav aria-label="منوی اصلی دسکتاپ">
+      <ul className="flex items-center justify-start gap-3 xl:gap-6 2xl:gap-8">
+        {Object.values(publicRoutes).map(({ href, label }) => {
+          const active = isRouteActive(pathname, href);
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative flex min-h-11 items-center text-xs font-medium whitespace-nowrap transition-colors hover:text-hero-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold xl:text-sm",
+                  active &&
+                    "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-hero-nav-active",
+                )}
+              >
+                {label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
 }
-
-export default NavBar;

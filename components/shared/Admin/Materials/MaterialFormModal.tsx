@@ -26,12 +26,12 @@ function MaterialFormModal({
 }: MaterialFormModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto py-4">
+      <DialogContent dir="rtl" data-admin-dialog-size="wide" className="admin-dialog">
         <DialogHeader>
-          <DialogTitle className="mx-2 mt-6 mb-4 text-right">
+          <DialogTitle className="pt-2 text-start">
             {type === "create" ? "ایجاد متریال جدید" : "ویرایش متریال"}
           </DialogTitle>
-          <DialogDescription className="text-muted-foreground mt-1 mr-2 text-right text-sm">
+          <DialogDescription className="text-muted-foreground text-start text-sm leading-7">
             لطفاً اطلاعات متریال را وارد کنید.
           </DialogDescription>
         </DialogHeader>

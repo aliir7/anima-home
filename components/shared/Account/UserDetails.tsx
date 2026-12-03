@@ -37,17 +37,17 @@ function AccountRow({
   actionLabel: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-3">
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="bg-muted flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
-          <Icon className="text-primary dark:text-primaryDark h-4 w-4" />
+    <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="bg-secondary text-secondary-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+          <Icon className="size-5" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="text-muted-foreground text-xs">{label}</p>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              dir="ltr"
-              className="truncate text-sm font-medium text-neutral-900 dark:text-neutral-100"
+              dir="auto"
+              className="text-foreground break-all text-sm font-medium"
             >
               {value}
             </span>
@@ -58,7 +58,7 @@ function AccountRow({
 
       <Link
         href={href}
-        className="text-primary hover:text-primary/80 dark:text-primaryDark flex shrink-0 items-center gap-1 text-sm whitespace-nowrap"
+        className="text-primary hover:bg-accent flex min-h-11 shrink-0 items-center gap-1 rounded-lg px-2 text-sm whitespace-nowrap"
       >
         {actionLabel}
         <ChevronLeft className="h-4 w-4" />
@@ -83,38 +83,40 @@ async function UserDetails() {
   const address = user.address as ShippingAddress | null;
 
   return (
-    <section id="profile" className="space-y-4">
+    <section id="profile" className="space-y-5">
+      <h1 className="text-foreground text-2xl font-bold md:text-3xl">حساب کاربری من</h1>
       {/* هدر پروفایل */}
-      <div className="flex items-center gap-4 rounded-lg border bg-white p-4 dark:bg-neutral-900">
+      <div className="bg-hero-surface text-hero-cream flex flex-wrap items-center gap-4 rounded-2xl p-5 md:p-6">
         <Avatar className="h-16 w-16">
           <AvatarImage
             src={getStorageUrl(user.image)}
             alt={user.name || "کاربر"}
           />
-          <AvatarFallback className="text-primary dark:text-primaryDark text-xl">
+          <AvatarFallback className="bg-secondary text-secondary-foreground text-xl">
             {user.name?.charAt(0).toUpperCase() || "U"}
           </AvatarFallback>
         </Avatar>
 
         <div className="min-w-0 flex-1">
-          <h2 className="h3-bold text-primary truncate dark:text-neutral-100">
+          <h2 className="text-hero-cream truncate text-xl font-bold">
             {user.name ?? "کاربر انیما هوم"}
           </h2>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-hero-cream/80 text-sm">
             {user.role === "admin" ? "مدیر" : "کاربر"}
           </p>
         </div>
 
         <Link
           href="/my-account/avatar"
-          className="text-primary hover:text-primary/80 dark:text-primaryDark text-sm whitespace-nowrap"
+          className="text-hero-gold flex min-h-11 items-center text-sm whitespace-nowrap hover:text-hero-cream"
         >
           تغییر عکس
         </Link>
       </div>
 
       {/* وضعیت اطلاعات حساب */}
-      <div className="divide-y rounded-lg border bg-white px-4 dark:divide-neutral-800 dark:bg-neutral-900">
+      <div className="bg-card border-border divide-y divide-border rounded-2xl border px-4 md:px-6">
+        <h2 className="text-foreground py-5 text-lg font-semibold">اطلاعات حساب</h2>
         <AccountRow
           icon={Mail}
           label="ایمیل"

@@ -38,11 +38,11 @@ function MobileNavClient({ user }: MobileNavClientProps) {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild aria-label="mobile-menu-trigger">
+      <SheetTrigger asChild aria-label="باز کردن منوی موبایل">
         <Button
           size="icon"
           variant="ghost"
-          className="cursor-pointer text-white"
+          className="min-h-11 min-w-11 cursor-pointer text-white"
         >
           <Menu className="h-6 w-6" />
         </Button>
@@ -50,9 +50,9 @@ function MobileNavClient({ user }: MobileNavClientProps) {
       <SheetContent
         aria-label="منوی موبایل"
         side="right"
-        className="flex h-full w-72 flex-col justify-start px-6 py-4 transition-all duration-300 ease-in-out data-[state=false]:translate-x-full data-[state=true]:translate-x-0 dark:bg-neutral-950 dark:text-white"
+        className="flex h-full w-72 max-w-[90vw] flex-col justify-start overflow-y-auto px-6 py-4 transition-all duration-300 ease-in-out data-[state=false]:translate-x-full data-[state=true]:translate-x-0 dark:bg-neutral-950 dark:text-white"
       >
-        <SheetTitle /> {/* User Header */}
+        <SheetTitle className="sr-only">منوی آنیماهوم</SheetTitle> {/* User Header */}
         <div className="mt-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {user && (
@@ -73,7 +73,7 @@ function MobileNavClient({ user }: MobileNavClientProps) {
           <ModeToggle />
         </div>
         {/* Navigation */}
-        <nav className="mt-8 flex flex-col gap-3">
+        <nav className="mt-6 flex flex-col gap-2">
           <Accordion type="single" collapsible>
             <AccordionItem value="services">
               <AccordionTrigger className="text-base">خدمات</AccordionTrigger>
@@ -94,6 +94,12 @@ function MobileNavClient({ user }: MobileNavClientProps) {
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+          <Button variant="link" onClick={() => handleNavigate("/projects")} className="min-h-11 justify-start text-right text-base">
+            نمونه‌کارها
+          </Button>
+          <Button variant="link" onClick={() => handleNavigate("/shop")} className="min-h-11 justify-start text-right text-base">
+            فروشگاه
+          </Button>
           <Button
             variant="link"
             onClick={() => handleNavigate("/shop/cart")}

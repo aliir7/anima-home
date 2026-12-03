@@ -72,7 +72,7 @@ export default function MaterialForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-4 py-2">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 py-2">
       {/* عنوان */}
       <div className="space-y-2">
         <Label htmlFor="title">عنوان متریال</Label>
@@ -116,7 +116,7 @@ export default function MaterialForm({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="mt-4 w-full cursor-pointer rounded-full"
+        className="mt-4 min-h-11 w-full cursor-pointer rounded-full"
       >
         {isSubmitting
           ? "در حال ذخیره..."

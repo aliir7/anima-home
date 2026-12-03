@@ -49,7 +49,7 @@ export default function CategoryCombobox({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="نام والد را وارد کنید"
-        className="rounded-full"
+        className="min-h-11 rounded-xl"
       />
     );
   }
@@ -61,7 +61,7 @@ export default function CategoryCombobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-full justify-between rounded-full"
+          className="min-h-11 w-full justify-between rounded-xl"
           type="button"
         >
           {value || "انتخاب یا وارد کردن نام والد"}
@@ -69,7 +69,7 @@ export default function CategoryCombobox({
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent className="w-full p-0">
+      <PopoverContent className="w-full rounded-xl p-0">
         <Command>
           <CommandInput
             placeholder="جستجو یا ساخت والد جدید..."

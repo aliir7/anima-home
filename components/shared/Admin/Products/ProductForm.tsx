@@ -239,44 +239,44 @@ export default function ProductForm({
       onSubmit={handleSubmit(onSubmit, (errs) =>
         console.log("validation errors:", errs),
       )}
-      className="dark:bg-muted space-y-8 rounded-xl border bg-white p-6 shadow-sm dark:text-neutral-50"
+      className="bg-card text-card-foreground border-border min-w-0 space-y-6 rounded-2xl border p-4 md:p-6"
     >
       <div className="border-b pb-4">
-        <h2 className="text-xl font-bold text-gray-800 dark:text-neutral-50">
+        <h2 className="text-foreground text-lg font-semibold">
           {type === "Create" ? "افزودن محصول جدید" : "ویرایش محصول"}
         </h2>
-        <p className="text-muted-foreground mt-2 text-sm dark:text-neutral-200">
+        <p className="text-muted-foreground mt-2 text-sm leading-7">
           اطلاعات محصول را با دقت وارد کنید.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
         <div className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="title">
-              نام محصول <span className="text-red-500">*</span>
+              نام محصول <span className="text-destructive">*</span>
             </Label>
             <Input
               id="title"
               {...register("title")}
               placeholder="مثلا: هود مخفی پودنیس H235"
-              className="outline-light dark:outline-dark rounded-full dark:placeholder:text-neutral-300"
+              className="rounded-xl"
             />
             {errors.title && (
               <p className="text-destructive text-xs">{errors.title.message}</p>
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
             <div className="space-y-2">
               <Label htmlFor="brand">
-                برند <span className="text-red-500">*</span>
+                برند <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="brand"
                 {...register("brand")}
                 placeholder="مثلا: Podenis"
-                className="outline-light dark:outline-dark rounded-full dark:placeholder:text-neutral-300"
+                className="rounded-xl"
               />
               {errors.brand && (
                 <p className="text-destructive text-xs">
@@ -287,11 +287,11 @@ export default function ProductForm({
 
             <div className="space-y-2">
               <Label htmlFor="categoryId">
-                دسته‌بندی <span className="text-red-500">*</span>
+                دسته‌بندی <span className="text-destructive">*</span>
               </Label>
               <select
                 {...register("categoryId")}
-                className="border-input bg-background dark:bg-muted focus-visible:ring-ring flex h-10 w-full rounded-full border px-4 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none dark:text-neutral-300"
+                className="border-input bg-background text-foreground focus-visible:ring-ring flex min-h-11 w-full rounded-xl border px-4 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
               >
                 <option value="">انتخاب کنید...</option>
                 {categories.map((cat) => (
@@ -310,13 +310,13 @@ export default function ProductForm({
 
           <div className="space-y-2">
             <Label htmlFor="seo_slug">
-              اسلاگ (URL) <span className="text-red-500">*</span>
+              اسلاگ (URL) <span className="text-destructive">*</span>
             </Label>
             <Input
               id="seo_slug"
               {...register("seoSlug")}
               placeholder="podenis-hood-h235"
-              className="outline-light dark:outline-dark rounded-full dark:placeholder:text-neutral-300"
+              className="rounded-xl"
               dir="ltr"
             />
             {errors.seoSlug && (
@@ -328,13 +328,13 @@ export default function ProductForm({
 
           <div className="space-y-2">
             <Label htmlFor="description">
-              توضیحات <span className="text-red-500">*</span>
+              توضیحات <span className="text-destructive">*</span>
             </Label>
             <Textarea
               id="description"
               {...register("description")}
               rows={4}
-              className="outline-light dark:outline-dark dark:placeholder:text-neutral-300"
+              className="rounded-xl"
               placeholder="توضیحات کامل محصول را وارد کنید..."
             />
             {errors.description && (
@@ -348,7 +348,7 @@ export default function ProductForm({
             <div className="flex items-center justify-between">
               <Label htmlFor="shortDescription">توضیحات کوتاه</Label>
               <span
-                className={`text-[12px] ${(watchShortDescription?.length || 0) > 300 ? "text-orange-500" : "text-neutral-400"}`}
+                className={`text-[12px] ${(watchShortDescription?.length || 0) > 300 ? "text-orange-500" : "text-muted-foreground"}`}
               >
                 {watchShortDescription?.length || 0} / 300
               </span>
@@ -358,9 +358,9 @@ export default function ProductForm({
               {...register("shortDescription")}
               rows={3}
               placeholder="خلاصه‌ای کوتاه برای نمایش در کارت محصول یا معرفی سریع..."
-              className="outline-light dark:outline-dark resize-none dark:placeholder:text-neutral-300"
+              className="resize-none rounded-xl"
             />
-            <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+            <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
               <div
                 className={`h-full transition-all duration-500 ${
                   (watchShortDescription?.length || 0) > 300
@@ -381,12 +381,12 @@ export default function ProductForm({
             )}
           </div>
 
-          <div className="space-y-4 rounded-lg border bg-neutral-50 p-4 dark:bg-neutral-700">
-            <h3 className="text-sm font-semibold text-neutral-700 dark:text-neutral-50">
+          <div className="bg-muted/40 border-border space-y-4 rounded-2xl border p-4">
+            <h3 className="text-foreground text-sm font-semibold">
               اطلاعات انبار و قیمت
             </h3>
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 2xl:grid-cols-3">
               <div className="space-y-2">
                 <Label htmlFor="sku" className="text-xs md:text-sm">
                   SKU (کد)
@@ -459,12 +459,12 @@ export default function ProductForm({
               </div>
             </div>
 
-            <div className="flex items-center gap-3 rounded-lg border border-dashed bg-white/50 p-3 dark:bg-black/20">
+            <div className="flex items-center gap-3 bg-card border-border rounded-xl border border-dashed p-3">
               <input
                 type="checkbox"
                 id="isActive"
                 {...register("isActive")}
-                className="h-4 w-4 cursor-pointer rounded accent-green-600 transition-all"
+                className="h-4 w-4 cursor-pointer rounded accent-primary transition-all"
               />
               <div className="grid gap-1.5 leading-none">
                 <Label
@@ -480,17 +480,17 @@ export default function ProductForm({
             </div>
           </div>
 
-          <div className="mt-6 space-y-6 rounded-xl border bg-neutral-50 p-6 dark:bg-blue-900/10">
+          <div className="bg-muted/40 border-border space-y-5 rounded-2xl border p-4 md:p-5">
             <div className="flex items-center gap-2 border-b pb-3">
               <div className="flex-center gap-2">
-                <Globe className="text-blue-600" size={20} />
-                <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100">
+                <Globe className="text-ring" size={20} />
+                <h3 className="text-foreground text-sm font-bold">
                   تنظیمات سئو
                 </h3>
               </div>
             </div>
 
-            <div className="space-y-2 rounded-lg border bg-white p-4 shadow-sm dark:bg-neutral-800">
+            <div className="bg-card border-border space-y-2 rounded-xl border p-4">
               <span className="text-[10px] font-medium tracking-wider text-neutral-500 uppercase">
                 پیش‌نمایش در نتایج گوگل
               </span>
@@ -501,7 +501,7 @@ export default function ProductForm({
                 <div className="truncate font-sans text-[13px] text-[#006621] dark:text-green-500">
                   {`https://anima-home.com/products/${watchSeoSlug || "slug"}`}
                 </div>
-                <div className="line-clamp-2 font-sans text-[12px] leading-relaxed text-[#4d5156] dark:text-neutral-400">
+                <div className="line-clamp-2 font-sans text-[12px] leading-relaxed text-[#4d5156] dark:text-muted-foreground">
                   {watchMetaDescription ||
                     "لطفا توضیحات متا را وارد کنید تا پیش‌نمایش گوگل تکمیل شود. در صورت خالی بودن، گوگل بخشی از متن را نمایش می‌دهد."}
                 </div>
@@ -513,10 +513,10 @@ export default function ProductForm({
                 <div className="flex items-center justify-between">
                   <Label htmlFor="metaTitle" className="text-xs">
                     عنوان سئو (Meta Title)
-                    <span className="text-red-500">*</span>
+                    <span className="text-destructive">*</span>
                   </Label>
                   <span
-                    className={`text-[12px] ${(watchMetaTitle?.length || 0) > 60 ? "text-orange-500" : "text-neutral-400"}`}
+                    className={`text-[12px] ${(watchMetaTitle?.length || 0) > 60 ? "text-orange-500" : "text-muted-foreground"}`}
                   >
                     {watchMetaTitle?.length || 0} / 60
                   </span>
@@ -525,9 +525,9 @@ export default function ProductForm({
                   id="metaTitle"
                   {...register("metaTitle")}
                   placeholder="مثلا: خرید و قیمت هود پودنیس مدل H235"
-                  className="h-9 rounded-full bg-white text-sm placeholder:p-1 placeholder:text-xs dark:bg-neutral-900"
+                  className="min-h-11 rounded-xl bg-background text-sm placeholder:text-xs"
                 />
-                <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
                   <div
                     className={`h-full transition-all duration-500 ${
                       (watchMetaTitle?.length || 0) > 60
@@ -552,10 +552,10 @@ export default function ProductForm({
                 <div className="flex items-center justify-between">
                   <Label htmlFor="metaDescription" className="text-xs">
                     توضیحات متا (Meta Description)
-                    <span className="text-red-500">*</span>
+                    <span className="text-destructive">*</span>
                   </Label>
                   <span
-                    className={`text-[12px] ${(watchMetaDescription?.length || 0) > 155 ? "text-orange-500" : "text-neutral-400"}`}
+                    className={`text-[12px] ${(watchMetaDescription?.length || 0) > 155 ? "text-orange-500" : "text-muted-foreground"}`}
                   >
                     {watchMetaDescription?.length || 0} / 155
                   </span>
@@ -564,10 +564,10 @@ export default function ProductForm({
                   id="metaDescription"
                   {...register("metaDescription")}
                   placeholder="توضیحات کوتاهی که در گوگل نمایش داده می‌شود..."
-                  className="resize-none rounded-xl bg-white text-sm placeholder:p-1 placeholder:text-xs dark:bg-neutral-900"
+                  className="resize-none rounded-xl bg-background text-sm placeholder:text-xs"
                   rows={3}
                 />
-                <div className="h-1 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+                <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
                   <div
                     className={`h-full transition-all duration-500 ${
                       (watchMetaDescription?.length || 0) > 155
@@ -588,12 +588,12 @@ export default function ProductForm({
                 )}
               </div>
 
-              <div className="flex items-center gap-3 rounded-lg border border-dashed bg-white/50 p-3 dark:bg-black/20">
+              <div className="flex items-center gap-3 bg-card border-border rounded-xl border border-dashed p-3">
                 <input
                   type="checkbox"
                   id="isIndexable"
                   {...register("isIndexable")}
-                  className="h-4 w-4 cursor-pointer rounded accent-blue-600 transition-all"
+                  className="h-4 w-4 cursor-pointer rounded accent-primary transition-all"
                 />
                 <div className="grid gap-1.5 leading-none">
                   <Label
@@ -612,7 +612,7 @@ export default function ProductForm({
         </div>
 
         <div className="space-y-8">
-          <div className="dark:bg-muted space-y-4 rounded-lg border bg-gray-50 p-4">
+          <div className="bg-muted/40 border-border space-y-4 rounded-2xl border p-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
               <ImageIcon size={18} /> تصاویر محصول
             </h3>
@@ -636,7 +636,7 @@ export default function ProductForm({
                 {currentImages.map((url, index) => (
                   <div
                     key={index}
-                    className="group relative aspect-square overflow-hidden rounded-full border bg-white shadow-sm"
+                    className="group bg-card border-border relative aspect-square overflow-hidden rounded-xl border"
                   >
                     <Image
                       src={getSafeImageSrc(url)}
@@ -648,7 +648,7 @@ export default function ProductForm({
                     <button
                       type="button"
                       onClick={() => removeImageFromGallery(index)}
-                      className="absolute top-1 right-1 rounded-full bg-red-500/80 p-1 text-white opacity-0 transition-all group-hover:opacity-100 hover:bg-red-600"
+                      className="absolute top-1 end-1 rounded-full bg-destructive p-2 text-white motion-safe:transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100"
                     >
                       <X size={14} />
                     </button>
@@ -662,9 +662,9 @@ export default function ProductForm({
             )}
           </div>
 
-          <div className="dark:bg-muted space-y-4 rounded-lg border bg-neutral-50 p-4">
+          <div className="bg-muted/40 border-border space-y-4 rounded-2xl border p-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-neutral-700 dark:text-neutral-50">
+              <h3 className="text-foreground text-sm font-semibold">
                 مشخصات فنی
               </h3>
               <Button
@@ -672,7 +672,7 @@ export default function ProductForm({
                 onClick={() => append({ key: "", value: "" })}
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-full text-xs"
+                className="min-h-11 rounded-full text-xs"
               >
                 <Plus size={14} className="ml-1" /> افزودن سطر
               </Button>
@@ -688,7 +688,7 @@ export default function ProductForm({
                     <Input
                       {...(register(`specs.${index}.key`) as any)}
                       placeholder="عنوان (مثلا: موتور)"
-                      className="h-9 rounded-full bg-white text-sm"
+                      className="min-h-11 rounded-xl bg-background text-sm"
                     />
                     {e.specs?.[index]?.key && (
                       <span className="text-destructive text-[10px]">
@@ -701,7 +701,7 @@ export default function ProductForm({
                     <Input
                       {...(register(`specs.${index}.value`) as any)}
                       placeholder="مقدار (مثلا: توربو)"
-                      className="h-9 rounded-full bg-white text-sm"
+                      className="min-h-11 rounded-xl bg-background text-sm"
                     />
                     {e.specs?.[index]?.value && (
                       <span className="text-destructive text-[10px]">
@@ -714,7 +714,7 @@ export default function ProductForm({
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="text-muted-foreground hover:text-destructive h-9 w-9 hover:bg-red-50"
+                    className="text-muted-foreground hover:text-destructive size-11 hover:bg-destructive/10"
                     onClick={() => remove(index)}
                   >
                     <Trash2 size={16} />
@@ -736,7 +736,7 @@ export default function ProductForm({
         <Button
           type="submit"
           disabled={isFormSubmitting}
-          className="w-full cursor-pointer rounded-full px-4 py-2 font-medium disabled:cursor-none md:w-48 md:text-sm"
+          className="min-h-12 w-full cursor-pointer rounded-full px-4 py-2 font-medium disabled:cursor-not-allowed md:w-48 md:text-sm"
         >
           {isFormSubmitting
             ? "در حال پردازش..."

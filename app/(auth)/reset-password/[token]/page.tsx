@@ -1,3 +1,6 @@
+import { LockKeyhole } from "lucide-react";
+import AuthHeading from "@/components/shared/Auth/AuthHeading";
+import Link from "next/link";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentSession } from "@/lib/auth/authGuard";
@@ -28,9 +31,12 @@ async function ResetPasswordPage({ params }: ResetPasswordPageProps) {
   // می‌شود) توکن را هنگام ارسال فرم بررسی می‌کند و در صورت نامعتبر/
   // منقضی بودن، پیام خطای مناسب را نشان می‌دهد.
   return (
-    <div className="mx-auto my-12 w-full max-w-md px-4">
-      <h3 className="mb-6 text-center text-xl font-bold">تغییر رمز عبور</h3>
+    <div>
+      <AuthHeading title="رمز عبور جدید" description="رمز عبور جدیدی برای حساب خود انتخاب کنید." icon={LockKeyhole} />
       <ResetPasswordForm token={token} />
+      <p className="text-muted-foreground mt-6 text-center text-sm leading-7">
+         <Link href="/sign-in" className="text-primary inline-flex min-h-11 items-center font-semibold hover:underline underline-offset-4">بازگشت به ورود</Link>
+      </p>
     </div>
   );
 }

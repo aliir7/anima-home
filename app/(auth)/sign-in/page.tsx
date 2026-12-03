@@ -1,12 +1,10 @@
+import AuthHeading from "@/components/shared/Auth/AuthHeading";
 import Link from "next/link";
-import Image from "next/image";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Metadata } from "next";
 import SignInForm from "./SignInForm";
 
 import { getCurrentSession } from "@/lib/auth/authGuard";
 import { redirect } from "next/navigation";
-import logoImg from "@/public/images/logo/logo.png";
 
 export const metadata: Metadata = {
   title: "ورود",
@@ -28,28 +26,12 @@ async function SignInPage({ searchParams }: SignInPageProps) {
     redirect(callbackUrl);
   }
   return (
-    <div className="mx-auto my-12 w-full max-w-md px-4">
-      <Card className="rounded-2xl border shadow-xl">
-        <CardHeader className="text-center">
-          <Link href="/" className="mb-4 inline-block">
-            <Image
-              src={logoImg}
-              alt="Anima Home Logo"
-              width={120}
-              height={40}
-              className="mx-auto"
-              priority
-            />
-          </Link>
-          <CardTitle className="mb-4 text-xl font-semibold md:text-2xl">
-            ورود به حساب
-          </CardTitle>
-        </CardHeader>
-
-        <CardContent>
-          <SignInForm verified={verified === "1"} />
-        </CardContent>
-      </Card>
+    <div>
+      <AuthHeading title="ورود به حساب کاربری" description="با شماره موبایل یا ایمیل خود وارد شوید." />
+      <SignInForm verified={verified === "1"} />
+      <p className="text-muted-foreground mt-6 text-center text-sm leading-7">
+        حساب کاربری ندارید؟ <Link href="/sign-up" className="text-primary inline-flex min-h-11 items-center font-semibold hover:underline underline-offset-4">ثبت‌نام کنید</Link>
+      </p>
     </div>
   );
 }

@@ -130,7 +130,7 @@ export default function ProjectForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-4 py-2">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 py-2">
       {/* عنوان */}
       <div className="space-y-2">
         <Label htmlFor="title">عنوان پروژه</Label>
@@ -175,7 +175,7 @@ export default function ProjectForm({
           id="categoryId"
           {...register("categoryId")}
           disabled={isSubmitting}
-          className="w-full rounded-md border p-2"
+          className="bg-background border-input min-h-11 w-full rounded-xl border p-2"
         >
           <option value="">انتخاب کنید...</option>
           {categories.map((cat) => (
@@ -242,7 +242,7 @@ export default function ProjectForm({
               type="button"
               variant="secondary"
               onClick={() => append({})}
-              className="flex items-center gap-2"
+              className="min-h-11 flex items-center gap-2 rounded-full"
             >
               <PlusCircle className="h-4 w-4" />
               افزودن لینک جدید
@@ -255,7 +255,7 @@ export default function ProjectForm({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="mt-4 w-full cursor-pointer rounded-full"
+        className="mt-4 min-h-11 w-full cursor-pointer rounded-full"
       >
         {isSubmitting
           ? "در حال ذخیره..."

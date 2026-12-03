@@ -60,25 +60,25 @@ export default async function OrderResultPage({
   // اگر متد در URL برابر cardToCard بود یا در دیتابیس روی حالت CARD ثبت شده بود
   if (method === "cardToCard" || order.paymentMethod === PAYMENT_METHOD.CARD) {
     return (
-      <div className="wrapper max-w-2xl py-12">
-        <Card className="dark:bg-background border-green-200 bg-green-50/30">
+      <div className="mx-auto w-full max-w-xl px-1 py-8 md:py-12">
+        <Card className="bg-card border-border rounded-3xl shadow-none">
           <CardHeader className="space-y-4 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-              <CreditCard className="h-8 w-8 text-green-600" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-950">
+              <CreditCard className="size-8 text-amber-800 dark:text-amber-300" />
             </div>
-            <CardTitle className="text-lg text-green-700 md:text-2xl">
+            <CardTitle className="text-foreground text-xl leading-relaxed md:text-2xl">
               سفارش ثبت شد، منتظر پرداخت
             </CardTitle>
             <div className="flex justify-center rounded-full">
-              <Badge className="rounded-full bg-green-600 px-4 py-2 text-white hover:bg-green-700">
+              <Badge className="rounded-full border-transparent bg-amber-100 px-4 py-2 text-amber-900 dark:bg-amber-950 dark:text-amber-300">
                 روش پرداخت: کارت به کارت
               </Badge>
             </div>
           </CardHeader>
 
           <CardContent className="space-y-6">
-            <div className="rounded-xl border border-green-100 bg-white p-6 text-center shadow-sm">
-              <p className="mb-2 text-sm text-neutral-500">
+            <div className="bg-muted border-border rounded-xl border p-4 text-center md:p-5">
+              <p className="mb-2 text-muted-foreground text-sm">
                 لطفاً مبلغ سفارش را به شماره کارت زیر واریز نمایید:
               </p>
 
@@ -88,7 +88,7 @@ export default async function OrderResultPage({
                 rawValue="5041721219513430" // مقداری که در کلیپ‌بورد کپی می‌شود (انگلیسی بدون فاصله)
               />
 
-              <div className="flex justify-between px-2 text-xs text-neutral-600 md:px-4 md:text-sm">
+              <div className="text-muted-foreground flex flex-wrap justify-between gap-2 text-xs md:text-sm">
                 <span>
                   به نام: <strong>امید رضایی نصرت</strong>
                 </span>
@@ -98,7 +98,7 @@ export default async function OrderResultPage({
               </div>
             </div>
 
-            <Separator className="bg-green-100" />
+            <Separator className="bg-border" />
 
             <div className="space-y-4 text-sm">
               <Row
@@ -112,16 +112,16 @@ export default async function OrderResultPage({
               <Row label="وضعیت فعلی" value="در انتظار واریز وجه" />
             </div>
 
-            <Separator className="bg-green-100" />
+            <Separator className="bg-border" />
 
             <div className="flex flex-col gap-3 pt-2">
-              <p className="text-center text-xs text-neutral-500 dark:text-neutral-300">
+              <p className="text-muted-foreground text-center text-sm leading-7">
                 پس از واریز، تصویر رسید را در واتساپ ارسال کنید تا سفارش پردازش
                 شود.
               </p>
               <div className="flex flex-col gap-3">
                 <Button
-                  className="w-full rounded-full bg-green-600 text-white hover:bg-green-700"
+                  className="min-h-12 w-full rounded-full"
                   asChild
                 >
                   <Link
@@ -132,7 +132,7 @@ export default async function OrderResultPage({
                   </Link>
                 </Button>
                 <Button
-                  className="text-primary w-full rounded-full dark:text-white"
+                  className="min-h-12 w-full rounded-full"
                   asChild
                   variant="outline"
                 >
@@ -184,27 +184,27 @@ export default async function OrderResultPage({
 
   // ۶. نمایش موفقیت پرداخت آنلاین
   return (
-    <div className="wrapper max-w-2xl py-12">
-      <Card className="dark:bg-neutralDark border-green-200 bg-green-50/30">
+    <div className="mx-auto w-full max-w-xl px-1 py-8 md:py-12">
+      <Card className="bg-card border-border rounded-3xl shadow-none">
         <CardHeader className="space-y-4 text-center">
-          <CheckCircle2 className="mx-auto h-16 w-16 text-green-600" />
-          <CardTitle className="text-lg text-green-600 md:text-2xl">
+          <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-950"><CheckCircle2 aria-hidden="true" className="size-9 text-green-700 dark:text-green-300" /></div>
+          <CardTitle className="text-foreground text-xl leading-relaxed md:text-2xl">
             پرداخت با موفقیت انجام شد
           </CardTitle>
           <div className="flex justify-center rounded-full">
-            <Badge className="rounded-full bg-green-600 py-2 text-white hover:bg-green-700">
+            <Badge className="rounded-full border-transparent bg-green-100 px-4 py-2 text-green-800 dark:bg-green-950 dark:text-green-300">
               پرداخت آنلاین تایید شد
             </Badge>
           </div>
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div className="rounded-lg border border-green-100 bg-white p-4 text-center text-xs leading-4 text-green-800 shadow-sm md:rounded-full md:text-sm md:leading-7 dark:bg-neutral-50">
+          <div className="bg-muted text-foreground rounded-xl p-4 text-center text-sm leading-7">
             پرداخت شما با موفقیت تایید شد و سفارش در صف پردازش قرار گرفت. از
             خرید شما سپاسگزاریم.
           </div>
 
-          <Separator className="bg-green-100" />
+          <Separator className="bg-border" />
 
           <div className="space-y-4 text-sm">
             <Row label="شماره سفارش" value={order.refNumber ?? order.id} />
@@ -216,11 +216,11 @@ export default async function OrderResultPage({
             <Row label="وضعیت سفارش" value="در حال پردازش" />
           </div>
 
-          <Separator className="bg-green-100" />
+          <Separator className="bg-border" />
 
-          <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+          <div className="flex flex-col gap-3 pt-2">
             <Button
-              className="w-full rounded-full bg-green-600 text-white hover:bg-green-700"
+              className="min-h-12 w-full rounded-full"
               asChild
             >
               <Link href={`/my-account/orders/${orderId}`}>

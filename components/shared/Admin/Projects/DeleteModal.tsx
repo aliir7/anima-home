@@ -59,9 +59,9 @@ export default function DeleteModal({
         if (!open) onClose();
       }}
     >
-      <DialogContent className="max-w-sm dark:text-white">
+      <DialogContent dir="rtl" data-admin-dialog-size="compact" className="admin-dialog">
         <DialogHeader>
-          <DialogTitle className="mr-4 text-right">
+          <DialogTitle className="text-start">
             آیا از حذف {type === "project" ? "پروژه" : "محصول"} مطمئن هستید؟
           </DialogTitle>
         </DialogHeader>
@@ -69,7 +69,7 @@ export default function DeleteModal({
           <Button
             variant="outline"
             onClick={onClose}
-            className="cursor-pointer transition-all duration-300 dark:hover:bg-neutral-700"
+            className="min-h-11 cursor-pointer rounded-full"
           >
             انصراف
           </Button>
@@ -77,9 +77,9 @@ export default function DeleteModal({
             variant="destructive"
             onClick={handleDelete}
             disabled={isPending}
-            className="dark:hover:bg-destructive/50 cursor-pointer transition-all duration-300 disabled:cursor-none"
+            className="min-h-11 cursor-pointer rounded-full disabled:cursor-not-allowed"
           >
-            {isPending ? <Spinner width={3} height={3} /> : "حذف"}
+            {isPending ? <Spinner className="size-4 motion-reduce:animate-none" /> : "حذف"}
           </Button>
         </DialogFooter>
       </DialogContent>

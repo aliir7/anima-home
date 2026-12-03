@@ -1,27 +1,52 @@
+"use client";
+
+import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Toaster as Sonner } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
+import styles from "./Toaster.module.css";
+
+const bottomOffset = "var(--anima-toast-bottom-offset)";
+const topOffset = "calc(16px + env(safe-area-inset-top, 0px))";
 
 export function Toaster() {
+  const { resolvedTheme } = useTheme();
+
   return (
     <Sonner
-      richColors
+      className={styles.toaster}
+      theme={resolvedTheme === "dark" ? "dark" : "light"}
+      dir="rtl"
+      richColors={false}
+      closeButton
+      duration={5000}
+      visibleToasts={3}
+      gap={12}
+      containerAriaLabel="اعلان‌های آنیماهوم"
+      offset={{ top: 24, right: 24, bottom: bottomOffset, left: 24 }}
+      mobileOffset={{ top: topOffset, right: 16, bottom: bottomOffset, left: 16 }}
+      icons={{
+        success: <CircleCheck aria-hidden="true" />,
+        error: <CircleX aria-hidden="true" />,
+        warning: <TriangleAlert aria-hidden="true" />,
+        info: <Info aria-hidden="true" />,
+        loading: <Spinner aria-hidden="true" className="motion-reduce:animate-none" />,
+        close: <X aria-hidden="true" />,
+      }}
       toastOptions={{
-        duration: 5000,
+        closeButtonAriaLabel: "بستن اعلان",
         classNames: {
-          toast:
-            "rtl:flex-row rtl:text-right flex items-center gap-3 " +
-            "rounded-md border px-4 py-3 text-sm shadow-lg " +
-            "w-[360px] max-w-full relative overflow-hidden",
-
-          success:
-            "bg-green-50 text-green-800 border-green-200 dark:bg-green-900 dark:text-green-100 dark:border-green-700",
-
-          error:
-            "bg-red-50 text-red-800 border-red-200 dark:bg-red-900 dark:text-red-100 dark:border-red-700",
-
-          warning:
-            "bg-yellow-50 text-yellow-800 border-yellow-200 dark:bg-yellow-900 dark:text-yellow-100 dark:border-yellow-700",
-
-          info: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-900 dark:text-blue-100 dark:border-blue-700",
+          toast: styles.toast,
+          title: styles.title,
+          description: styles.description,
+          icon: styles.icon,
+          content: styles.content,
+          closeButton: styles.close,
+          actionButton: styles.action,
+          cancelButton: styles.cancel,
+          success: styles.success,
+          error: styles.error,
+          warning: styles.warning,
         },
       }}
     />

@@ -1,25 +1,23 @@
 import CabinetOfferSection from "@/components/shared/CabinetOfferSection";
-import Divider from "@/components/shared/Divider";
 import HeroSection from "@/components/shared/HeroSection";
-import ServicesSection from "@/components/shared/Services/ServicesSection";
+import ExpertiseSection from "@/components/shared/Expertise/ExpertiseSection";
 import { APP_DESCRIPTION } from "@/lib/constants";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "صفحه اصلی",
-  description: `${APP_DESCRIPTION}`,
+  description: APP_DESCRIPTION,
 };
-
-export const revalidate = 86400; // 1day
+export const revalidate = 86400;
 
 export default function HomePage() {
   return (
-    <div className="space-y-12 md:space-y-6">
+    <>
       <HeroSection />
-      <Divider text="خدمات ما" />
-      <ServicesSection />
-      <Divider text="   " />
-      <CabinetOfferSection />
-    </div>
+      <div className="container mx-auto flex flex-col gap-20 px-5 py-14 md:gap-24 md:px-6 md:py-20 lg:gap-28 lg:px-8">
+        <ExpertiseSection />
+        <CabinetOfferSection />
+      </div>
+    </>
   );
 }

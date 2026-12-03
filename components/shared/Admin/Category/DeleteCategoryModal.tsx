@@ -51,9 +51,9 @@ function DeleteCategoryModal({
   };
   return (
     <Dialog open={!!categoryId} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-sm dark:text-white">
+      <DialogContent dir="rtl" data-admin-dialog-size="compact" className="admin-dialog">
         <DialogHeader>
-          <DialogTitle className="mr-4 text-right">
+          <DialogTitle className="text-start">
             آیا از حذف دسته بندی مطمئن هستید؟
           </DialogTitle>
           <DialogDescription></DialogDescription>
@@ -62,14 +62,14 @@ function DeleteCategoryModal({
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="cursor-pointer transition-all duration-300 dark:hover:bg-neutral-700"
+            className="min-h-11 cursor-pointer rounded-full"
           >
             انصراف
           </Button>
           <Button
             variant="destructive"
             onClick={handleDelete}
-            className="dark:hover:bg-destructive/50 cursor-pointer transition-all duration-300"
+            className="min-h-11 cursor-pointer rounded-full"
             disabled={isPending}
           >
             {isPending ? "در حال حذف..." : "حذف"}

@@ -28,9 +28,9 @@ function ProductImages({ images, productTitle = "محصول" }: ProductImagesPro
   const currentImage = images[current];
 
   return (
-    <div className="flex flex-col gap-4 md:flex-row-reverse md:items-start">
+    <div className="flex min-w-0 flex-col gap-4">
       {/* Main Image */}
-      <div className="bg-muted/20 flex min-w-0 flex-1 items-center justify-center rounded-2xl border p-4 sm:p-6">
+      <div className="bg-card border-border flex min-w-0 flex-1 items-center justify-center rounded-2xl border p-4 md:rounded-3xl md:p-6">
         <div className="relative aspect-square w-full max-w-100 overflow-hidden rounded-xl">
           <Image
             src={currentImage}
@@ -38,14 +38,14 @@ function ProductImages({ images, productTitle = "محصول" }: ProductImagesPro
             fill
             priority
             sizes="(max-width: 768px) 100vw, 400px"
-            className="object-contain transition-transform duration-300 hover:scale-[1.02]"
+            className="object-contain transition-transform duration-300 motion-safe:hover:scale-[1.02]"
           />
         </div>
       </div>
 
       {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="flex shrink-0 gap-3 overflow-x-auto px-1 pb-1 md:w-19 md:flex-col md:overflow-x-visible md:overflow-y-auto md:px-0 md:pb-0">
+        <div className="flex min-w-0 shrink-0 gap-3 overflow-x-auto px-1 pb-2">
           {images.map((image, index) => {
             const isActive = index === current;
 

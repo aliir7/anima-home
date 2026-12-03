@@ -6,7 +6,7 @@ type CategoryTableSkeletonProps = {
 
 function CategoryTableSkeleton({ rows = 6 }: CategoryTableSkeletonProps) {
   return (
-    <div className="rounded-lg border">
+    <div className="admin-table overflow-x-auto">
       <table className="w-full">
         <thead className="bg-muted">
           <tr>
