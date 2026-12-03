@@ -55,18 +55,15 @@ export default function ExpertiseSection() {
                 src={item.image}
                 alt={item.imageAlt}
                 fill
+                loading="lazy"
+                fetchPriority="low"
                 sizes={
                   item.featured
-                    ? "(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
-                    : "(min-width: 1280px) 560px, 50vw"
+                    ? "(min-width: 1280px) 584px, (min-width: 768px) 50vw, calc(100vw - 32px)"
+                    : "(min-width: 1280px) 552px, (min-width: 768px) 48vw, calc(50vw - 22px)"
                 }
                 className={cn("object-cover", item.imagePosition)}
               />
-              {item.id === "bespoke" && (
-                <span className="absolute start-2 top-2 rounded-full bg-hero-surface px-2 py-1 text-[10px] text-hero-cream">
-                  تصویرسازی
-                </span>
-              )}
             </div>
 
             <div
@@ -106,10 +103,6 @@ export default function ExpertiseSection() {
           </article>
         ))}
       </div>
-
-      <p className="mt-3 text-end text-[11px] leading-5 text-muted-foreground">
-        تصاویر برای معرفی سبک و زمینه تخصص هستند، نه مستندات پروژه‌های اجراشده.
-      </p>
 
       <ul className="mt-7 grid grid-cols-1 divide-y divide-border border-y border-border py-2 md:mt-10 md:grid-cols-3 md:divide-x md:divide-x-reverse md:divide-y-0 md:py-5">
         {brandValues.map(({ title, description, icon: Icon }) => (
