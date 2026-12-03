@@ -11,15 +11,15 @@ type OrderFailedProps = {
 
 function OrderFailed({ orderId, reason }: OrderFailedProps) {
   return (
-    <div className="wrapper max-w-2xl py-12">
-      <Card className="border-red-200">
+    <div className="mx-auto w-full max-w-xl px-1 py-8 md:py-12">
+      <Card className="bg-card border-border rounded-3xl shadow-none">
         <CardHeader className="space-y-2 text-center">
-          <AlertTriangle className="mx-auto mb-2 h-12 w-12 text-red-500" />
-          <CardTitle className="text-red-600">پرداخت ناموفق ❌</CardTitle>
+          <div className="mx-auto mb-2 flex size-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-950"><AlertTriangle aria-hidden="true" className="size-8 text-red-700 dark:text-red-300" /></div>
+          <CardTitle className="text-foreground text-xl leading-relaxed md:text-2xl">پرداخت ناموفق</CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-6">
-          <div className="flex flex-col gap-2 rounded-md bg-red-50 p-4 text-xs leading-7 text-red-700 md:text-sm">
+          <div className="flex flex-col gap-2 rounded-xl bg-red-50 p-4 text-sm leading-7 text-red-800 dark:bg-red-950 dark:text-red-200">
             {/* نمایش دلیل خطا در صورت وجود */}
             {reason && (
               <p>
@@ -42,7 +42,7 @@ function OrderFailed({ orderId, reason }: OrderFailedProps) {
             */}
             <Button
               asChild
-              className="rounded-full bg-red-600 transition hover:bg-red-700 dark:text-neutral-50"
+              className="min-h-12 rounded-full whitespace-normal"
             >
               <Link href={`/my-account/orders/order/${orderId}`}>
                 مشاهده سفارش و پرداخت مجدد
@@ -52,7 +52,7 @@ function OrderFailed({ orderId, reason }: OrderFailedProps) {
             <Button
               variant="outline"
               asChild
-              className="rounded-full transition"
+              className="min-h-12 rounded-full"
             >
               <Link href="/shop">بازگشت به فروشگاه</Link>
             </Button>

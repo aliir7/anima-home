@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ChevronDown, UserRound } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { accountRoutes } from "@/lib/constants";
@@ -21,9 +22,9 @@ function SidebarMenu({ user }: SidebarMenuProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="bg-muted sticky top-28 space-y-1 rounded-lg p-4">
+    <nav aria-label="منوی حساب کاربری" className="bg-card border-border rounded-2xl border p-3 lg:p-4">
       {/* خلاصه‌ی پروفایل بالای سایدبار */}
-      <div className="mb-4 flex items-center gap-3 border-b pb-4 dark:border-neutral-700">
+      <div className="mb-4 hidden items-center gap-3 border-b border-border pb-4 lg:flex">
         <Avatar className="h-10 w-10">
           <AvatarImage
             src={getStorageUrl(user.image)}
@@ -48,6 +49,18 @@ function SidebarMenu({ user }: SidebarMenuProps) {
         </div>
       </div>
 
+      <details className="group lg:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 rounded-lg px-2 font-semibold [&::-webkit-details-marker]:hidden"><UserRound aria-hidden="true" className="size-5 text-primary" /><span className="flex-1">منوی حساب کاربری</span><ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200" /></summary>
+        <AccountLinks pathname={pathname} />
+      </details>
+      <div className="hidden lg:block"><AccountLinks pathname={pathname} /></div>
+    </nav>
+  );
+}
+
+function AccountLinks({ pathname }: { pathname: string }) {
+  return (
+    <div className="space-y-1 pt-2 lg:pt-0">
       {accountRoutes.map((item) => {
         const isActive =
           item.href === "/my-account"
@@ -58,8 +71,9 @@ function SidebarMenu({ user }: SidebarMenuProps) {
           <Link
             key={item.href}
             href={item.href}
+            aria-current={isActive ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition",
+              "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm motion-safe:transition-colors focus-visible:outline-ring focus-visible:outline-2",
               isActive
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
@@ -71,10 +85,10 @@ function SidebarMenu({ user }: SidebarMenuProps) {
         );
       })}
 
-      <div className="mt-2 border-t pt-2 dark:border-neutral-700">
-        <SignOutForm className="[&>button]:w-full [&>button]:justify-start [&>button]:px-3 [&>button]:text-neutral-700 dark:[&>button]:text-neutral-300" />
+      <div className="mt-3 border-t border-border pt-3">
+        <SignOutForm className="[&>button]:w-full [&>button]:justify-start [&>button]:px-3 [&>button]:min-h-11 [&>button]:text-destructive" />
       </div>
-    </nav>
+    </div>
   );
 }
 
