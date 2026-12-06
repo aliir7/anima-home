@@ -1,10 +1,10 @@
-import { ProjectWithCategory, QueryResult } from "@/types";
-import { db } from "..";
-import { projects } from "../schema/projects";
 import { normalizeProject } from "@/lib/utils/normalize";
+import { ProjectWithCategory, QueryResult } from "@/types";
 import { and, eq, ilike, sql } from "drizzle-orm";
 import { cache } from "react";
+import { db } from "..";
 import { withDbError } from "../helpers/withDbError";
+import { projects } from "../schema/projects";
 
 export function normalizeProjectRow(row: typeof projects.$inferSelect) {
   return normalizeProject({
@@ -48,6 +48,8 @@ export const getAllProjects = cache(
     }, "خطا در گرفتن لیست پروژه‌ها"),
 );
 
+const PRIORITY_CATEGORY_ID = "8abb5243-62cf-4ca9-abe0-11efdd01f858";
+
 export const getFilteredProjects = cache(
   async ({
     categoryId,
@@ -72,9 +74,19 @@ export const getFilteredProjects = cache(
           },
         },
 
-        orderBy: (projects, { desc }) => [
-          projects.categoryId,
-          desc(projects.createdAt),
+        orderBy: (project, { desc }) => [
+          ...(!categoryId
+            ? [
+                sql`CASE
+                  WHEN ${project.categoryId} = ${PRIORITY_CATEGORY_ID}
+                  THEN 0
+                  ELSE 1
+                END ASC`,
+              ]
+            : []),
+
+          sql`${project.createdAt} DESC NULLS LAST`,
+          desc(project.id),
         ],
 
         limit: pageSize,
