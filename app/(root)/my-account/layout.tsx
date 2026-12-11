@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import SidebarMenu from "@/components/shared/Account/SidebarMenu";
 import { getCurrentSession } from "@/lib/auth/authGuard";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
