@@ -32,6 +32,16 @@ function SchemaScript() {
         addressCountry: "IR",
       },
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${ROOT_URL}/#website`,
+      url: `${ROOT_URL}/`,
+      name: "آنیما هوم",
+      alternateName: "Anima Home",
+      inLanguage: "fa-IR",
+      publisher: { "@id": `${ROOT_URL}/#organization` },
+    },
   ];
 
   return (
