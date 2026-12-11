@@ -11,6 +11,7 @@ import VideoPlayer from "@/components/shared/VideoPlayer";
 import { getProjectBySeoSlug } from "@/db/queries/projectQueries";
 import {
   absoluteProjectUrl,
+  brandedSeoTitle,
   breadcrumbSchema,
   projectDescription,
   projectImageUrl,
@@ -37,13 +38,13 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
   const firstImage = project.images.map(projectImageUrl).find(Boolean);
 
   return {
-    title: project.title,
+    title: { absolute: brandedSeoTitle(project.title) },
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
-      title: project.title,
+      title: brandedSeoTitle(project.title),
       description,
       url: canonical,
       locale: "fa_IR",
