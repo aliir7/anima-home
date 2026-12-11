@@ -17,6 +17,8 @@ description: Audit, plan and implement evidence-based SEO for the Persian Anima 
 - Persian content, images, keywords and local SEO: [content.md](references/content.md)
 - Analytics, audits, CRO, off-page, GEO/AEO: [measurement.md](references/measurement.md)
 
+- GEO, entity relationships and AI crawlers: [geo.md](references/geo.md)
+
 ## Brand contract
 Use natural Persian, consistent نیم‌فاصله, RTL and accurate industry terminology. Distinguish portfolio descriptions from articles. Title suffix: | آنیما هوم (exactly once). Meta descriptions should be concise and page-specific. No unsupported superlatives, guarantees or invented project specifications. Use existing schema fields and keep existing URLs stable unless a migration is approved.
 
