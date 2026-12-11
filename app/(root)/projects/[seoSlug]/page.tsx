@@ -92,7 +92,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
         description,
         url: canonical,
         ...(images.length ? { image: images } : {}),
-        creator: { "@type": "Organization", name: "آنیما هوم", url: absoluteProjectUrl("/") },
+        creator: { "@id": `${absoluteProjectUrl("/")}#organization` },
       },
     },
   ];
