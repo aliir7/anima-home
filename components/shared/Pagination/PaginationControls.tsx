@@ -11,6 +11,7 @@ import { useCallback, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/utils";
+import Link from "next/link";
 import { projectListPath } from "@/lib/utils/projectSeo";
 
 type PaginationControlsProps = {
@@ -34,15 +35,17 @@ function PaginationControls({
   // محاسبه شماره صفحه فعلی (در صورتی که currentPage پاس داده نشود، از URL می‌خواند)
   const page = currentPage || Number(searchParams.get(urlParamName)) || 1;
 
-  const crawlable = basePath === "/projects" && !onPageChange;
+  const crawlable = ["/projects", "/shop", "/materials"].includes(basePath ?? "") && !onPageChange;
 
   // تابع ایجاد URL جدید با حفظ سایر پارامترها (مثل query)
   const createPageUrl = useCallback(
     (pageNumber: number) => {
-      if (crawlable) return projectListPath(pageNumber, searchParams.get("category") ?? "");
+      if (basePath === "/projects" && crawlable) return projectListPath(pageNumber, searchParams.get("category") ?? "");
       const params = new URLSearchParams(searchParams.toString());
-      params.set(urlParamName, pageNumber.toString());
-      return `${basePath || "?"}?${params.toString()}`;
+      if (crawlable && pageNumber === 1) params.delete(urlParamName);
+      else params.set(urlParamName, pageNumber.toString());
+      const query = params.toString();
+      return query ? `${basePath || ""}?${query}` : (basePath || "?");
     },
     [searchParams, basePath, urlParamName, crawlable],
   );
@@ -138,7 +141,7 @@ function PageControl({ href, onClick, label, active, disabled, children }: {
   );
   return href ? (
     <Button asChild variant="ghost" className={className}>
-      <a href={href} aria-label={label} aria-current={active ? "page" : undefined}>{children}</a>
+      <Link href={href} aria-label={label} aria-current={active ? "page" : undefined}>{children}</Link>
     </Button>
   ) : (
     <Button type="button" variant="ghost" className={className} aria-label={label} aria-current={active ? "page" : undefined} disabled={disabled} onClick={onClick}>
