@@ -5,7 +5,10 @@ import { APP_DESCRIPTION } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "صفحه اصلی",
+  title: "طراحی و اجرای کابینت و دکوراسیون داخلی",
+  alternates: { canonical: "/" },
+  openGraph: { title: "طراحی و اجرای کابینت و دکوراسیون داخلی | آنیما هوم", description: APP_DESCRIPTION, url: "/" },
+  twitter: { card: "summary_large_image", title: "طراحی و اجرای کابینت و دکوراسیون داخلی | آنیما هوم", description: APP_DESCRIPTION },
   description: APP_DESCRIPTION,
 };
 export const revalidate = 86400;
