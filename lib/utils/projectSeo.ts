@@ -57,3 +57,10 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
 export function serializeProjectJsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+// Normalize existing brand prefixes/suffixes without touching stored titles or visible headings.
+export function brandedSeoTitle(title: string) {
+  const brand = /^(?:آنیما[\s\u200c-]*هوم|anima[\s-]*home)$/iu;
+  const parts = title.split(/\s*\|\s*/u).map((part) => part.trim()).filter((part) => part && !brand.test(part));
+  return [...parts, "آنیما هوم"].join(" | ");
+}
