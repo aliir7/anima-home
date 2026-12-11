@@ -34,13 +34,14 @@ export async function generateMetadata({
 
   if (!res.success || !res.data) {
     return {
-      title: "پروژه پیدا نشد",
+      title: "محصول پیدا نشد",
+      robots: { index: false, follow: true },
     };
   }
 
   const product = res.data;
 
-  const canonical = `${ROOT_URL}/products/${product.seoSlug}`;
+  const canonical = new URL(`/shop/products/${encodeURIComponent(product.seoSlug || seoSlug)}`, ROOT_URL).href;
 
   const firstImage = product.variants.at(0)?.images.at(0);
 
