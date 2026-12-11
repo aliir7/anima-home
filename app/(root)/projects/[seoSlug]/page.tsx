@@ -86,6 +86,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
       name: project.title,
       description,
       inLanguage: "fa-IR",
+      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
       mainEntity: {
         "@type": "CreativeWork",
         "@id": `${canonical}#project`,
