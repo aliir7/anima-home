@@ -9,6 +9,7 @@ import { AlertCircle, Layers3 } from "lucide-react";
 import { Material } from "@/types";
 import { Metadata } from "next";
 import MaterialsPageContent from "./MaterialsPageContent";
+import { absoluteProjectUrl, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 
 export const revalidate = 86400; // 1 day
 
@@ -49,13 +50,18 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
   const materials: Material[] = materialsResult.data;
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
+  const url = absoluteProjectUrl(currentPage > 1 ? `/materials?page=${currentPage}` : "/materials");
+  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: "کاتالوگ متریال آنیما هوم", inLanguage: "fa-IR" };
   return (
+    <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }} />
     <MaterialsPageContent
       materials={materials}
       currentPage={currentPage}
       totalPages={totalPages}
       basePath="/materials"
     />
+    </>
   );
 }
 
