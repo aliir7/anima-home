@@ -14,6 +14,7 @@ import AdminSearch from "@/components/shared/Admin/Search/AdminSearch";
 import AdminBreadcrumb from "@/components/shared/Admin/AdminBreadcrumb";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: {
     template: "پنل مدیریت - %s",
     default: "پنل مدیریت",
