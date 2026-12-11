@@ -1,6 +1,8 @@
 // فایل: app/(root)/products/page.tsx
 
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { collectionMetadata, parseCollectionPage } from "@/lib/utils/collectionSeo";
 import { getAllProductCategories } from "@/db/queries/categoriesQueries";
 import { getAllProducts, getProductsCount } from "@/db/queries/productQueries";
 import CollectionFrame from "@/components/shared/Page/CollectionFrame";
@@ -8,10 +10,9 @@ import { PAGE_SIZE } from "@/lib/constants";
 import { ProductWithRelations } from "@/types";
 import ShopContent from "@/components/shared/Shop/ShopContent";
 
-export const metadata: Metadata = {
-  title: "فروشگاه تجهیزات و یراق‌آلات کابینت",
-  description: "مشاهده تجهیزات و یراق‌آلات کابینت و هماهنگی قیمت روز با کارشناسان آنیماهوم.",
-};
+export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
+  return collectionMetadata("/shop", "فروشگاه تجهیزات و یراق‌آلات کابینت", "مشاهده تجهیزات و یراق‌آلات کابینت و هماهنگی قیمت روز با کارشناسان آنیماهوم.", await searchParams, ["category", "query", "sort"]);
+}
 
 // این صفحه از سرور رندر می‌شود و می‌تواند از Caching بهره ببرد
 export const revalidate = 3600; // 1hour
@@ -30,11 +31,12 @@ export default async function ProductsPage({
   searchParams,
 }: ProductsPageProps) {
   // 1. خواندن پارامترها از URL
-  const page = (await searchParams)?.page ?? 1;
-  const currentPage = Number(page);
+  const params = await searchParams;
+  const currentPage = parseCollectionPage(params.page);
+  if (currentPage === null || Array.isArray(params.category) || Array.isArray(params.query) || Array.isArray(params.sort)) notFound();
 
-  const categoryId = (await searchParams).category ?? "";
-  const query = (await searchParams).query ?? "";
+  const categoryId = params.category ?? "";
+  const query = params.query ?? "";
 
   // 2. واکشی همزمان داده‌های مورد نیاز
   const [categoriesRes, productsRes, totalProductsCount] = await Promise.all([
@@ -50,6 +52,7 @@ export default async function ProductsPage({
 
   // 3. محاسبه تعداد کل صفحات برای Pagination
   const totalPages = Math.ceil(totalProductsCount / PAGE_SIZE);
+  if (productsRes.success && currentPage > 1 && productsRes.data.length === 0) notFound();
 
   // 4. استخراج داده‌ها از نتایج
   const products = productsRes.success ? productsRes.data : [];
