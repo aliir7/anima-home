@@ -9,7 +9,7 @@ import { ProductWithRelations } from "@/types";
 import ShopContent from "@/components/shared/Shop/ShopContent";
 
 export const metadata: Metadata = {
-  title: "فروشگاه",
+  title: "فروشگاه تجهیزات و یراق‌آلات کابینت",
   description: "مشاهده تجهیزات و یراق‌آلات کابینت و هماهنگی قیمت روز با کارشناسان آنیماهوم.",
 };
 
