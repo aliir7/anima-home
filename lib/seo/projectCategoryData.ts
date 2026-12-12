@@ -29,13 +29,12 @@ export const getEligibleCategoryLanding = cache(async (slug: string) => {
 export const getCategoryLandingPage = cache(async (slug: string, page: number) => {
   const eligible = await getEligibleCategoryLanding(slug);
   if (!eligible) return null;
-  const items = page === 1 ? eligible.firstPage : await categoryProjects(eligible.landing.id, page);
-  if (!items.length) return null;
   const count = await getProjectsCount(eligible.landing.id);
-  if (count < (page - 1) * PAGE_SIZE + items.length) {
-    throw new Error("Inconsistent project category count");
-  }
-  return { landing: eligible.landing, items, totalPages: Math.ceil(count / PAGE_SIZE) };
+  if (count < eligible.firstPage.length) throw new Error("Inconsistent project category count");
+  const totalPages = Math.ceil(count / PAGE_SIZE);
+  if (page > totalPages) return null;
+  const items = page === 1 ? eligible.firstPage : await categoryProjects(eligible.landing.id, page);
+  return items.length ? { landing: eligible.landing, items, totalPages } : null;
 });
 
 export async function getEligibleCategoryLandings() {
