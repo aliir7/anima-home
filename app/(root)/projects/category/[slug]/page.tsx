@@ -85,7 +85,7 @@ export default async function CategoryPage(props: PageProps) {
             buttonText="مشاهده پروژه"
             eyebrow={landing.label}
             imageUrl={item.images?.[0] || "/images/placeholder.svg"}
-            priority={index < 2}
+            priority={index === 0}
             href={projectPath(item.seoSlug)}
           />
         ))}
