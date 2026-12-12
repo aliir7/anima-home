@@ -19,6 +19,9 @@
 | wardrobe-shoe-cabinet | نمونه‌کار کمد دیواری و جاکفشی | طراحی کمد، کمد و جا کفشی |
 | /projects/[seoSlug] | project-specific long-tail | verified material, color, layout and distinctive features |
 
+## Metadata editorial policy
+Category SEO titles and meta descriptions use service-focused wording without نمونه‌کار. The existing visible portfolio headings remain unchanged. SEO titles and visible headings have separate fields; the metadata helper appends the brand suffix. This rule also applies to Open Graph and Twitter metadata for category landings.
+
 ## Technical and semantic policy
 Each configured category landing resolves against the existing category IDs and uses existing filtered-project and count queries; missing, empty, unknown or invalid pages return notFound. Existing UUID filter pages stay noindex. New pages have self-referencing canonical URLs, distinct title/H1/intro, a visible answer to a relevant question on page 1, crawlable pagination, real project cards, BreadcrumbList and CollectionPage/ItemList connected to the existing WebSite and Organization IDs. Only eligible first pages are added to sitemap. No invented prices, claims, reviews, localities or schema-only FAQ.
 Existing project card category labels become links, and the existing other-projects CTA leads to its configured category when available; the projects breadcrumb still leads to all projects. Existing CSS classes/layout are preserved. New pages use existing CollectionFrame and ItemCard. No changes to database query functions or API.
