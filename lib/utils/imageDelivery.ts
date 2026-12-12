@@ -10,7 +10,8 @@ export function canOptimizeImage(src: string): boolean {
   try {
     const local = src.startsWith("/");
     const url = new URL(src, "https://anima-home.ir");
-    if (/\.(?:svg|gif|pdf|mp4|webm|ico)$/i.test(url.pathname)) return false;
+    // Only public raster assets; preserve signed, animated and unknown sources as-is.
+    if (!/\.(?:jpe?g|png|webp|avif)$/i.test(url.pathname) || url.search || url.hash) return false;
     return local || (url.protocol === "https:" && !url.port && !url.username && !url.password && optimizableHosts.has(url.hostname));
   } catch {
     return false;
