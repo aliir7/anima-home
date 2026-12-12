@@ -29,7 +29,7 @@ function MaterialsPageContent({
             description={mat.description ?? ""}
             imageUrl={mat.image || "/images/placeholder.svg"}
             eyebrow="کاتالوگ متریال"
-            priority={index < 2}
+            priority={index === 0}
             href={getStorageUrl(mat.pdfUrl)}
             buttonText="نمایش کاتولوگ"
           />
