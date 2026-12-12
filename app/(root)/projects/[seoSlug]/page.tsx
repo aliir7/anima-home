@@ -9,6 +9,7 @@ import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 import ImageGallery from "@/components/shared/ImageGallery";
 import VideoPlayer from "@/components/shared/VideoPlayer";
 import { getProjectBySeoSlug } from "@/db/queries/projectQueries";
+import { projectEditorial } from "@/lib/seo/projectEditorial";
 import { categoryLandingById, categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 import {
   absoluteProjectUrl,
@@ -35,17 +36,18 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
 
   const project = res.data;
   const canonical = absoluteProjectUrl(projectPath(project.seoSlug || seoSlug));
-  const description = projectDescription(project.title, project.description);
+  const editorial = projectEditorial(project.seoSlug || seoSlug, project.title, project.description);
+  const description = projectDescription(editorial.title, editorial.description);
   const firstImage = project.images.map(projectImageUrl).find(Boolean);
 
   return {
-    title: { absolute: brandedSeoTitle(project.title) },
+    title: { absolute: brandedSeoTitle(editorial.title) },
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
-      title: { absolute: brandedSeoTitle(project.title) },
+      title: { absolute: brandedSeoTitle(editorial.title) },
       description,
       url: canonical,
       locale: "fa_IR",
@@ -54,7 +56,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
     },
     twitter: {
       card: "summary_large_image",
-      title: brandedSeoTitle(project.title),
+      title: brandedSeoTitle(editorial.title),
       description,
       ...(firstImage ? { images: [firstImage] } : {}),
     },
@@ -74,7 +76,8 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
   const hasVideos = projectVideos.length > 0;
   const canonical = absoluteProjectUrl(projectPath(project.seoSlug || seoSlug));
   const images = project.images.map(projectImageUrl).filter((url): url is string => Boolean(url));
-  const description = project.description?.trim() || projectDescription(project.title);
+  const editorial = projectEditorial(project.seoSlug || seoSlug, project.title, project.description);
+  const description = editorial.description?.trim() || projectDescription(project.title);
   const schema = [
     breadcrumbSchema([
       { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
@@ -134,11 +137,11 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
         </section>
       )}
 
-      {project.description && (
+      {editorial.description && (
         <section aria-labelledby="project-description-heading" className="bg-card border-border rounded-2xl border p-5 md:rounded-3xl md:p-8">
           <div className="mx-auto max-w-3xl space-y-4">
             <h2 id="project-description-heading" className="text-foreground text-xl font-bold">درباره این پروژه</h2>
-            <p className="text-muted-foreground whitespace-pre-line text-justify text-base leading-8 md:leading-9">{project.description}</p>
+            <p className="text-muted-foreground whitespace-pre-line text-justify text-base leading-8 md:leading-9">{editorial.description}</p>
           </div>
         </section>
       )}
