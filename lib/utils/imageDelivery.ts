@@ -6,7 +6,7 @@ const optimizableHosts = new Set([
 ]);
 
 export function canOptimizeImage(src: string): boolean {
-  if (!src || src.startsWith("//")) return false;
+  if (!src || src.startsWith("//") || (!src.startsWith("/") && !src.startsWith("https://"))) return false;
   try {
     const local = src.startsWith("/");
     const url = new URL(src, "https://anima-home.ir");
