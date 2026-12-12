@@ -1,7 +1,7 @@
 import { ArrowUpLeft } from "lucide-react";
-import Image from "next/image";
+import ResponsiveStorageImage from "../ResponsiveStorageImage";
 import Link from "next/link";
-import { getStorageUrl } from "@/lib/utils/urlUtils";
+import { getSafeImageSrc } from "@/lib/utils/urlUtils";
 
 type ItemCardProps = {
   title: string;
@@ -28,7 +28,7 @@ function ItemCard({
   return (
     <article className="group bg-card text-card-foreground border-border flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border md:rounded-3xl">
       <Destination href={href} aria-label={`مشاهده ${title}`} className="bg-muted relative block aspect-4/3 w-full shrink-0 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-3px]">
-        <Image src={imageSrc} alt={title} fill priority={priority} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 33vw" unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]" />
+        <ResponsiveStorageImage src={imageSrc} alt={title} fill quality={80} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} sizes="(min-width: 1280px) 365px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, calc(100vw - 40px)" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]" />
       </Destination>
       <div className="flex flex-1 flex-col gap-3 p-5 md:gap-2">
         {eyebrow && <p className="text-ring line-clamp-1 text-xs font-medium dark:text-hero-gold">{eyebrowHref ? <Link href={eyebrowHref} className="focus-visible:outline-ring focus-visible:outline-2">{eyebrow}</Link> : eyebrow}</p>}
