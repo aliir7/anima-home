@@ -7,6 +7,7 @@ import { Images } from "lucide-react";
 import PaginationControls from "../Pagination/PaginationControls";
 import { useDataFilters } from "@/hooks/useDataFilters";
 import FilterDropdown from "../Filters/FilterDropDown";
+import { categoryLandingById, categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 
 type ClientWrapperProps = {
   categories: Category[];
@@ -48,7 +49,9 @@ function ClientWrapper({
       </div>
       {items.length > 0 ? (
       <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        {items.map((item, index) => (
+        {items.map((item, index) => {
+          const landing = categoryLandingById(item.categoryId);
+          return (
           <ItemCard
             key={item.id}
             title={item.title}
@@ -56,11 +59,13 @@ function ClientWrapper({
             showDescription={true}
             buttonText="مشاهده پروژه"
             eyebrow={item.category?.name || "نمونه‌کار"}
+            eyebrowHref={landing && item.seoSlug?.trim() ? categoryLandingPath(landing.slug) : undefined}
             imageUrl={item.images?.[0] || "/images/placeholder.svg"}
             priority={index < 2}
             href={`${basePath}/${item.seoSlug}`}
           />
-        ))}
+          );
+        })}
       </div>
       ) : (
         <EmptyState icon={Images} title="پروژه‌ای یافت نشد" description="دسته‌بندی دیگری را انتخاب کنید.">
