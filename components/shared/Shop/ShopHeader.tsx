@@ -14,9 +14,9 @@ function ShopHeader() {
           </div>
 
           <div className="space-y-0.5">
-            <h3 className="text-sm font-semibold md:text-base">
+            <h2 className="text-sm font-semibold md:text-base">
               اطلاعیه قیمت محصولات
-            </h3>
+            </h2>
 
             <p className="text-sm leading-7">
               با توجه به نوسانات لحظه‌ای بازار، لطفاً پیش از نهایی کردن خرید،
