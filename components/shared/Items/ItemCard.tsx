@@ -12,11 +12,12 @@ type ItemCardProps = {
   buttonText?: string;
   showDescription?: boolean;
   eyebrow?: string;
+  eyebrowHref?: string;
 };
 
 function ItemCard({
   title, description, imageUrl, href, priority,
-  showDescription = true, buttonText = "مشاهده", eyebrow,
+  showDescription = true, buttonText = "مشاهده", eyebrow, eyebrowHref,
 }: ItemCardProps) {
   const firstImage = typeof imageUrl === "string" ? imageUrl : imageUrl?.[0];
   if (!firstImage) return null;
@@ -30,7 +31,7 @@ function ItemCard({
         <Image src={imageSrc} alt={title} fill priority={priority} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 50vw, 33vw" unoptimized className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]" />
       </Destination>
       <div className="flex flex-1 flex-col gap-3 p-5 md:gap-2">
-        {eyebrow && <p className="text-ring line-clamp-1 text-xs font-medium dark:text-hero-gold">{eyebrow}</p>}
+        {eyebrow && <p className="text-ring line-clamp-1 text-xs font-medium dark:text-hero-gold">{eyebrowHref ? <Link href={eyebrowHref} className="focus-visible:outline-ring focus-visible:outline-2">{eyebrow}</Link> : eyebrow}</p>}
         <h2 className="text-foreground text-lg leading-7 font-semibold">
           <Destination href={href} className="hover:text-primary line-clamp-2 focus-visible:outline-ring focus-visible:outline-2">{title}</Destination>
         </h2>
