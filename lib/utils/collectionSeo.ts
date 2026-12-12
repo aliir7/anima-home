@@ -35,7 +35,7 @@ export function collectionMetadata(path: string, title: string, description: str
     description,
     alternates: { canonical },
     robots: { index: !filtered && !invalid, follow: true },
-    openGraph: { type: "website", title: socialTitle, description, url: canonical, siteName: "آنیما هوم", locale: "fa_IR", images: [{ url: image, width: 1200, height: 630, alt: "آنیما هوم" }] },
+    openGraph: { type: "website", title: { absolute: socialTitle }, description, url: canonical, siteName: "آنیما هوم", locale: "fa_IR", images: [{ url: image, width: 1200, height: 630, alt: "آنیما هوم" }] },
     twitter: { card: "summary_large_image", title: socialTitle, description, images: [image] },
   };
 }
