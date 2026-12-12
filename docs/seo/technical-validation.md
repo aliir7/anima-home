@@ -1,7 +1,7 @@
 # Technical SEO / GEO acceptance checklist
 Branch: feat/seo-agent-skills. No DB changes, dependency updates, authentication changes or CSS changes.
 ## Local checks
-Use existing environment configuration (do not run migrations or seed). Run pnpm exec tsc --noEmit, pnpm exec eslint on changed files (existing next lint script may not work on Next 16), pnpm build, pnpm start. These are instructions, not claimed executed results.
+Use existing environment configuration (do not run migrations or seed). Run npm ci if dependencies need installing, npx tsc --noEmit, npx eslint on changed files (existing next lint script may not work on Next 16), npm run build, npm run start. These are instructions, not claimed executed results.
 - /, /shop, /materials, /projects: 200 and self canonical; title suffix once.
 - /shop?page=2 and /materials?page=2: if actual data has page 2, self canonical and crawlable pagination href. Page 1 links omit page=1.
 - /shop?query=test, /shop?category=<real-id>, /materials?id=<real-id>: noindex, follow; preserve existing filters.
