@@ -89,7 +89,7 @@ export default function ShopContent({
             <ProductCard
               key={item.id}
               product={item}
-              priority={index < 2}
+              priority={index === 0}
               href={`/shop/products/${item.seoSlug}`}
             />
           ))}
