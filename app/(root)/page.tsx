@@ -8,7 +8,7 @@ import openGraphImg from "@/public/opengraph-image.png";
 export const metadata: Metadata = {
   title: "طراحی و اجرای کابینت و دکوراسیون داخلی",
   alternates: { canonical: "/" },
-  openGraph: { title: "طراحی و اجرای کابینت و دکوراسیون داخلی | آنیما هوم", description: APP_DESCRIPTION, url: "/", type: "website", locale: "fa_IR", siteName: "آنیما هوم", images: [{ url: openGraphImg.src, width: 1200, height: 630, alt: "آنیما هوم" }] },
+  openGraph: { title: { absolute: "طراحی و اجرای کابینت و دکوراسیون داخلی | آنیما هوم" }, description: APP_DESCRIPTION, url: "/", type: "website", locale: "fa_IR", siteName: "آنیما هوم", images: [{ url: openGraphImg.src, width: 1200, height: 630, alt: "آنیما هوم" }] },
   twitter: { card: "summary_large_image", title: "طراحی و اجرای کابینت و دکوراسیون داخلی | آنیما هوم", description: APP_DESCRIPTION, images: [openGraphImg.src] },
   description: APP_DESCRIPTION,
 };
