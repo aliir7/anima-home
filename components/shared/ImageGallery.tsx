@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import ResponsiveStorageImage from "./ResponsiveStorageImage";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
-import { getStorageUrl } from "@/lib/utils/urlUtils";
+import { getSafeImageSrc } from "@/lib/utils/urlUtils";
 import { cn } from "@/lib/utils/utils";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -12,6 +12,11 @@ type ImageGalleryProps = {
   images: string[];
   title?: string;
 };
+
+const GalleryZoomImage = dynamic(() => import("./GalleryZoomImage"), {
+  ssr: false,
+  loading: () => <p role="status" className="text-sm text-white/85">در حال بارگیری تصویر…</p>,
+});
 
 const lightboxControl = "flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:transition-colors";
 
@@ -52,13 +57,14 @@ function ImageGallery({ images, title }: ImageGalleryProps) {
                 featured ? "col-span-full aspect-4/3 md:aspect-16/9" : "aspect-4/3",
               )}
             >
-              <Image
-                src={getStorageUrl(img)}
+              <ResponsiveStorageImage
+                src={getSafeImageSrc(img)}
                 alt={title ? `${title} - تصویر ${idx + 1}` : `تصویر ${idx + 1}`}
                 fill
                 loading={featured ? "eager" : "lazy"}
-                sizes={featured ? "(min-width: 1280px) 1136px, calc(100vw - 40px)" : "(min-width: 768px) 25vw, 50vw"}
-                unoptimized
+                sizes={featured ? "(min-width: 1280px) 1136px, calc(100vw - 40px)" : "(min-width: 1280px) 272px, (min-width: 768px) 25vw, calc((100vw - 52px) / 2)"}
+                quality={80}
+                fetchPriority={featured ? "high" : "auto"}
                 className={cn("motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]", featured ? "object-contain" : "object-cover")}
               />
               <span aria-hidden="true" className="absolute end-2 bottom-2 flex size-9 items-center justify-center rounded-full bg-black/65 text-white md:end-3 md:bottom-3">
@@ -84,19 +90,7 @@ function ImageGallery({ images, title }: ImageGalleryProps) {
           </div>
           <DialogDescription className="sr-only">برای دیدن جزئیات تصویر از قابلیت بزرگ‌نمایی و برای جابه‌جایی از دکمه‌های قبلی و بعدی استفاده کنید.</DialogDescription>
           <div className="flex min-h-0 min-w-0 items-center justify-center overflow-hidden rounded-lg">
-            <TransformWrapper>
-              <TransformComponent>
-                <Image
-                  src={getStorageUrl(selectedImage)}
-                  alt={title ? `${title} - نمای بزرگ تصویر ${(selectedIndex ?? 0) + 1}` : "پیش‌نمایش"}
-                  width={1200}
-                  height={800}
-                  loading="eager"
-                  unoptimized
-                  className="max-h-[70dvh] w-auto max-w-full object-contain"
-                />
-              </TransformComponent>
-            </TransformWrapper>
+            <GalleryZoomImage src={getSafeImageSrc(selectedImage)} alt={title ? `${title} - نمای بزرگ تصویر ${(selectedIndex ?? 0) + 1}` : "پیش‌نمایش"} />
           </div>
           <div className="flex items-center justify-center gap-4" dir="rtl">
             {images.length > 1 && <button type="button" onClick={showPrev} aria-label="تصویر قبلی" className={lightboxControl}><ChevronRight aria-hidden="true" className="size-5" /></button>}
