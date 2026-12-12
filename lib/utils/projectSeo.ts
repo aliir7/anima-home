@@ -23,7 +23,7 @@ export function absoluteProjectUrl(path: string) {
 
 export function projectDescription(title: string, description?: string | null) {
   const text = description?.replace(/\s+/gu, " ").trim() ||
-    `تصاویر و جزئیات نمونه‌کار «${title}» از تیم طراحی و اجرای دکوراسیون داخلی آنیماهوم.`;
+    `تصاویر و جزئیات اجرای «${title}» از تیم طراحی و اجرای دکوراسیون داخلی آنیما هوم.`;
   if (text.length <= 160) return text;
   const prefix = text.slice(0, 157);
   const boundary = prefix.lastIndexOf(" ");
