@@ -35,19 +35,20 @@ function PaginationControls({
   // محاسبه شماره صفحه فعلی (در صورتی که currentPage پاس داده نشود، از URL می‌خواند)
   const page = currentPage || Number(searchParams.get(urlParamName)) || 1;
 
-  const crawlable = ["/projects", "/shop", "/materials"].includes(basePath ?? "") && !onPageChange;
+  const isCategoryLanding = basePath?.startsWith("/projects/category/") ?? false;
+  const crawlable = (["/projects", "/shop", "/materials"].includes(basePath ?? "") || isCategoryLanding) && !onPageChange;
 
   // تابع ایجاد URL جدید با حفظ سایر پارامترها (مثل query)
   const createPageUrl = useCallback(
     (pageNumber: number) => {
       if (basePath === "/projects" && crawlable) return projectListPath(pageNumber, searchParams.get("category") ?? "");
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(isCategoryLanding ? "" : searchParams.toString());
       if (crawlable && pageNumber === 1) params.delete(urlParamName);
       else params.set(urlParamName, pageNumber.toString());
       const query = params.toString();
       return query ? `${basePath || ""}?${query}` : (basePath || "?");
     },
-    [searchParams, basePath, urlParamName, crawlable],
+    [searchParams, basePath, urlParamName, crawlable, isCategoryLanding],
   );
 
   const handlePageChange = (newPage: number) => {
