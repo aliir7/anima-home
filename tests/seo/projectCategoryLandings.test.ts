@@ -27,3 +27,11 @@ test("unknown categories do not map and pagination has stable URLs", () => {
   assert.equal(categoryLandingPath("coffee-bar", 1), "/projects/category/coffee-bar");
   assert.equal(categoryLandingPath("coffee-bar", 2), "/projects/category/coffee-bar?page=2");
 });
+
+test("category metadata uses service wording without portfolio terms or brand duplication", () => {
+  for (const item of projectCategoryLandings) {
+    assert.ok(item.seoTitle.trim());
+    assert.doesNotMatch(item.seoTitle + " " + item.description, /نمونه[\s\u200c]*کار/u);
+    assert.doesNotMatch(item.seoTitle, /آنیما[\s\u200c]*هوم/u);
+  }
+});
