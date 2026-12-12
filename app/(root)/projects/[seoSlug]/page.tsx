@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
-      title: brandedSeoTitle(project.title),
+      title: { absolute: brandedSeoTitle(project.title) },
       description,
       url: canonical,
       locale: "fa_IR",
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
     },
     twitter: {
       card: "summary_large_image",
-      title: project.title,
+      title: brandedSeoTitle(project.title),
       description,
       ...(firstImage ? { images: [firstImage] } : {}),
     },
