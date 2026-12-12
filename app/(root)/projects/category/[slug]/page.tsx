@@ -29,7 +29,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const result = await resolvePage(props);
   if (!result) return { title: "دسته‌بندی پیدا نشد", robots: { index: false, follow: true } };
   const { landing, query } = result;
-  return collectionMetadata(categoryLandingPath(landing.slug), landing.title, landing.description, query, []);
+  return collectionMetadata(categoryLandingPath(landing.slug), landing.seoTitle, landing.description, query, []);
 }
 
 export default async function CategoryPage(props: PageProps) {
