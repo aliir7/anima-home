@@ -28,10 +28,12 @@ function AccordionItem({
 function AccordionTrigger({
   className,
   children,
+  headingLevel = 3,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & { headingLevel?: 2 | 3 }) {
   return (
-    <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Header asChild>
+      {React.createElement(headingLevel === 2 ? "h2" : "h3", { className: "flex" },
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
@@ -43,6 +45,7 @@ function AccordionTrigger({
         {children}
         <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 motion-safe:transition-transform motion-safe:duration-200" />
       </AccordionPrimitive.Trigger>
+      )}
     </AccordionPrimitive.Header>
   );
 }
