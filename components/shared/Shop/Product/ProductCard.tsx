@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import formatPrice from "@/lib/utils/formatPrice";
 import { getSafeImageSrc } from "@/lib/utils/urlUtils";
 import type { ProductWithRelations } from "@/types"; // مسیر را مطابق پروژه خودت نگه دار
-import Image from "next/image";
+import ResponsiveStorageImage from "../../ResponsiveStorageImage";
 import Link from "next/link";
 
 type ProductCardProps = {
@@ -37,13 +37,15 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
         aria-label={product.title}
         className="bg-muted/30 relative block aspect-4/3 w-full shrink-0 overflow-hidden"
       >
-        <Image
+        <ResponsiveStorageImage
           fill
-          unoptimized
-          priority={priority}
+          quality={80}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           src={imageUrl}
           alt={firstVariant.title}
           sizes="
+            (min-width: 1280px) 365px,
             (max-width: 389px) 100vw,
             (max-width: 1024px) 50vw,
             33vw
