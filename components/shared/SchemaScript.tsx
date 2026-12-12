@@ -1,15 +1,16 @@
-"use client";
-
 import openGraphImg from "@/public/opengraph-image.png";
+import { ROOT_URL } from "@/lib/constants";
+import { serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 
 function SchemaScript() {
   const schema = [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: "آنیماهوم",
-      url: "https://anima-home.ir",
-      logo: `${openGraphImg.src}`,
+      "@id": `${ROOT_URL}/#organization`,
+      name: "آنیما هوم",
+      url: ROOT_URL,
+      logo: new URL(openGraphImg.src, ROOT_URL).href,
       sameAs: [
         "https://telegram.me/AnimaHomeDecor",
         "https://wa.me/989129277302",
@@ -33,9 +34,13 @@ function SchemaScript() {
     },
     {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: "متریال‌های آنیما هوم",
-      url: "https://anima-home.ir/materials",
+      "@type": "WebSite",
+      "@id": `${ROOT_URL}/#website`,
+      url: `${ROOT_URL}/`,
+      name: "آنیما هوم",
+      alternateName: "Anima Home",
+      inLanguage: "fa-IR",
+      publisher: { "@id": `${ROOT_URL}/#organization` },
     },
   ];
 
@@ -43,7 +48,7 @@ function SchemaScript() {
     <script
       id="schema-anima-home"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }}
     />
   );
 }

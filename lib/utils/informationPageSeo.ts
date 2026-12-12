@@ -7,7 +7,7 @@ export function informationPageMetadata(page: InformationPage): Metadata {
   const url = new URL(page.path, ROOT_URL).href;
   const image = new URL(openGraphImg.src, ROOT_URL).href;
   return {
-    title: page.title,
+    title: page.path === "/about" ? "درباره ما و تجربه طراحی و اجرای کابینت" : page.title,
     description: page.description,
     alternates: { canonical: url },
     openGraph: {

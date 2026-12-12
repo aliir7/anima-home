@@ -11,6 +11,7 @@ import VideoPlayer from "@/components/shared/VideoPlayer";
 import { getProjectBySeoSlug } from "@/db/queries/projectQueries";
 import {
   absoluteProjectUrl,
+  brandedSeoTitle,
   breadcrumbSchema,
   projectDescription,
   projectImageUrl,
@@ -37,13 +38,13 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
   const firstImage = project.images.map(projectImageUrl).find(Boolean);
 
   return {
-    title: project.title,
+    title: { absolute: brandedSeoTitle(project.title) },
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
-      title: project.title,
+      title: brandedSeoTitle(project.title),
       description,
       url: canonical,
       locale: "fa_IR",
@@ -85,6 +86,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
       name: project.title,
       description,
       inLanguage: "fa-IR",
+      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
       mainEntity: {
         "@type": "CreativeWork",
         "@id": `${canonical}#project`,
@@ -92,7 +94,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
         description,
         url: canonical,
         ...(images.length ? { image: images } : {}),
-        creator: { "@type": "Organization", name: "آنیما هوم", url: absoluteProjectUrl("/") },
+        creator: { "@id": `${absoluteProjectUrl("/")}#organization` },
       },
     },
   ];

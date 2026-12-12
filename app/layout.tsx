@@ -19,7 +19,7 @@ const dastkhat = localFont({
 
 export const metadata: Metadata = {
   title: {
-    template: `آنیما هوم | %s`,
+    template: `%s | آنیما هوم`,
     default: APP_NAME,
   },
   description: `${APP_DESCRIPTION}`,
@@ -28,18 +28,11 @@ export const metadata: Metadata = {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
-  keywords: [
-    "آنیماهوم",
-    "دکوراسیون داخلی",
-    "کابینت",
-    "کمد دیواری",
-    "تی وی وال",
-  ],
   applicationName: APP_NAME,
   metadataBase: new URL(ROOT_URL),
   openGraph: {
     title: {
-      template: `آنیما هوم - %s`,
+      template: `%s | آنیما هوم`,
       default: APP_NAME,
     },
 
@@ -53,7 +46,6 @@ export const metadata: Metadata = {
       },
     ],
 
-    url: `${ROOT_URL}`,
     siteName: APP_NAME,
 
     locale: "fa_IR",
@@ -81,10 +73,8 @@ export default function RootLayout({
       suppressHydrationWarning={true}
       data-scroll-behavior="smooth"
     >
-      <head>
-        <SchemaScript />
-      </head>
       <body className="font-sans font-normal scroll-smooth">
+        <SchemaScript />
         <TooltipProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             {children}
