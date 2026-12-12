@@ -50,6 +50,9 @@ const nextConfig: NextConfig = {
   },
   productionBrowserSourceMaps: true,
   poweredByHeader: false,
+  // Preserve the framework bot list and also serve initial-head metadata to AI/search audit crawlers.
+  // Recheck the upstream list when upgrading Next.js. Normal browser streaming is unchanged.
+  htmlLimitedBots: /[\w-]-Google|Google-[\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|OAI-SearchBot|ChatGPT-User|GPTBot|Claude-SearchBot|ClaudeBot|Claude-User|PerplexityBot|Perplexity-User|OpenSEO-Audit/i,
   async headers() {
     return [
       {
@@ -60,6 +63,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Existing storage object keys are versioned/UUID based; validate cache behavior on preview.
+    minimumCacheTTL: 86400,
     qualities: [70, 75, 80, 85],
     remotePatterns: [
       {
