@@ -52,7 +52,7 @@ export default async function ProductsPage({
 
   // 3. محاسبه تعداد کل صفحات برای Pagination
   const totalPages = Math.ceil(totalProductsCount / PAGE_SIZE);
-  if (productsRes.success && currentPage > 1 && productsRes.data.length === 0) notFound();
+  if (productsRes.success && currentPage > 1 && productsRes.data?.length === 0) notFound();
 
   // 4. استخراج داده‌ها از نتایج
   const products = productsRes.success ? productsRes.data : [];
