@@ -9,6 +9,7 @@ import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 import ImageGallery from "@/components/shared/ImageGallery";
 import VideoPlayer from "@/components/shared/VideoPlayer";
 import { getProjectBySeoSlug } from "@/db/queries/projectQueries";
+import { categoryLandingById, categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 import {
   absoluteProjectUrl,
   brandedSeoTitle,
@@ -66,6 +67,8 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
   if (!res.success || !res.data) notFound();
 
   const project = res.data;
+  const categoryLanding = categoryLandingById(project.categoryId);
+  const categoryHref = categoryLanding ? categoryLandingPath(categoryLanding.slug) : undefined;
   const projectVideos = project.videos ?? [];
   const hasImages = project.images.length > 0;
   const hasVideos = projectVideos.length > 0;
@@ -86,7 +89,10 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
       name: project.title,
       description,
       inLanguage: "fa-IR",
-      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
+      isPartOf: [
+        { "@id": `${absoluteProjectUrl("/")}#website` },
+        ...(categoryHref ? [{ "@id": `${absoluteProjectUrl(categoryHref)}#webpage` }] : []),
+      ],
       mainEntity: {
         "@type": "CreativeWork",
         "@id": `${canonical}#project`,
@@ -157,7 +163,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
             <Link href={publicRoutes.contact.href}>دریافت مشاوره <ArrowLeft aria-hidden="true" /></Link>
           </Button>
           <Button asChild variant="ghost" className="text-hero-cream border-hero-cream/30 hover:bg-hero-cream/10 hover:text-hero-cream dark:hover:bg-hero-cream/10 min-h-11 rounded-full border px-5">
-            <Link href={publicRoutes.projects.href}>سایر نمونه‌کارها</Link>
+            <Link href={categoryHref ?? publicRoutes.projects.href}>سایر نمونه‌کارها</Link>
           </Button>
         </div>
       </nav>
