@@ -67,6 +67,13 @@ export default async function CategoryPage(props: PageProps) {
         { "@id": `${absoluteProjectUrl("/projects")}#webpage` },
       ],
       publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
+      about: {
+        "@type": "Service",
+        "@id": `${absoluteProjectUrl(basePath)}#service`,
+        name: landing.seoTitle,
+        serviceType: landing.label,
+        provider: { "@id": `${absoluteProjectUrl("/")}#organization` },
+      },
       mainEntity: {
         "@type": "ItemList",
         itemListElement: items.map((item, index) => ({
@@ -107,6 +114,7 @@ export default async function CategoryPage(props: PageProps) {
       <nav aria-label="لینک‌های مرتبط" className="text-primary flex flex-wrap gap-4 text-sm font-medium">
         <Link className="underline underline-offset-4" href="/projects">همه نمونه‌کارها</Link>
         <Link className="underline underline-offset-4" href="/materials">کاتالوگ متریال</Link>
+        <Link className="underline underline-offset-4" href="/faq">سؤالات متداول طراحی و اجرا</Link>
         <Link className="underline underline-offset-4" href="/contact">درخواست مشاوره طراحی و اجرا</Link>
       </nav>
     </CollectionFrame>

@@ -7,11 +7,14 @@ import { withDbError } from "../helpers/withDbError";
 import { projects } from "../schema/projects";
 
 export function normalizeProjectRow(row: typeof projects.$inferSelect) {
-  return normalizeProject({
-    ...row,
-    images: row.images as string[],
-    videos: (row.videos as string[]) ?? [],
-  });
+  return {
+    ...normalizeProject({
+      ...row,
+      images: row.images as string[],
+      videos: (row.videos as string[]) ?? [],
+    }),
+    seoSlug: row.seoSlug,
+  };
 }
 
 export const getAllProjects = cache(
@@ -67,7 +70,7 @@ export const getFilteredProjects = cache(
     page?: number;
     pageSize?: number;
     publishedOnly?: boolean;
-  }): Promise<QueryResult<ProjectWithCategory[]>> =>
+  }): Promise<QueryResult<(ProjectWithCategory & { seoSlug: string })[]>> =>
     withDbError(async () => {
       const offset = (page - 1) * pageSize;
 

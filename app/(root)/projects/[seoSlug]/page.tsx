@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ArrowLeft, Images, Video, Headset } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { publicRoutes } from "@/lib/constants";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 import ImageGallery from "@/components/shared/ImageGallery";
 import VideoPlayer from "@/components/shared/VideoPlayer";
-import { getProjectBySeoSlug } from "@/db/queries/projectQueries";
+import { getProjectBySlug } from "@/db/queries/projectQueries";
 import { categoryLandingById, categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 import {
   absoluteProjectUrl,
@@ -28,13 +28,14 @@ type ProjectDetailsPageProps = {
 
 export async function generateMetadata({ params }: ProjectDetailsPageProps): Promise<Metadata> {
   const { seoSlug } = await params;
-  const res = await getProjectBySeoSlug(seoSlug);
-  if (!res.success || !res.data) {
-    return { title: "پروژه پیدا نشد", robots: { index: false, follow: true } };
-  }
+  const res = await getProjectBySlug(seoSlug);
+  if (!res.success) notFound();
 
   const project = res.data;
-  const canonical = absoluteProjectUrl(projectPath(project.seoSlug || seoSlug));
+  const canonicalSlug = project.seoSlug;
+  if (!canonicalSlug?.trim()) notFound();
+  if (canonicalSlug !== seoSlug) permanentRedirect(projectPath(canonicalSlug));
+  const canonical = absoluteProjectUrl(projectPath(canonicalSlug));
   const description = projectDescription(project.title, project.description);
   const firstImage = project.images.map(projectImageUrl).find(Boolean);
 
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
     },
     twitter: {
       card: "summary_large_image",
-      title: project.title,
+      title: brandedSeoTitle(project.title),
       description,
       ...(firstImage ? { images: [firstImage] } : {}),
     },
@@ -63,16 +64,19 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
 
 async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
   const { seoSlug } = await params;
-  const res = await getProjectBySeoSlug(seoSlug);
-  if (!res.success || !res.data) notFound();
+  const res = await getProjectBySlug(seoSlug);
+  if (!res.success) notFound();
 
   const project = res.data;
+  const canonicalSlug = project.seoSlug;
+  if (!canonicalSlug?.trim()) notFound();
+  if (canonicalSlug !== seoSlug) permanentRedirect(projectPath(canonicalSlug));
   const categoryLanding = categoryLandingById(project.categoryId);
   const categoryHref = categoryLanding ? categoryLandingPath(categoryLanding.slug) : undefined;
   const projectVideos = project.videos ?? [];
   const hasImages = project.images.length > 0;
   const hasVideos = projectVideos.length > 0;
-  const canonical = absoluteProjectUrl(projectPath(project.seoSlug || seoSlug));
+  const canonical = absoluteProjectUrl(projectPath(canonicalSlug));
   const images = project.images.map(projectImageUrl).filter((url): url is string => Boolean(url));
   const description = project.description?.trim() || projectDescription(project.title);
   const schema = [
@@ -103,6 +107,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
         url: canonical,
         ...(images.length ? { image: images } : {}),
         creator: { "@id": `${absoluteProjectUrl("/")}#organization` },
+        ...(categoryHref ? { about: { "@id": `${absoluteProjectUrl(categoryHref)}#service` } } : {}),
       },
     },
   ];

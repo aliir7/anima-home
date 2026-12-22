@@ -50,6 +50,7 @@ function ClientWrapper({
       {items.length > 0 ? (
       <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {items.map((item, index) => {
+          if (!item.seoSlug?.trim()) return null;
           const landing = categoryLandingById(item.categoryId);
           return (
           <ItemCard
@@ -59,7 +60,7 @@ function ClientWrapper({
             showDescription={true}
             buttonText="مشاهده پروژه"
             eyebrow={item.category?.name || "نمونه‌کار"}
-            eyebrowHref={landing && item.seoSlug?.trim() ? categoryLandingPath(landing.slug) : undefined}
+            eyebrowHref={landing ? categoryLandingPath(landing.slug) : undefined}
             imageUrl={item.images?.[0] || "/images/placeholder.svg"}
             priority={index < 2}
             href={`${basePath}/${encodeURIComponent(item.seoSlug)}`}

@@ -1,9 +1,7 @@
-// app/robots.ts
 import type { MetadataRoute } from "next";
+import { ROOT_URL } from "@/lib/constants";
 
 export default function robots(): MetadataRoute.Robots {
-  const host = "https://anima-home.ir";
-
   return {
     rules: [
       {
@@ -16,13 +14,12 @@ export default function robots(): MetadataRoute.Robots {
           "/sign-up",
           "/reset-password",
           "/forgot-password",
+          "/verify-email",
           "/my-account",
           "/my-account/*",
-          // دفاع اضافی علیه URLهای عجیب
         ],
       },
     ],
-    sitemap: `https://anima-home.ir/sitemap.xml`,
-    host,
+    sitemap: `${ROOT_URL}/sitemap.xml`,
   };
 }

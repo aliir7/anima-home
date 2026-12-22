@@ -7,7 +7,6 @@ import openGraphImg from "@/public/opengraph-image.png";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/Toaster";
-import SchemaScript from "@/components/shared/SchemaScript";
 
 const dastkhat = localFont({
   src: "./fonts/DastkhatFaNum-Variable.woff2",
@@ -74,7 +73,6 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="font-sans font-normal scroll-smooth">
-        <SchemaScript />
         <TooltipProvider>
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             {children}

@@ -94,9 +94,14 @@ function ProductDetailsContent({
             <h1 className="text-foreground text-2xl leading-relaxed font-bold md:text-3xl">{product.title}</h1>
 
             {/* Rating */}
-            <div className="flex items-center">
-              <Rating rate={5} size={18} />
-            </div>
+            {product.numReviews > 0 && (
+              <div className="flex items-center gap-2">
+                <Rating rate={rating} size={18} />
+                <span className="text-muted-foreground text-sm">
+                  {rating.toLocaleString("fa-IR")} از ۵ ({product.numReviews.toLocaleString("fa-IR")} نظر)
+                </span>
+              </div>
+            )}
 
             <Separator />
 

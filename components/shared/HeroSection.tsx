@@ -80,8 +80,8 @@ export default function HeroSection() {
           </span>
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-8 text-hero-cream/90 md:text-base md:leading-8 xl:text-lg xl:leading-9">
-          طراحی و اجرای تخصصی کابینت و دکوراسیون داخلی،
-          <br className="hidden xl:block" /> با اصالت در طراحی و دقت در اجرا
+          آنیما هوم در زمینه طراحی و اجرای کابینت آشپزخانه، کمد دیواری،
+          تی‌وی‌وال و دکوراسیون داخلی فعالیت می‌کند.
         </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:justify-start xl:gap-4">
           <Link

@@ -17,6 +17,7 @@ import CopyableCardNumber from "@/components/shared/Shop/Order/CopyableCardNumbe
 
 export const metadata: Metadata = {
   title: "وضعیت پرداخت",
+  robots: { index: false, follow: false },
 };
 
 type OrderResultPageProps = {

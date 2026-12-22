@@ -90,7 +90,7 @@ export default function ShopContent({
               key={item.id}
               product={item}
               priority={index < 2}
-              href={`/shop/products/${item.seoSlug}`}
+              href={`/shop/products/${encodeURIComponent(item.seoSlug)}`}
             />
           ))}
         </div>

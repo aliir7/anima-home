@@ -1,8 +1,27 @@
-import openGraphImg from "@/public/opengraph-image.png";
-import { ROOT_URL } from "@/lib/constants";
+import { getSiteSettings } from "@/lib/actions/settings.actions";
+import { APP_DESCRIPTION, ROOT_URL, SOCIAL_LINKS_DEFAULTS } from "@/lib/constants";
 import { serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 
-function SchemaScript() {
+export default async function SchemaScript() {
+  const settings = await getSiteSettings();
+  const phones = Array.from(
+    new Set(
+      [settings.phonePrimary, settings.phoneSecondary]
+        .map((phone) => phone?.trim())
+        .filter((phone): phone is string => Boolean(phone))
+        .map((phone) => /^09\d{9}$/.test(phone) ? `+98${phone.slice(1)}` : phone),
+    ),
+  );
+  const email = settings.email?.trim();
+  const address = settings.address?.trim();
+  const sameAs = Array.from(new Set([
+    settings.instagramUrl?.trim() || SOCIAL_LINKS_DEFAULTS.instagramUrl,
+    settings.telegramUrl?.trim() || SOCIAL_LINKS_DEFAULTS.telegramUrl,
+    settings.youtubeUrl?.trim() || SOCIAL_LINKS_DEFAULTS.youtubeUrl,
+    settings.aparatUrl?.trim() || SOCIAL_LINKS_DEFAULTS.aparatUrl,
+    settings.bleUrl?.trim() || SOCIAL_LINKS_DEFAULTS.bleUrl,
+  ].filter((url) => /^https?:\/\//i.test(url))));
+
   const schema = [
     {
       "@context": "https://schema.org",
@@ -10,27 +29,24 @@ function SchemaScript() {
       "@id": `${ROOT_URL}/#organization`,
       name: "آنیما هوم",
       alternateName: "Anima Home",
-      url: ROOT_URL,
-      logo: new URL(openGraphImg.src, ROOT_URL).href,
-      sameAs: [
-        "https://telegram.me/AnimaHomeDecor",
-        "https://wa.me/989129277302",
-        "https://www.instagram.com/anima.home.ir?igsh=YTB4eHhmdG82bnpn",
-        "https://www.youtube.com/@Anima-HomeOfficial",
-        "https://www.aparat.com/animahome.ir/",
-      ],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+98-912-927-7302",
-        contactType: "customer service",
-        areaServed: "IR",
-        availableLanguage: "Persian",
-      },
+      url: `${ROOT_URL}/`,
+      description: APP_DESCRIPTION,
+      logo: new URL("/apple-touch-icon.png", ROOT_URL).href,
+      sameAs,
+      ...(phones.length ? {
+        telephone: phones[0],
+        contactPoint: phones.map((telephone) => ({
+          "@type": "ContactPoint",
+          telephone,
+          contactType: "customer service",
+          availableLanguage: "Persian",
+        })),
+      } : {}),
+      ...(email ? { email } : {}),
       address: {
         "@type": "PostalAddress",
-        streetAddress: "شهرک صنعتی چهاردانگه خیابان بیست و چهارم",
-        addressLocality: "تهران",
-        addressCountry: "IR",
+        streetAddress: address || "شهرک صنعتی چهاردانگه، خیابان بیست و چهارم",
+        ...(!address ? { addressLocality: "تهران", addressCountry: "IR" } : {}),
       },
     },
     {
@@ -53,5 +69,3 @@ function SchemaScript() {
     />
   );
 }
-
-export default SchemaScript;

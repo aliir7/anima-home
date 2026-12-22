@@ -1,27 +1,29 @@
 import type { Metadata } from "next";
-import { APP_NAME, ROOT_URL } from "@/lib/constants";
+import { ROOT_URL } from "@/lib/constants";
+import { brandedSeoTitle } from "@/lib/utils/projectSeo";
 import type { InformationPage } from "@/lib/constants/informationPages";
 import openGraphImg from "@/public/opengraph-image.png";
 
 export function informationPageMetadata(page: InformationPage): Metadata {
   const url = new URL(page.path, ROOT_URL).href;
   const image = new URL(openGraphImg.src, ROOT_URL).href;
+  const title = brandedSeoTitle(page.path === "/about" ? "درباره ما و تجربه طراحی و اجرای کابینت" : page.title);
   return {
-    title: page.path === "/about" ? "درباره ما و تجربه طراحی و اجرای کابینت" : page.title,
+    title: { absolute: title },
     description: page.description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
-      title: page.title,
+      title,
       description: page.description,
       url,
-      siteName: APP_NAME,
+      siteName: "آنیما هوم",
       locale: "fa_IR",
-      images: [{ url: image, width: 1200, height: 630, alt: APP_NAME }],
+      images: [{ url: image, width: 1200, height: 630, alt: "آنیما هوم" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: page.title,
+      title,
       description: page.description,
       images: [image],
     },
@@ -39,7 +41,14 @@ export function informationPageSchema(page: InformationPage, mainEntity?: unknow
       name: page.title,
       description: page.description,
       inLanguage: "fa-IR",
-      ...(mainEntity ? { mainEntity } : {}),
+      isPartOf: { "@id": `${ROOT_URL}/#website` },
+      publisher: { "@id": `${ROOT_URL}/#organization` },
+      ...(page.schemaType === "AboutPage" || page.schemaType === "ContactPage"
+        ? { about: { "@id": `${ROOT_URL}/#organization` } }
+        : {}),
+      ...(mainEntity ? { mainEntity } : page.schemaType === "AboutPage"
+        ? { mainEntity: { "@id": `${ROOT_URL}/#organization` } }
+        : {}),
     },
     {
       "@context": "https://schema.org",
