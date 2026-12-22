@@ -1,9 +1,8 @@
 import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import ProjectTable from "@/components/shared/Admin/Projects/ProjectTable";
-import { getAllProjectCategories } from "@/db/queries/categoriesQueries";
 import { getAllProjects, getProjectsCount } from "@/db/queries/projectQueries";
 import { PAGE_SIZE } from "@/lib/constants";
-import { Category, ProjectWithCategory } from "@/types";
+import { ProjectWithCategory } from "@/types";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -21,16 +20,12 @@ async function AdminProjectsPage({ searchParams }: AdminProjectsPageProps) {
   const page = (await searchParams)?.page ?? 1;
   const currentPage = Number(page);
   const query = (await searchParams).query ?? "";
-  const [categoriesResult, projectsResult, totalCount] = await Promise.all([
-    getAllProjectCategories(),
+  const [projectsResult, totalCount] = await Promise.all([
     getAllProjects({ page: currentPage, pageSize: PAGE_SIZE, query }),
     getProjectsCount(undefined, query),
   ]);
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
-  const categories: Category[] = categoriesResult.success
-    ? categoriesResult.data
-    : [];
   const projects: ProjectWithCategory[] = projectsResult.success
     ? projectsResult.data
     : [];
@@ -39,7 +34,6 @@ async function AdminProjectsPage({ searchParams }: AdminProjectsPageProps) {
       <AdminPageHeading title="مدیریت پروژه‌ها" description="نمونه‌کارها و محتوای پروژه‌های اجرایی." />
       <ProjectTable
         projects={projects}
-        categories={categories}
         currentPage={currentPage}
         totalPage={totalPages}
       />

@@ -3,6 +3,8 @@ import { z } from "zod/v4";
 import { projects } from "@/db/schema/projects";
 import { isUUID } from "./helpersValidations";
 
+const projectVideoKeyRegex = /^projects\/[a-zA-Z0-9_-]+\.(mp4|webm|ogv|ogg|mov)$/i;
+
 const youtubeAparatRegex =
   /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be|aparat\.com)\/.+$/;
 
@@ -17,7 +19,7 @@ export const selectProjectSchema = baseSelectProjectSchema;
 // INSERT (ایجاد)
 const baseInsertProjectSchema = createInsertSchema(projects, {
   title: z.string().min(3, "عنوان باید حداقل ۳ حرف باشد."),
-  description: z.string().min(10, "توضیحات کافی نیست.").optional(),
+  description: z.string().min(10, "توضیحات کافی نیست.").or(z.literal("")).optional(),
   seoSlug: z
     .string()
     .min(3, "لینک سئو باید حداقل ۳ کاراکتر باشد.")
@@ -33,7 +35,9 @@ const baseInsertProjectSchema = createInsertSchema(projects, {
         .min(1, "لینک ویدیو معتبر نیست")
         .refine(
           (val) =>
+            projectVideoKeyRegex.test(val) ||
             val.startsWith("https://anima-home.storage.c2.liara.space/") ||
+            Boolean(process.env.NEXT_PUBLIC_STORAGE_URL && val.startsWith(`${process.env.NEXT_PUBLIC_STORAGE_URL.replace(/\/$/, "")}/projects/`)) ||
             youtubeAparatRegex.test(val),
           "فقط لینک یوتیوب، آپارات یا فایل آپلود شده معتبر است",
         ),

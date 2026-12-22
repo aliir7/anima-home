@@ -1,58 +1,41 @@
 "use client";
 
-import type { FieldArrayPath } from "react-hook-form";
 import { useState } from "react";
-import type { Resolver } from "react-hook-form";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { Globe, Image as ImageIcon, Plus, Trash2, Video } from "lucide-react";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { PlusCircle, Trash2 } from "lucide-react";
-
-import {
-  insertProjectSchema,
-  // از validations برگرفته شده (videos?: string[])
-} from "@/lib/validations/projectsValidations";
-import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
-import { createProject, updateProject } from "@/lib/actions/project.actions";
-
 import FileUploader from "@/components/shared/FileUploader";
-import { Category, ProjectFormValues } from "@/types";
+import { insertProjectSchema } from "@/lib/validations/projectsValidations";
+import { createProject, updateProject } from "@/lib/actions/project.actions";
+import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
+import { getSafeImageSrc } from "@/lib/utils/urlUtils";
+import { absoluteProjectUrl, brandedSeoTitle, projectDescription, projectPath } from "@/lib/utils/projectSeo";
+import type { Category, ProjectFormValues, ProjectWithCategory } from "@/types";
 
-/**
- * راه‌حل: برای RHF یه تایپ محلی می‌سازیم که videos حتماً آرایه باشد.
- * این تایپ فقط داخل کامپوننت استفاده می‌شود تا useFieldArray بدون خطا باشد.
- */
-type RHFProjectFormValues = Omit<ProjectFormValues, "videos"> & {
-  videos: string[];
-};
+type RHFProjectFormValues = Omit<ProjectFormValues, "videos"> & { videos: string[] };
 
 type ProjectFormProps = {
-  onClose: () => void;
   type: "create" | "edit";
-  initialData?: ProjectFormValues & { id?: string };
-  categories: Category[];
+  initialData?: ProjectWithCategory;
+  categories: Pick<Category, "id" | "name">[];
 };
 
-// هماهنگ‌سازی زاد-ریزابر (resolver) با تایپ داخلی فرم
-const rhfResolver = zodResolver(
-  insertProjectSchema,
-) as unknown as Resolver<RHFProjectFormValues>;
+const rhfResolver = zodResolver(insertProjectSchema) as unknown as Resolver<RHFProjectFormValues>;
 
-export default function ProjectForm({
-  onClose,
-  type,
-  initialData,
-  categories,
-}: ProjectFormProps) {
+export default function ProjectForm({ type, initialData, categories }: ProjectFormProps) {
+  const router = useRouter();
   const [useVideoUpload, setUseVideoUpload] = useState(true);
-
+  const [imagePending, setImagePending] = useState(false);
+  const [videoPending, setVideoPending] = useState(false);
   const {
-    reset,
     handleSubmit,
     formState: { errors, isSubmitting },
     register,
@@ -65,45 +48,42 @@ export default function ProjectForm({
     defaultValues: {
       title: initialData?.title ?? "",
       description: initialData?.description ?? "",
+      seoSlug: initialData?.seoSlug ?? "",
       categoryId: initialData?.categoryId ?? "",
       images: initialData?.images ?? [],
-      // همیشه آرایه — حتی اگر در اسکیما optional باشه
       videos: initialData?.videos ?? [],
     },
   });
 
-  const { fields, append, remove } = useFieldArray<
-    RHFProjectFormValues,
-    FieldArrayPath<RHFProjectFormValues>
-  >({
-    control,
-    name: "videos" as FieldArrayPath<RHFProjectFormValues>,
-  });
+  const images = useWatch({ control, name: "images" }) ?? [];
+  const videos = useWatch({ control, name: "videos" }) ?? [];
+  const title = useWatch({ control, name: "title" });
+  const description = useWatch({ control, name: "description" });
+  const seoSlug = useWatch({ control, name: "seoSlug" });
+  const previewTitle = brandedSeoTitle(title?.trim() || "عنوان پروژه");
+  const previewDescription = projectDescription(title?.trim() || "عنوان پروژه", description);
+  const previewUrl = absoluteProjectUrl(projectPath(seoSlug?.trim() || "slug"));
+  const pendingFiles = imagePending || videoPending;
 
-  const handleUploadMedia = (
-    files: { url: string; key: string }[],
-    field: "images" | "videos",
-  ) => {
-    const current = getValues(field) ?? [];
-    // فقط کلید نسبی (بدون دامنه‌ی باکت) در دیتابیس ذخیره می‌شود؛ نمایش آن
-    // هر جا لازم شد با getStorageUrl ساخته می‌شود.
-    const newFiles = files.map((f) => f.key);
-    setValue(field, [...current, ...newFiles], {
-      shouldValidate: true,
-      shouldDirty: true,
-    });
+  const setMedia = (field: "images" | "videos", values: string[]) =>
+    setValue(field, values, { shouldValidate: true, shouldDirty: true });
+
+  const handleUploadMedia = (files: { url: string; key: string }[], field: "images" | "videos") => {
+    setMedia(field, [...(getValues(field) ?? []), ...files.map((file) => file.key)]);
+  };
+
+  const removeMedia = (field: "images" | "videos", index: number) => {
+    setMedia(field, (getValues(field) ?? []).filter((_, i) => i !== index));
   };
 
   const onSubmit = async (values: RHFProjectFormValues) => {
+    if (pendingFiles) return;
     try {
-      // values سازگار با ProjectFormValues هست چون videos: string[] جایگزین videos?: string[] میشه
-      const payload: ProjectFormValues = values;
-      const result =
-        type === "create"
-          ? await createProject(payload)
-          : initialData?.id
-            ? await updateProject(initialData.id, payload)
-            : null;
+      const result = type === "create"
+        ? await createProject(values)
+        : initialData?.id
+          ? await updateProject(initialData.id, values)
+          : null;
 
       if (!result) {
         showErrorToast("شناسه پروژه برای ویرایش موجود نیست", "bottom-right");
@@ -111,17 +91,12 @@ export default function ProjectForm({
       }
 
       if (result.success) {
-        showSuccessToast(
-          `پروژه با موفقیت ${type === "create" ? "ایجاد" : "ویرایش"} شد`,
-          "bottom-right",
-        );
-
-        reset();
-        onClose();
+        showSuccessToast(`پروژه با موفقیت ${type === "create" ? "ایجاد" : "ویرایش"} شد`, "bottom-right");
+        router.push("/admin/projects");
+        router.refresh();
       } else {
-        const resultErrorMsg =
-          result.error.type === "custom" ? result.error.message : "";
-        showErrorToast("خطا در ذخیره پروژه", "bottom-right", resultErrorMsg);
+        const message = result.error.type === "custom" ? result.error.message : "";
+        showErrorToast("خطا در ذخیره پروژه", "bottom-right", message);
       }
     } catch (error) {
       console.error(error);
@@ -130,139 +105,103 @@ export default function ProjectForm({
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 py-2">
-      {/* عنوان */}
-      <div className="space-y-2">
-        <Label htmlFor="title">عنوان پروژه</Label>
-        <Input id="title" {...register("title")} disabled={isSubmitting} />
-        {errors.title && (
-          <p className="text-destructive mt-2">{errors.title.message}</p>
-        )}
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} aria-busy={isSubmitting} className="bg-card text-card-foreground border-border min-w-0 space-y-6 rounded-2xl border p-4 md:p-6">
+      <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
+        <div className="min-w-0 space-y-6">
+          <div className="space-y-2">
+            <Label htmlFor="title">عنوان پروژه <span className="text-destructive">*</span></Label>
+            <Input id="title" {...register("title")} disabled={isSubmitting} aria-invalid={Boolean(errors.title)} className="rounded-xl" />
+            {errors.title && <p className="text-destructive text-xs" role="alert">{errors.title.message}</p>}
+          </div>
 
-      {/* توضیحات */}
-      <div className="space-y-2">
-        <Label htmlFor="description">توضیحات</Label>
-        <Textarea
-          id="description"
-          {...register("description")}
-          rows={3}
-          disabled={isSubmitting}
-        />
-        {errors.description && (
-          <p className="text-destructive mt-2">{errors.description.message}</p>
-        )}
-      </div>
+          <div className="space-y-2">
+            <Label htmlFor="categoryId">دسته‌بندی <span className="text-destructive">*</span></Label>
+            <select id="categoryId" {...register("categoryId")} disabled={isSubmitting} aria-invalid={Boolean(errors.categoryId)} className="border-input bg-background text-foreground focus-visible:ring-ring flex min-h-11 w-full rounded-xl border px-4 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none">
+              <option value="">انتخاب کنید...</option>
+              {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+            </select>
+            {errors.categoryId && <p className="text-destructive text-xs" role="alert">{errors.categoryId.message}</p>}
+          </div>
 
-      {/* لینک سئو */}
-      <div className="space-y-2">
-        <Label htmlFor="seoSlug">لینک سئو</Label>
-        <Input
-          id="seoSlug"
-          {...register("seoSlug")}
-          disabled={isSubmitting}
-          placeholder="مثال: modern-villa-design"
-        />
-        {errors.seoSlug && (
-          <p className="text-destructive mt-2">{errors.seoSlug.message}</p>
-        )}
-      </div>
+          <div className="space-y-2">
+            <Label htmlFor="description">توضیحات پروژه</Label>
+            <Textarea id="description" {...register("description")} rows={8} disabled={isSubmitting} aria-invalid={Boolean(errors.description)} className="rounded-xl" />
+            {errors.description && <p className="text-destructive text-xs" role="alert">{errors.description.message}</p>}
+          </div>
 
-      {/* دسته‌بندی */}
-      <div className="space-y-2">
-        <Label htmlFor="categoryId">دسته‌بندی</Label>
-        <select
-          id="categoryId"
-          {...register("categoryId")}
-          disabled={isSubmitting}
-          className="bg-background border-input min-h-11 w-full rounded-xl border p-2"
-        >
-          <option value="">انتخاب کنید...</option>
-          {categories.map((cat) => (
-            <option key={cat.id} value={cat.id}>
-              {cat.name}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* تصاویر */}
-      <div className="space-y-2">
-        <FileUploader
-          label="آپلود تصاویر"
-          folderName="projects"
-          accept="image/*"
-          multiple
-          onUploaded={(files) => handleUploadMedia(files, "images")}
-        />
-      </div>
-
-      {/* ویدیوها */}
-      <div className="space-y-2">
-        <Label htmlFor="videos">ویدیوها</Label>
-
-        <div className="mr-2 mb-2 flex items-center gap-4">
-          <Switch
-            checked={useVideoUpload}
-            onCheckedChange={setUseVideoUpload}
-            className="bg-muted data-[state=checked]:bg-primary rounded-full"
-            id="video-switch"
-          />
-          <span>{useVideoUpload ? "آپلود فایل" : "لینک ویدیو"}</span>
+          <section aria-labelledby="project-seo-heading" className="bg-muted/40 border-border min-w-0 space-y-4 rounded-2xl border p-4 md:p-5">
+            <h2 id="project-seo-heading" className="flex items-center gap-2 text-sm font-bold"><Globe aria-hidden="true" className="text-ring size-5" /> تنظیمات سئو</h2>
+            <div className="space-y-2">
+              <Label htmlFor="seoSlug">اسلاگ (URL) <span className="text-destructive">*</span></Label>
+              <Input id="seoSlug" {...register("seoSlug")} disabled={isSubmitting} dir="ltr" aria-invalid={Boolean(errors.seoSlug)} placeholder="modern-kitchen-design" className="rounded-xl bg-background" />
+              {errors.seoSlug && <p className="text-destructive text-xs" role="alert">{errors.seoSlug.message}</p>}
+              {type === "edit" && seoSlug !== (initialData?.seoSlug ?? "") && <p className="text-destructive text-xs leading-6">تغییر اسلاگ، آدرس عمومی پروژه را تغییر می‌دهد.</p>}
+            </div>
+            <div className="bg-card border-border space-y-2 rounded-xl border p-4">
+              <p className="text-muted-foreground text-xs font-medium">پیش‌نمایش تقریبی در نتایج گوگل</p>
+              <p dir="ltr" className="break-all text-xs text-[#006621] dark:text-green-400">{previewUrl}</p>
+              <p className="break-words text-base leading-7 text-[#1a0dab] dark:text-blue-400">{previewTitle}</p>
+              <p className="text-muted-foreground break-words text-xs leading-6">{previewDescription}</p>
+              <p className="text-muted-foreground border-t pt-2 text-xs tabular-nums">عنوان: {previewTitle.length} کاراکتر · توضیحات: {previewDescription.length} کاراکتر</p>
+            </div>
+            <p className="text-muted-foreground text-xs leading-6">عنوان و توضیحات سئو از اطلاعات پروژه ساخته می‌شوند. نمایش واقعی در گوگل ممکن است متفاوت باشد.</p>
+          </section>
         </div>
 
-        {useVideoUpload ? (
-          <FileUploader
-            label="آپلود ویدیو"
-            folderName="projects"
-            accept="video/*"
-            multiple
-            onUploaded={(files) => handleUploadMedia(files, "videos")}
-          />
-        ) : (
-          <div className="space-y-2">
-            {fields.map((field, index) => (
-              <div key={field.id} className="flex gap-2">
-                {/* cast to const to satisfy RHF template typing */}
-                <Input
-                  {...register(`videos.${index}` as const)}
-                  placeholder={`لینک ویدیو ${index + 1}`}
-                />
-                <Button
-                  type="button"
-                  variant="destructive"
-                  onClick={() => remove(index)}
-                  size="icon"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+        <div className="min-w-0 space-y-6">
+          <section aria-labelledby="project-images-heading" className="bg-muted/40 border-border min-w-0 space-y-4 rounded-2xl border p-4">
+            <h2 id="project-images-heading" className="flex items-center gap-2 text-sm font-semibold"><ImageIcon aria-hidden="true" className="size-5" /> تصاویر پروژه ({images.length})</h2>
+            <FileUploader label="آپلود تصاویر (چندگانه)" folderName="projects" accept="image/*" multiple disabled={isSubmitting} onPendingChange={setImagePending} onUploaded={(files) => handleUploadMedia(files, "images")} />
+            {errors.images && <p className="text-destructive text-xs" role="alert">{errors.images.message || "تصاویر پروژه را بررسی کنید."}</p>}
+
+            {images.length > 0 ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {images.map((url, index) => (
+                  <div key={`${url}-${index}`} className="bg-card border-border min-w-0 overflow-hidden rounded-xl border">
+                    <a href={getSafeImageSrc(url)} target="_blank" rel="noopener noreferrer" aria-label={`مشاهده تصویر ${index + 1} در اندازه اصلی`} className="focus-visible:outline-ring bg-muted relative block aspect-4/3 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+                      <Image src={getSafeImageSrc(url)} alt={`تصویر ${index + 1} پروژه`} fill unoptimized sizes="(min-width: 640px) 25vw, 45vw" className="object-contain" />
+                    </a>
+                    <div className="flex min-w-0 items-center justify-between gap-1 px-2">
+                      <span className="text-muted-foreground truncate text-xs">{index === 0 ? "تصویر اصلی" : `تصویر ${index + 1}`}</span>
+                      <Button type="button" variant="ghost" size="icon" disabled={isSubmitting} aria-label={`حذف تصویر ${index + 1}`} onClick={() => removeMedia("images", index)} className="text-destructive hover:text-destructive size-11 shrink-0 rounded-full"><Trash2 aria-hidden="true" className="size-4" /></Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : <p className="text-muted-foreground rounded-xl border border-dashed p-4 text-center text-sm">حداقل یک تصویر اضافه کنید.</p>}
+            <p className="text-muted-foreground text-xs leading-6">حذف تصویر از گالری پس از ذخیره پروژه اعمال می‌شود.</p>
+          </section>
+
+          <section aria-labelledby="project-videos-heading" className="bg-muted/40 border-border min-w-0 space-y-4 rounded-2xl border p-4">
+            <h2 id="project-videos-heading" className="flex items-center gap-2 text-sm font-semibold"><Video aria-hidden="true" className="size-5" /> ویدیوهای پروژه</h2>
+            <div className="flex items-center gap-3">
+              <Switch id="video-switch" checked={useVideoUpload} disabled={isSubmitting || videoPending} onCheckedChange={setUseVideoUpload} />
+              <Label htmlFor="video-switch">{useVideoUpload ? "آپلود فایل" : "لینک ویدیو"}</Label>
+            </div>
+            {useVideoUpload && <FileUploader label="آپلود ویدیو" folderName="projects" accept="video/*" multiple disabled={isSubmitting} onPendingChange={setVideoPending} onUploaded={(files) => handleUploadMedia(files, "videos")} />}
+            {videos.map((video, index) => (
+              <div key={index} className="space-y-1">
+                <div className="flex min-w-0 items-center gap-2">
+                  {useVideoUpload ? <span className="bg-card border-border min-w-0 flex-1 truncate rounded-xl border p-2 text-xs" dir="ltr" title={video}>{video || "لینک خالی"}</span> : <Input aria-label={`لینک ویدیو ${index + 1}`} dir="ltr" value={video} disabled={isSubmitting} placeholder="https://..." onChange={(event) => {
+                    const next = [...(getValues("videos") ?? [])];
+                    next[index] = event.target.value;
+                    setMedia("videos", next);
+                  }} />}
+                  <Button type="button" variant="ghost" size="icon" disabled={isSubmitting} aria-label={`حذف ویدیو ${index + 1}`} onClick={() => removeMedia("videos", index)} className="text-destructive size-11 shrink-0"><Trash2 aria-hidden="true" className="size-4" /></Button>
+                </div>
+                {errors.videos?.[index]?.message && <p role="alert" className="text-destructive text-xs">{errors.videos[index]?.message}</p>}
               </div>
             ))}
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => append({})}
-              className="min-h-11 flex items-center gap-2 rounded-full"
-            >
-              <PlusCircle className="h-4 w-4" />
-              افزودن لینک جدید
-            </Button>
-          </div>
-        )}
+            {!useVideoUpload && <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => setMedia("videos", [...(getValues("videos") ?? []), ""])} className="min-h-11 rounded-full"><Plus aria-hidden="true" className="size-4" /> افزودن لینک</Button>}
+            {errors.videos?.message && <p className="text-destructive text-xs" role="alert">{errors.videos.message}</p>}
+          </section>
+        </div>
       </div>
-
-      {/* دکمه ذخیره */}
-      <Button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-4 min-h-11 w-full cursor-pointer rounded-full"
-      >
-        {isSubmitting
-          ? "در حال ذخیره..."
-          : type === "create"
-            ? "ایجاد پروژه"
-            : "ذخیره تغییرات"}
-      </Button>
+      {pendingFiles && <p role="status" className="text-muted-foreground text-sm">ابتدا آپلود فایل‌های انتخاب‌شده را کامل کنید یا آن‌ها را از صف حذف کنید.</p>}
+      <div className="flex flex-col-reverse gap-3 border-t pt-4 sm:flex-row sm:justify-end">
+        {isSubmitting || pendingFiles ? <Button type="button" variant="outline" disabled className="min-h-12 rounded-full">بازگشت</Button> : <Button asChild variant="outline" className="min-h-12 rounded-full"><Link href="/admin/projects">بازگشت</Link></Button>}
+        <Button type="submit" disabled={isSubmitting || pendingFiles} className="min-h-12 rounded-full px-6 sm:min-w-48">{isSubmitting ? "در حال ذخیره..." : type === "create" ? "ثبت پروژه" : "ذخیره تغییرات"}</Button>
+      </div>
     </form>
   );
 }
