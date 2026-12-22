@@ -9,6 +9,7 @@ function SchemaScript() {
       "@type": "Organization",
       "@id": `${ROOT_URL}/#organization`,
       name: "آنیما هوم",
+      alternateName: "Anima Home",
       url: ROOT_URL,
       logo: new URL(openGraphImg.src, ROOT_URL).href,
       sameAs: [

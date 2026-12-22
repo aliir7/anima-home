@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
+import { collectionMetadata, parseCollectionPage } from "@/lib/utils/collectionSeo";
+import { getEligibleCategoryLandings } from "@/lib/seo/projectCategoryData";
 import ProjectContent from "./ProjectContent";
 import {
   getFilteredProjects,
@@ -24,67 +27,61 @@ type ProjectPageProps = {
 };
 
 function parseFilters(params: Awaited<ProjectPageProps["searchParams"]>) {
-  const rawPage = params.page ?? "1";
+  const page = parseCollectionPage(params.page);
   const category = params.category ?? "";
-  if (typeof rawPage !== "string" || !/^\d+$/.test(rawPage)) return null;
-  const page = Number(rawPage);
-  if (!Number.isSafeInteger(page) || page < 1 ||
-      !Number.isSafeInteger((page - 1) * PAGE_SIZE)) return null;
+  if (page === null) return null;
   if (typeof category !== "string" ||
       (category && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(category))) return null;
   return { page, category };
 }
 
+const loadProjectList = cache(async (currentPage: number, category: string) => {
+  const [categoriesRes, totalCount] = await Promise.all([
+    getAllProjectCategories(),
+    getProjectsCount(category, undefined, true),
+  ]);
+  if (!categoriesRes.success) throw new Error("خطا در دریافت دسته‌بندی پروژه‌ها");
+  if (category && !categoriesRes.data.some((item) => item.id === category)) return null;
+
+  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+  if (currentPage > Math.max(1, totalPages)) return null;
+  const projectsRes = await getFilteredProjects({
+    categoryId: category,
+    page: currentPage,
+    pageSize: PAGE_SIZE,
+    publishedOnly: true,
+  });
+  if (!projectsRes.success) throw new Error("خطا در دریافت اطلاعات پروژه‌ها");
+  if (currentPage > 1 && projectsRes.data.length === 0) return null;
+
+  return { categories: categoriesRes.data, projects: projectsRes.data, totalPages };
+});
+
 export async function generateMetadata({ searchParams }: ProjectPageProps): Promise<Metadata> {
-  const filters = parseFilters(await searchParams);
-  if (!filters) return { title: "پروژه‌ها", robots: { index: false, follow: true } };
-  const { page, category } = filters;
-  const title = page > 1 ? `${PROJECTS_TITLE} - صفحه ${page.toLocaleString("fa-IR")}` : PROJECTS_TITLE;
-  const canonical = absoluteProjectUrl(projectListPath(page, category));
-  return {
-    title,
-    description: PROJECTS_DESCRIPTION,
-    alternates: { canonical },
-    robots: { index: !category, follow: true },
-    openGraph: {
-      type: "website",
-      title,
-      description: PROJECTS_DESCRIPTION,
-      url: canonical,
-      locale: "fa_IR",
-      siteName: "آنیما هوم",
-    },
-    twitter: { card: "summary_large_image", title, description: PROJECTS_DESCRIPTION },
-  };
+  const params = await searchParams;
+  const filters = parseFilters(params);
+  if (!filters || !await loadProjectList(filters.page, filters.category)) notFound();
+  return collectionMetadata("/projects", PROJECTS_TITLE, PROJECTS_DESCRIPTION, params, ["category"]);
 }
 
 async function ProjectsPage({ searchParams }: ProjectPageProps) {
   const filters = parseFilters(await searchParams);
   if (!filters) notFound();
   const { page: currentPage, category } = filters;
-  const [categoriesRes, projectsRes, totalCount] = await Promise.all([
-    getAllProjectCategories(),
-    getFilteredProjects({ categoryId: category, page: currentPage, pageSize: PAGE_SIZE }),
-    getProjectsCount(category),
+  const [result, eligibleLandings] = await Promise.all([
+    loadProjectList(currentPage, category),
+    getEligibleCategoryLandings(),
   ]);
-
-  if (!categoriesRes.success || !projectsRes.success) {
-    throw new Error("خطا در دریافت اطلاعات پروژه‌ها");
-  }
-  if (category && !categoriesRes.data.some((item) => item.id === category)) notFound();
-
-  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
-  if (currentPage > 1 && projectsRes.data.length === 0) notFound();
+  if (!result) notFound();
+  const { categories, projects, totalPages } = result;
 
   const url = absoluteProjectUrl(projectListPath(currentPage, category));
-  const items = projectsRes.data.flatMap((project, index) =>
-    project.seoSlug ? [{
-      "@type": "ListItem",
-      position: (currentPage - 1) * PAGE_SIZE + index + 1,
-      url: absoluteProjectUrl(projectPath(project.seoSlug)),
-      name: project.title,
-    }] : [],
-  );
+  const items = projects.map((project, index) => ({
+    "@type": "ListItem",
+    position: (currentPage - 1) * PAGE_SIZE + index + 1,
+    url: absoluteProjectUrl(projectPath(project.seoSlug)),
+    name: project.title,
+  }));
   const schema = [
     breadcrumbSchema([
       { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
@@ -95,7 +92,9 @@ async function ProjectsPage({ searchParams }: ProjectPageProps) {
       "@type": "CollectionPage",
       "@id": `${url}#webpage`,
       url,
-      name: PROJECTS_TITLE,
+      name: currentPage > 1 ? `${PROJECTS_TITLE} - صفحه ${currentPage.toLocaleString("fa-IR")}` : PROJECTS_TITLE,
+      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
+      publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
       description: PROJECTS_DESCRIPTION,
       inLanguage: "fa-IR",
       ...(items.length ? { mainEntity: { "@type": "ItemList", itemListElement: items } } : {}),
@@ -106,8 +105,9 @@ async function ProjectsPage({ searchParams }: ProjectPageProps) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }} />
       <ProjectContent
-        categories={categoriesRes.data}
-        projects={projectsRes.data}
+        categories={categories}
+        projects={projects}
+        eligibleLandings={eligibleLandings}
         selectedCategory={category}
         currentPage={currentPage}
         totalPages={totalPages}

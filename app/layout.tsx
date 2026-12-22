@@ -46,7 +46,7 @@ export const metadata: Metadata = {
       },
     ],
 
-    siteName: APP_NAME,
+    siteName: "آنیما هوم",
 
     locale: "fa_IR",
     type: "website",

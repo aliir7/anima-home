@@ -1,9 +1,9 @@
 import { ROOT_URL } from "@/lib/constants";
 import { getStorageUrl } from "@/lib/utils/urlUtils";
 
-export const PROJECTS_TITLE = "نمونه‌کارهای دکوراسیون داخلی";
+export const PROJECTS_TITLE = "پروژه‌های کابینت و دکوراسیون داخلی";
 export const PROJECTS_DESCRIPTION =
-  "نمونه‌کارهای اجراشده آنیماهوم در طراحی و اجرای کابینت، کمد دیواری و دکوراسیون داخلی را همراه تصاویر پروژه‌ها مشاهده کنید.";
+  "پروژه‌های اجراشده آنیما هوم در طراحی و اجرای کابینت، کمد دیواری و دکوراسیون داخلی را همراه تصاویر پروژه‌ها مشاهده کنید.";
 
 export function projectPath(slug: string) {
   return `/projects/${encodeURIComponent(slug)}`;
@@ -23,7 +23,7 @@ export function absoluteProjectUrl(path: string) {
 
 export function projectDescription(title: string, description?: string | null) {
   const text = description?.replace(/\s+/gu, " ").trim() ||
-    `تصاویر و جزئیات نمونه‌کار «${title}» از تیم طراحی و اجرای دکوراسیون داخلی آنیماهوم.`;
+    `تصاویر و جزئیات پروژه «${title}» از تیم طراحی و اجرای دکوراسیون داخلی آنیماهوم.`;
   if (text.length <= 160) return text;
   const prefix = text.slice(0, 157);
   const boundary = prefix.lastIndexOf(" ");

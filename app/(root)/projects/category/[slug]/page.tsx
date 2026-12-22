@@ -27,7 +27,7 @@ async function resolvePage({ params, searchParams }: PageProps) {
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const result = await resolvePage(props);
-  if (!result) return { title: "دسته‌بندی پیدا نشد", robots: { index: false, follow: true } };
+  if (!result) notFound();
   const { landing, query } = result;
   return collectionMetadata(categoryLandingPath(landing.slug), landing.seoTitle, landing.description, query, []);
 }
@@ -42,13 +42,17 @@ export default async function CategoryPage(props: PageProps) {
   const breadcrumbs = [
     { label: "صفحه اصلی", href: "/" },
     { label: "پروژه‌ها", href: "/projects" },
-    { label: landing.label },
+    ...(page > 1
+      ? [{ label: landing.label, href: basePath }, { label: `صفحه ${page.toLocaleString("fa-IR")}` }]
+      : [{ label: landing.label }]),
   ];
   const schema = [
     breadcrumbSchema([
       { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
       { name: "پروژه‌ها", url: absoluteProjectUrl("/projects") },
-      { name: landing.label, url },
+      ...(page > 1
+        ? [{ name: landing.label, url: absoluteProjectUrl(basePath) }, { name: `صفحه ${page.toLocaleString("fa-IR")}`, url }]
+        : [{ name: landing.label, url }]),
     ]),
     {
       "@context": "https://schema.org",
@@ -58,7 +62,10 @@ export default async function CategoryPage(props: PageProps) {
       description: landing.description,
       url,
       inLanguage: "fa-IR",
-      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
+      isPartOf: [
+        { "@id": `${absoluteProjectUrl("/")}#website` },
+        { "@id": `${absoluteProjectUrl("/projects")}#webpage` },
+      ],
       publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
       mainEntity: {
         "@type": "ItemList",

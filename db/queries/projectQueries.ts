@@ -49,22 +49,33 @@ export const getAllProjects = cache(
 );
 
 const PRIORITY_CATEGORY_ID = "8abb5243-62cf-4ca9-abe0-11efdd01f858";
+const hasSeoSlug = sql`${projects.seoSlug} ~ '[^[:space:]]'`;
+
+export const getPublishedProjectCategoryIds = cache(async () => {
+  const rows = await db.selectDistinct({ categoryId: projects.categoryId }).from(projects).where(hasSeoSlug);
+  return rows.map(({ categoryId }) => categoryId);
+});
 
 export const getFilteredProjects = cache(
   async ({
     categoryId,
     page = 1,
     pageSize = 6,
+    publishedOnly = false,
   }: {
     categoryId?: string;
     page?: number;
     pageSize?: number;
+    publishedOnly?: boolean;
   }): Promise<QueryResult<ProjectWithCategory[]>> =>
     withDbError(async () => {
       const offset = (page - 1) * pageSize;
 
       const data = await db.query.projects.findMany({
-        where: categoryId ? eq(projects.categoryId, categoryId) : undefined,
+        where: and(
+          categoryId ? eq(projects.categoryId, categoryId) : undefined,
+          publishedOnly ? hasSeoSlug : undefined,
+        ),
 
         with: {
           category: {
@@ -98,11 +109,12 @@ export const getFilteredProjects = cache(
 );
 
 export const getProjectsCount = cache(
-  async (categoryId?: string, query?: string): Promise<number> => {
+  async (categoryId?: string, query?: string, publishedOnly = false): Promise<number> => {
     try {
       const whereClause = and(
         categoryId ? eq(projects.categoryId, categoryId) : undefined,
         query ? ilike(projects.title, `%${query}%`) : undefined,
+        publishedOnly ? hasSeoSlug : undefined,
       );
 
       const result = await db
@@ -115,6 +127,7 @@ export const getProjectsCount = cache(
       return Number(result[0]?.count ?? 0);
     } catch (error) {
       console.error(error);
+      if (publishedOnly) throw error;
       return 0;
     }
   },

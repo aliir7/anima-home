@@ -62,7 +62,7 @@ function ClientWrapper({
             eyebrowHref={landing && item.seoSlug?.trim() ? categoryLandingPath(landing.slug) : undefined}
             imageUrl={item.images?.[0] || "/images/placeholder.svg"}
             priority={index < 2}
-            href={`${basePath}/${item.seoSlug}`}
+            href={`${basePath}/${encodeURIComponent(item.seoSlug)}`}
           />
           );
         })}

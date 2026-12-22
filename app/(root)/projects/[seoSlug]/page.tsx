@@ -79,6 +79,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
     breadcrumbSchema([
       { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
       { name: "پروژه‌ها", url: absoluteProjectUrl("/projects") },
+      ...(categoryLanding && categoryHref ? [{ name: categoryLanding.label, url: absoluteProjectUrl(categoryHref) }] : []),
       { name: project.title, url: canonical },
     ]),
     {
@@ -89,6 +90,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
       name: project.title,
       description,
       inLanguage: "fa-IR",
+      publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
       isPartOf: [
         { "@id": `${absoluteProjectUrl("/")}#website` },
         ...(categoryHref ? [{ "@id": `${absoluteProjectUrl(categoryHref)}#webpage` }] : []),
@@ -112,6 +114,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
         items={[
           { label: "صفحه اصلی", href: "/" },
           { label: "پروژه‌ها", href: publicRoutes.projects.href },
+          ...(categoryLanding && categoryHref ? [{ label: categoryLanding.label, href: categoryHref }] : []),
           { label: project.title },
         ]}
       />
