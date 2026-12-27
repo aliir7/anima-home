@@ -45,7 +45,10 @@ function jsonLd(html) {
 async function checkPage(path) {
   const { response, body } = await request(path);
   assert.equal(response.status, 200, path + " must be accessible without cookies");
-  assert.equal(canonical(body), new URL(path, origin).href, path + " canonical");
+  // URL normalizes the empty path at the origin to "/", but preserves non-root trailing slashes.
+  const href = canonical(body);
+  assert.ok(href && URL.canParse(href), path + " canonical must be an absolute URL");
+  assert.equal(new URL(href).href, new URL(path, origin).href, path + " canonical");
   assert.equal(noindex(body, response), false, path + " is indexable");
   assert.match(body, /<html\b[^>]*\blang=["']fa(?:-IR)?["']/i, path + " language");
   const nodes = jsonLd(body);
