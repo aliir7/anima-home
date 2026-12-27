@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Smartphone } from "lucide-react";
+import { Pencil } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -174,11 +174,23 @@ export default function AuthPhoneForm({ mode, callbackUrl, active, onBusyChange 
         </>
       ) : (
         <>
-          <div className="space-y-3 text-center">
-            <span className="bg-secondary text-secondary-foreground mx-auto flex size-12 items-center justify-center rounded-full"><Smartphone aria-hidden="true" className="size-6" /></span>
-            <h2 className="text-foreground text-lg font-semibold">کد تأیید را وارد کنید</h2>
-            <p className="text-muted-foreground text-sm leading-7">کد شش‌رقمی ارسال‌شده به <bdi dir="ltr" className="text-foreground font-medium">{mobile}</bdi> را وارد کنید.</p>
-            <Button type="button" variant="ghost" disabled={Boolean(pending)} onClick={edit} className="text-primary min-h-11 rounded-full"><ArrowRight aria-hidden="true" /> ویرایش شماره موبایل</Button>
+          <div className="space-y-1 text-center">
+            <h2 className="text-foreground text-lg leading-8 font-semibold">کد تأیید را وارد کنید</h2>
+            <p className="text-muted-foreground text-sm leading-7">کد شش‌رقمی به شماره زیر پیامک شد.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-2">
+              <bdi dir="ltr" className="text-foreground font-semibold tabular-nums">{mobile}</bdi>
+              <Button
+                type="button"
+                variant="ghost"
+                disabled={Boolean(pending)}
+                onClick={edit}
+                aria-label="ویرایش شماره موبایل"
+                className="text-primary min-h-11 rounded-full px-3 text-xs"
+              >
+                <Pencil aria-hidden="true" className="size-3.5" />
+                ویرایش
+              </Button>
+            </div>
           </div>
           <div className="space-y-3">
             <Label htmlFor={`${id}-code`} className="block text-center">کد تأیید</Label>
@@ -199,8 +211,24 @@ export default function AuthPhoneForm({ mode, callbackUrl, active, onBusyChange 
                 onChange={changeCode}
                 containerClassName="w-full max-w-[328px] justify-center"
               >
-                <InputOTPGroup className="grid w-full grid-cols-6 gap-1.5 md:gap-2">
-                  {Array.from({ length: 6 }, (_, index) => <InputOTPSlot key={index} index={index} aria-hidden="true" className="bg-card h-12 w-full min-w-0 rounded-xl border text-lg font-semibold tabular-nums shadow-none" />)}
+                <InputOTPGroup className="grid w-full grid-cols-6 gap-1.5 sm:gap-2">
+                  {Array.from({ length: 6 }, (_, index) => (
+                    <InputOTPSlot
+                      key={index}
+                      index={index}
+                      aria-hidden="true"
+                      className={[
+                        "h-14 w-full min-w-0 rounded-xl border text-xl font-semibold tabular-nums shadow-none transition-colors duration-150 motion-reduce:transition-none first:rounded-l-xl last:rounded-r-xl",
+                        code[index]
+                          ? "bg-secondary text-secondary-foreground dark:bg-secondary"
+                          : "bg-card text-foreground dark:bg-card",
+                        "data-[active=true]:bg-accent data-[active=true]:ring-2 dark:data-[active=true]:bg-accent",
+                        error
+                          ? "border-destructive data-[active=true]:border-destructive data-[active=true]:ring-destructive/30"
+                          : "border-input data-[active=true]:border-ring data-[active=true]:ring-ring/40",
+                      ].join(" ")}
+                    />
+                  ))}
                 </InputOTPGroup>
               </InputOTP>
             </div>

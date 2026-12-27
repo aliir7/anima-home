@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Timer } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -19,16 +19,11 @@ export default function OtpTimer({
 }: Props) {
   if (timer > 0) {
     return (
-      <div className="flex justify-center">
-        <div className="bg-muted text-muted-foreground inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm">
-          <Timer className="h-4 w-4" />
-
-          <span>ارسال مجدد تا</span>
-
-          <span className="text-primary font-semibold tabular-nums">
-            {formatTime(timer)}
-          </span>
-        </div>
+      <div className="text-muted-foreground flex min-h-11 flex-wrap items-center justify-center gap-x-2 text-sm">
+        <span>تا ارسال مجدد کد</span>
+        <bdi dir="ltr" className="text-primary min-w-[4ch] text-center font-semibold tabular-nums">
+          {formatTime(timer)}
+        </bdi>
       </div>
     );
   }
@@ -41,9 +36,9 @@ export default function OtpTimer({
         size="sm"
         disabled={isPending}
         onClick={onResend}
-        className="text-primary hover:text-primary gap-2 rounded-full"
+        className="text-primary hover:text-primary min-h-11 gap-2 rounded-full"
       >
-        <RotateCcw className="h-4 w-4" />
+        <RotateCcw aria-hidden="true" className="size-4" />
         ارسال مجدد کد
       </Button>
     </div>

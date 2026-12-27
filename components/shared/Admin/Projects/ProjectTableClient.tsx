@@ -17,17 +17,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Pencil, Trash2, MoreVertical, Plus } from "lucide-react";
-import DeleteProjectModal from "./DeleteModal";
-import ProjectFormModal from "./ProjectFormModal";
-import { Category, ProjectWithCategory } from "@/types";
-import { normalizeProjectForForm } from "@/lib/utils/normalize";
+import { ProjectWithCategory } from "@/types";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import PaginationControls from "../../Pagination/PaginationControls";
 import DeleteModal from "./DeleteModal";
-// import Image from "next/image";
 
 type ProjectTableClientProps = {
-  categories: Category[];
   projects: ProjectWithCategory[];
   currentPage: number;
   totalPages: number;
@@ -35,16 +31,11 @@ type ProjectTableClientProps = {
 };
 
 function ProjectTableClient({
-  categories,
   projects,
   currentPage,
   totalPages,
   basePath,
 }: ProjectTableClientProps) {
-  const [showCreateProject, setShowCreateProject] = useState(false);
-  const [editProject, setEditProject] = useState<ProjectWithCategory | null>(
-    null,
-  );
   const [deleteProjectId, setDeleteProjectId] = useState<string | null>(null);
 
   const [page, setPage] = useState(currentPage);
@@ -62,9 +53,11 @@ function ProjectTableClient({
       <div className="mb-4 flex flex-wrap items-center justify-start gap-3">
         <Button
           className="min-h-11 cursor-pointer rounded-full px-5"
-          onClick={() => setShowCreateProject(true)}
+          asChild
         >
-          <Plus className="ml-2 h-4 w-4" /> ایجاد پروژه جدید
+          <Link href="/admin/projects/new">
+            <Plus aria-hidden="true" className="size-4" /> ایجاد پروژه جدید
+          </Link>
         </Button>
       </div>
 
@@ -104,10 +97,12 @@ function ProjectTableClient({
                       </DropdownMenuTrigger>
                       <DropdownMenuContent side="left" align="end">
                         <DropdownMenuItem
+                          asChild
                           className="flex justify-end gap-2"
-                          onClick={() => setEditProject(project)}
                         >
-                          ویرایش <Pencil className="h-4 w-4" />
+                          <Link href={`/admin/projects/${project.id}`}>
+                            ویرایش <Pencil aria-hidden="true" className="size-4" />
+                          </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           className="flex justify-end gap-2"
@@ -131,23 +126,6 @@ function ProjectTableClient({
         </Table>
       </div>
 
-      {/* Create Modal */}
-      <ProjectFormModal
-        type="create"
-        isOpen={showCreateProject}
-        onClose={() => setShowCreateProject(false)}
-        categories={categories}
-      />
-      {/* Edit Modal */}
-      <ProjectFormModal
-        type="edit"
-        isOpen={!!editProject}
-        initialData={
-          editProject ? normalizeProjectForForm(editProject) : undefined
-        }
-        onClose={() => setEditProject(null)}
-        categories={categories}
-      />
       {/* Delete Modal */}
       <DeleteModal
         id={deleteProjectId}

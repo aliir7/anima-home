@@ -15,6 +15,8 @@ import { adminRoutes } from "@/lib/constants";
 // برچسب صفحات فرزند (جزئیات/ساخت) که خودشان در adminRoutes نیستند —
 // چون آن آرایه فقط بخش‌های اصلی ساید‌بار را توصیف می‌کند
 function getChildPageLabel(pathname: string): string | null {
+  if (pathname === "/admin/projects/new") return "افزودن پروژه جدید";
+  if (/^\/admin\/projects\/[^/]+$/.test(pathname)) return "ویرایش پروژه";
   if (pathname === "/admin/products/new") return "افزودن محصول جدید";
   if (/^\/admin\/products\/[^/]+$/.test(pathname)) return "ویرایش محصول";
   if (/^\/admin\/orders\/order\/[^/]+$/.test(pathname)) return "جزئیات سفارش";
