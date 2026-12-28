@@ -42,6 +42,37 @@ function jsonLd(html) {
     });
 }
 
+function withoutScripts(html) {
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+}
+
+function checkBrandTitles(html, path) {
+  const markup = withoutScripts(html);
+  const title = markup.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+  const tags = [...markup.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => tag);
+  for (const [label, value] of [
+    ["title", title],
+    ["og:title", attribute(tags.find((tag) => attribute(tag, "property") === "og:title") ?? "", "content")],
+    ["twitter:title", attribute(tags.find((tag) => attribute(tag, "name") === "twitter:title") ?? "", "content")],
+  ]) {
+    assert.ok(value, path + " " + label + " is present");
+    const parts = value.trim().split(/\s*\|\s*/u);
+    assert.equal(parts.at(-1), "آنیما هوم", path + " " + label + " ends with the brand");
+    assert.equal(parts.filter((part) => part === "آنیما هوم").length, 1, path + " " + label + " brand appears once");
+  }
+}
+
+function checkHeadingOrder(html, path) {
+  const markup = withoutScripts(html);
+  const levels = [...markup.matchAll(/<h([1-6])\b[^>]*>/gi)].map(([, level]) => Number(level));
+  assert.equal(levels[0], 1, path + " starts with H1");
+  assert.equal(levels.filter((level) => level === 1).length, 1, path + " has one H1");
+  assert.ok(levels.includes(2), path + " has H2 headings");
+  for (let i = 1; i < levels.length; i++) {
+    assert.ok(levels[i] <= levels[i - 1] + 1, path + " heading levels do not skip");
+  }
+}
+
 async function checkPage(path) {
   const { response, body } = await request(path);
   assert.equal(response.status, 200, path + " must be accessible without cookies");
@@ -50,6 +81,8 @@ async function checkPage(path) {
   assert.ok(href && URL.canParse(href), path + " canonical must be an absolute URL");
   assert.equal(new URL(href).href, new URL(path, origin).href, path + " canonical");
   assert.equal(noindex(body, response), false, path + " is indexable");
+  checkBrandTitles(body, path);
+  if (path === "/faq" || path === "/shop") checkHeadingOrder(body, path);
   assert.match(body, /<html\b[^>]*\blang=["']fa(?:-IR)?["']/i, path + " language");
   const nodes = jsonLd(body);
   assert.ok(nodes.some((n) => n["@id"] === organizationId), path + " organization schema");
@@ -97,7 +130,7 @@ await checkPage("/contact");
 const faq = await checkPage("/faq");
 const questions = faq.nodes.find((node) => node["@type"] === "FAQPage")?.mainEntity ?? [];
 assert.ok(questions.length, "FAQ structured data");
-const renderedFaq = faq.body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+const renderedFaq = withoutScripts(faq.body);
 for (const question of questions) {
   assert.ok(renderedFaq.includes(question.name), "FAQ question present in rendered HTML");
   assert.ok(renderedFaq.includes(question.acceptedAnswer.text), "FAQ answer present in rendered HTML");

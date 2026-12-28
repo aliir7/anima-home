@@ -30,10 +30,8 @@ export const metadata: Metadata = {
   applicationName: APP_NAME,
   metadataBase: new URL(ROOT_URL),
   openGraph: {
-    title: {
-      template: `%s | آنیما هوم`,
-      default: APP_NAME,
-    },
+    // Public pages already supply branded Open Graph titles. Do not append the brand twice.
+    title: APP_NAME,
 
     description: `${APP_DESCRIPTION}`,
     images: [
