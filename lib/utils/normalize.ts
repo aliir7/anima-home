@@ -11,6 +11,8 @@ export function normalizeProjectForForm(
   return {
     id: project.id,
     title: project.title,
+    metaTitle: project.metaTitle ?? "",
+    metaDescription: project.metaDescription ?? "",
     seoSlug: project.seoSlug ?? "",
     description: project.description ?? "",
     images: Array.isArray(project.images) ? project.images : [],

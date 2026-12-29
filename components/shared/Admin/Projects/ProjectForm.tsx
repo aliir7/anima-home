@@ -9,8 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { createProject, updateProject } from "@/lib/actions/project.actions";
 import {
   absoluteProjectUrl,
-  brandedSeoTitle,
-  projectDescription,
+  projectMetadataText,
   projectPath,
 } from "@/lib/utils/projectSeo";
 import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
@@ -61,6 +60,8 @@ export default function ProjectForm({
     defaultValues: {
       title: initialData?.title ?? "",
       description: initialData?.description ?? "",
+      metaTitle: initialData?.metaTitle ?? "",
+      metaDescription: initialData?.metaDescription ?? "",
       seoSlug: initialData?.seoSlug ?? "",
       categoryId: initialData?.categoryId ?? "",
       images: initialData?.images ?? [],
@@ -73,11 +74,14 @@ export default function ProjectForm({
   const title = useWatch({ control, name: "title" });
   const description = useWatch({ control, name: "description" });
   const seoSlug = useWatch({ control, name: "seoSlug" });
-  const previewTitle = brandedSeoTitle(title?.trim() || "عنوان پروژه");
-  const previewDescription = projectDescription(
-    title?.trim() || "عنوان پروژه",
+  const metaTitle = useWatch({ control, name: "metaTitle" });
+  const metaDescription = useWatch({ control, name: "metaDescription" });
+  const { title: previewTitle, description: previewDescription } = projectMetadataText({
+    title: title?.trim() || "عنوان پروژه",
     description,
-  );
+    metaTitle,
+    metaDescription,
+  });
   const previewUrl = absoluteProjectUrl(projectPath(seoSlug?.trim() || "slug"));
   const pendingFiles = imagePending || videoPending;
 
@@ -237,6 +241,22 @@ export default function ProjectForm({
                 </p>
               )}
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="metaTitle">عنوان سئو (اختیاری)</Label>
+              <Input id="metaTitle" {...register("metaTitle")} dir="auto"
+                placeholder="پیش‌فرض از عنوان پروژه" aria-describedby="meta-title-hint" />
+              <p id="meta-title-hint" className="text-muted-foreground text-xs leading-6">
+                طول پیشنهادی با نام برند ۵۰ تا ۶۰ کاراکتر است. نام آنیما هوم خودکار اضافه می‌شود.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="metaDescription">توضیحات سئو (اختیاری)</Label>
+              <Textarea id="metaDescription" {...register("metaDescription")} dir="auto"
+                placeholder="پیش‌فرض از توضیحات پروژه" aria-describedby="meta-description-hint" />
+              <p id="meta-description-hint" className="text-muted-foreground text-xs leading-6">
+                طول پیشنهادی ۱۲۰ تا ۱۶۰ کاراکتر است.
+              </p>
+            </div>
             <div className="bg-card border-border space-y-2 rounded-xl border p-4">
               <p className="text-muted-foreground text-xs font-medium">
                 پیش‌نمایش تقریبی در نتایج گوگل
@@ -259,7 +279,7 @@ export default function ProjectForm({
               </p>
             </div>
             <p className="text-muted-foreground text-xs leading-6">
-              عنوان و توضیحات سئو از اطلاعات پروژه ساخته می‌شوند. نمایش واقعی در
+              اگر فیلدی خالی باشد، مقدار آن از اطلاعات پروژه ساخته می‌شود. نمایش واقعی در
               گوگل ممکن است متفاوت باشد.
             </p>
           </section>

@@ -64,3 +64,15 @@ export function brandedSeoTitle(title: string) {
   const parts = title.split(/\s*\|\s*/u).map((part) => part.trim()).filter((part) => part && !brand.test(part));
   return [...parts, "آنیما هوم"].join(" | ");
 }
+
+export function projectMetadataText(project: {
+  title: string;
+  description?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+}) {
+  return {
+    title: brandedSeoTitle(project.metaTitle?.trim() || project.title),
+    description: project.metaDescription?.trim() || projectDescription(project.title, project.description),
+  };
+}

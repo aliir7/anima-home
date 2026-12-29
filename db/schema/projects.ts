@@ -7,6 +7,8 @@ export const projects = pgTable("projects", {
   id: uuid("id").defaultRandom().primaryKey(),
   title: text("title").notNull(),
   description: text("description"),
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
   slug: text("slug").notNull().unique(),
   seoSlug: text("seo_slug").notNull().unique().default(""),
   images: jsonb("images").notNull().default([]), // Array of image URLs

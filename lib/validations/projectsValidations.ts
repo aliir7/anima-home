@@ -16,8 +16,14 @@ const baseSelectProjectSchema = createSelectSchema(projects).extend({
 });
 export const selectProjectSchema = baseSelectProjectSchema;
 
+const optionalMetadata = z.string().trim().nullish().transform(
+  (value) => value === undefined ? undefined : value || null,
+);
+
 // INSERT (ایجاد)
 const baseInsertProjectSchema = createInsertSchema(projects, {
+  metaTitle: optionalMetadata,
+  metaDescription: optionalMetadata,
   title: z.string().min(3, "عنوان باید حداقل ۳ حرف باشد."),
   description: z.string().min(10, "توضیحات کافی نیست.").or(z.literal("")).optional(),
   seoSlug: z

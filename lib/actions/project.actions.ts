@@ -13,10 +13,9 @@ import { db } from "@/db";
 import { projects } from "@/db/schema";
 import { and, eq } from "drizzle-orm";
 
-import { revalidatePath } from "next/cache";
 import { generateUniqueSlug } from "../utils/generateSlug";
 import { requireAdmin } from "../auth/authGuard";
-import { changeTrashState } from "../services/catalogTrash";
+import { changeTrashState, revalidateCatalog } from "../services/catalogTrash";
 
 // action for create project
 export async function createProject(
@@ -80,7 +79,7 @@ export async function createProject(
       })
       .returning();
 
-    revalidatePath("/admin/projects");
+    revalidateCatalog("project");
     return { success: true, data: newProject };
   } catch (error) {
     console.log(error);
@@ -166,7 +165,7 @@ export async function updateProject(
       .returning({ id: projects.id });
     if (!updated) throw new Error("پروژه در دسترس نیست");
 
-    revalidatePath("/admin/projects");
+    revalidateCatalog("project");
     return { success: true, data: "پروژه با موفقیت ویرایش شد" };
   } catch (error) {
     console.log(error);

@@ -12,7 +12,7 @@ import { getProjectBySlug } from "@/db/queries/projectQueries";
 import { categoryLandingById, categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 import {
   absoluteProjectUrl,
-  brandedSeoTitle,
+  projectMetadataText,
   breadcrumbSchema,
   projectDescription,
   projectImageUrl,
@@ -36,17 +36,17 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
   if (!canonicalSlug?.trim()) notFound();
   if (canonicalSlug !== seoSlug) permanentRedirect(projectPath(canonicalSlug));
   const canonical = absoluteProjectUrl(projectPath(canonicalSlug));
-  const description = projectDescription(project.title, project.description);
+  const { title, description } = projectMetadataText(project);
   const firstImage = project.images.map(projectImageUrl).find(Boolean);
 
   return {
-    title: { absolute: brandedSeoTitle(project.title) },
+    title: { absolute: title },
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
-      title: brandedSeoTitle(project.title),
+      title,
       description,
       url: canonical,
       locale: "fa_IR",
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
     },
     twitter: {
       card: "summary_large_image",
-      title: brandedSeoTitle(project.title),
+      title,
       description,
       ...(firstImage ? { images: [firstImage] } : {}),
     },

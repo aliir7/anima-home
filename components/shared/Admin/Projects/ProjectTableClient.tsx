@@ -77,7 +77,13 @@ function ProjectTableClient({
             {projects.length > 0 ? (
               projects.map((project) => (
                 <TableRow key={project.id}>
-                  <TableCell className="text-right">{project.title}</TableCell>
+                  <TableCell className="text-right">
+                    {project.title}
+                    <p className="text-muted-foreground mt-1 text-xs">
+                      عنوان سئو {project.metaTitle?.trim() ? "سفارشی" : "خودکار"}
+                      {" · "}توضیحات سئو {project.metaDescription?.trim() ? "سفارشی" : "خودکار"}
+                    </p>
+                  </TableCell>
                   <TableCell className="text-right">
                     {project.category?.parentName ?? "—"}
                   </TableCell>
