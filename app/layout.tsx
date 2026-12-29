@@ -5,7 +5,6 @@ import { APP_DESCRIPTION, APP_NAME, ROOT_URL } from "@/lib/constants";
 import openGraphImg from "@/public/opengraph-image.png";
 
 import { ThemeProvider } from "next-themes";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/Toaster";
 
 const dastkhat = localFont({
@@ -71,13 +70,11 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="font-sans font-normal scroll-smooth">
-        <TooltipProvider>
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-            {children}
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          {children}
 
-            <Toaster />
-          </ThemeProvider>
-        </TooltipProvider>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -31,7 +31,7 @@ export default async function Footer() {
           <div className="col-span-2 min-w-0 text-center md:col-span-1 md:text-start">
             <Link
               href={publicRoutes.home.href}
-              aria-label="آنیماهوم، صفحه اصلی"
+              aria-label="آنیماهوم ANIMA HOME، صفحه اصلی"
               className="inline-flex items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-hero-gold"
             >
               <BrandMark className="text-hero-logo h-12 w-11 shrink-0" />
@@ -117,7 +117,7 @@ export default async function Footer() {
               href="https://www.alirezaeii.ir/"
               target="_blank"
               rel="noopener noreferrer"
-              className={linkClass}
+              className={`${linkClass} underline underline-offset-4`}
             >
               علی رضایی
             </a>

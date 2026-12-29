@@ -361,18 +361,19 @@ export async function removeItemFromCart(
  * Merge سبد مهمان هنگام Login انجام می‌شود،
  * بنابراین این تابع فقط مسئول خواندن سبد خرید است.
  */
-export async function getMyCart(session?: Session | null) {
+async function getCartLookup(session?: Session | null) {
+  if (session?.user?.id) return eq(carts.userId, session.user.id);
+
   const sessionCartId = await getSessionCartId();
+  if (!sessionCartId) return undefined;
+  return and(eq(carts.sessionCartId, sessionCartId), isNull(carts.userId));
+}
 
-  if (!session?.user?.id && !sessionCartId) {
-    return undefined;
-  }
+export async function getMyCart(session?: Session | null) {
+  const where = await getCartLookup(session);
+  if (!where) return undefined;
 
-  return db.query.carts.findFirst({
-    where: session?.user?.id
-      ? eq(carts.userId, session.user.id)
-      : and(eq(carts.sessionCartId, sessionCartId!), isNull(carts.userId)),
-  });
+  return db.query.carts.findFirst({ where });
 }
 
 /**
@@ -384,7 +385,13 @@ export async function getMyCart(session?: Session | null) {
  * - Badge
  */
 export async function getCartItemsCount(session?: Session | null) {
-  const cart = await getMyCart(session);
+  const where = await getCartLookup(session);
+  if (!where) return 0;
 
+  // The header badge only needs the stored line items, never the whole cart.
+  const cart = await db.query.carts.findFirst({
+    where,
+    columns: { items: true },
+  });
   return Array.isArray(cart?.items) ? (cart.items as CartItem[]).length : 0;
 }

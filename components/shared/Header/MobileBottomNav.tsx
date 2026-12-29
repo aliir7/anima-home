@@ -41,6 +41,7 @@ export default function MobileBottomNav({ accountHref }: MobileBottomNavProps) {
             <li key={href} className="min-w-0">
               <Link
                 href={href}
+                prefetch={href === accountHref ? false : undefined}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "focus-visible:outline-ring flex min-h-11 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[11px] leading-4 font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-2 motion-safe:transition-colors",
