@@ -125,6 +125,15 @@ export async function updateProject(
       };
     }
 
+    // A partial edit may send only the cover or only the gallery.
+    const images = validated.data.images ?? existing.images;
+    const requestedCover = validated.data.coverImage;
+    if (requestedCover && (!Array.isArray(images) || !images.includes(requestedCover))) {
+      return { success: false, error: { type: "custom", message: "تصویر کاور در گالری پروژه نیست." } };
+    }
+    const removedCover = validated.data.images && existing.coverImage &&
+      !validated.data.images.includes(existing.coverImage);
+
     // اگر seoSlug تغییر کرده بود چک کنیم یکتا باشه
     if (seoSlug && seoSlug !== existing.seoSlug) {
       const [seoExists] = await db
@@ -158,6 +167,7 @@ export async function updateProject(
       .update(projects)
       .set({
         ...validated.data,
+        coverImage: requestedCover === undefined && removedCover ? null : requestedCover,
         slug: newSlug,
         seoSlug: seoSlug,
       })

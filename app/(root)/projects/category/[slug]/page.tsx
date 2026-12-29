@@ -6,7 +6,7 @@ import ItemCard from "@/components/shared/Items/ItemCard";
 import PaginationControls from "@/components/shared/Pagination/PaginationControls";
 import { PAGE_SIZE } from "@/lib/constants";
 import { collectionMetadata, parseCollectionPage } from "@/lib/utils/collectionSeo";
-import { absoluteProjectUrl, breadcrumbSchema, projectPath, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
+import { absoluteProjectUrl, breadcrumbSchema, projectCover, projectPath, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 import { categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 import { getCategoryLandingPage } from "@/lib/seo/projectCategoryData";
 
@@ -98,7 +98,7 @@ export default async function CategoryPage(props: PageProps) {
             showDescription
             buttonText="مشاهده پروژه"
             eyebrow={landing.label}
-            imageUrl={item.images?.[0] || "/images/placeholder.svg"}
+            imageUrl={projectCover(item) || "/images/placeholder.svg"}
             priority={index < 2}
             href={projectPath(item.seoSlug)}
           />

@@ -16,6 +16,7 @@ import {
   breadcrumbSchema,
   projectDescription,
   projectImageUrl,
+  projectPreviewImages,
   projectPath,
   serializeProjectJsonLd,
 } from "@/lib/utils/projectSeo";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: ProjectDetailsPageProps): Pro
   if (canonicalSlug !== seoSlug) permanentRedirect(projectPath(canonicalSlug));
   const canonical = absoluteProjectUrl(projectPath(canonicalSlug));
   const { title, description } = projectMetadataText(project);
-  const firstImage = project.images.map(projectImageUrl).find(Boolean);
+  const firstImage = projectPreviewImages(project).map(projectImageUrl).find(Boolean);
 
   return {
     title: { absolute: title },
@@ -77,7 +78,7 @@ async function ProjectDetailsPage({ params }: ProjectDetailsPageProps) {
   const hasImages = project.images.length > 0;
   const hasVideos = projectVideos.length > 0;
   const canonical = absoluteProjectUrl(projectPath(canonicalSlug));
-  const images = project.images.map(projectImageUrl).filter((url): url is string => Boolean(url));
+  const images = projectPreviewImages(project).map(projectImageUrl).filter((url): url is string => Boolean(url));
   const description = project.description?.trim() || projectDescription(project.title);
   const schema = [
     breadcrumbSchema([

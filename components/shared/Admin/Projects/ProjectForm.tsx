@@ -10,6 +10,7 @@ import { createProject, updateProject } from "@/lib/actions/project.actions";
 import {
   absoluteProjectUrl,
   projectMetadataText,
+  projectCover,
   projectPath,
 } from "@/lib/utils/projectSeo";
 import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
@@ -64,12 +65,17 @@ export default function ProjectForm({
       metaDescription: initialData?.metaDescription ?? "",
       seoSlug: initialData?.seoSlug ?? "",
       categoryId: initialData?.categoryId ?? "",
+      coverImage: initialData?.coverImage ?? null,
       images: initialData?.images ?? [],
       videos: initialData?.videos ?? [],
     },
   });
 
   const images = useWatch({ control, name: "images" }) ?? [];
+  const coverImage = useWatch({ control, name: "coverImage" });
+  const selectedCover = projectCover({ images, coverImage });
+  const chooseCover = (value: string | null) =>
+    setValue("coverImage", value, { shouldValidate: true, shouldDirty: true });
   const videos = useWatch({ control, name: "videos" }) ?? [];
   const title = useWatch({ control, name: "title" });
   const description = useWatch({ control, name: "description" });
@@ -99,10 +105,9 @@ export default function ProjectForm({
   };
 
   const removeMedia = (field: "images" | "videos", index: number) => {
-    setMedia(
-      field,
-      (getValues(field) ?? []).filter((_, i) => i !== index),
-    );
+    const remaining = (getValues(field) ?? []).filter((_, i) => i !== index);
+    if (field === "images" && coverImage && !remaining.includes(coverImage)) chooseCover(null);
+    setMedia(field, remaining);
   };
 
   const onSubmit = async (values: RHFProjectFormValues) => {
@@ -312,6 +317,15 @@ export default function ProjectForm({
               </p>
             )}
 
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <p>کاور کارت و اشتراک‌گذاری به‌صورت پیش‌فرض اولین تصویر است.</p>
+              {coverImage && (
+                <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => chooseCover(null)}>
+                  بازگشت به کاور خودکار
+                </Button>
+              )}
+            </div>
+            {errors.coverImage && <p role="alert" className="text-destructive text-sm">{errors.coverImage.message}</p>}
             {images.length > 0 ? (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {images.map((url, index) => (
@@ -336,9 +350,17 @@ export default function ProjectForm({
                       />
                     </a>
                     <div className="flex min-w-0 items-center justify-between gap-1 px-2">
-                      <span className="text-muted-foreground truncate text-xs">
-                        {index === 0 ? "تصویر اصلی" : `تصویر ${index + 1}`}
-                      </span>
+                      <Button
+                        type="button"
+                        variant={selectedCover === url ? "secondary" : "ghost"}
+                        className="min-h-11 min-w-0 px-1 text-xs"
+                        aria-pressed={selectedCover === url}
+                        aria-label={`انتخاب تصویر ${index + 1} به عنوان کاور`}
+                        disabled={isSubmitting}
+                        onClick={() => chooseCover(url)}
+                      >
+                        {selectedCover === url ? (coverImage ? "کاور منتخب" : "کاور خودکار") : "انتخاب کاور"}
+                      </Button>
                       <Button
                         type="button"
                         variant="ghost"

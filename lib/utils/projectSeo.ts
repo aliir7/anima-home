@@ -76,3 +76,16 @@ export function projectMetadataText(project: {
     description: project.metaDescription?.trim() || projectDescription(project.title, project.description),
   };
 }
+
+type Gallery = { images: string[]; coverImage?: string | null };
+
+export function projectCover({ images, coverImage }: Gallery) {
+  return coverImage && images.includes(coverImage) ? coverImage : images[0];
+}
+
+// Only sharing previews and structured data use this order. The gallery stays intact.
+export function projectPreviewImages(project: Gallery) {
+  const cover = projectCover(project);
+  if (!cover || project.images[0] === cover) return project.images;
+  return [cover, ...project.images.filter((image) => image !== cover)];
+}

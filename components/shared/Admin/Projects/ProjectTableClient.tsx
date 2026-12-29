@@ -82,6 +82,7 @@ function ProjectTableClient({
                     <p className="text-muted-foreground mt-1 text-xs">
                       عنوان سئو {project.metaTitle?.trim() ? "سفارشی" : "خودکار"}
                       {" · "}توضیحات سئو {project.metaDescription?.trim() ? "سفارشی" : "خودکار"}
+                      {" · "}کاور {project.coverImage ? "انتخابی" : "خودکار"}
                     </p>
                   </TableCell>
                   <TableCell className="text-right">

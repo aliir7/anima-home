@@ -22,6 +22,7 @@ const optionalMetadata = z.string().trim().nullish().transform(
 
 // INSERT (ایجاد)
 const baseInsertProjectSchema = createInsertSchema(projects, {
+  coverImage: optionalMetadata,
   metaTitle: optionalMetadata,
   metaDescription: optionalMetadata,
   title: z.string().min(3, "عنوان باید حداقل ۳ حرف باشد."),
@@ -51,13 +52,17 @@ const baseInsertProjectSchema = createInsertSchema(projects, {
     .optional(),
   categoryId: isUUID("دسته‌بندی معتبر نیست."),
 });
+const validCover = ({ images, coverImage }: { images?: string[]; coverImage?: string | null }) =>
+  !coverImage || !images || images.includes(coverImage);
+const coverIssue = { path: ["coverImage"], message: "کاور را از تصاویر همین پروژه انتخاب کنید." };
+
 export const insertProjectSchema = baseInsertProjectSchema.omit({
   deletedAt: true, deletionStatus: true,
   slug: true,
   createdAt: true,
-});
+}).refine(validCover, coverIssue);
 
 // UPDATE (ویرایش) — همه فیلدها اختیاری و **بدون id**
 export const updateProjectSchema = baseInsertProjectSchema
   .omit({ id: true, deletedAt: true, deletionStatus: true, slug: true, createdAt: true })
-  .partial();
+  .partial().refine(validCover, coverIssue);

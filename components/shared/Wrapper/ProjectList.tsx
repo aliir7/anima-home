@@ -1,3 +1,4 @@
+import { projectCover } from "@/lib/utils/projectSeo";
 import { Category, ProjectWithCategory } from "@/types";
 import ItemCard from "../Items/ItemCard";
 import EmptyState from "../Page/EmptyState";
@@ -43,7 +44,7 @@ function ProjectList({
             buttonText="مشاهده پروژه"
             eyebrow={item.category?.name || "نمونه‌کار"}
             eyebrowHref={landing ? categoryLandingPath(landing.slug) : undefined}
-            imageUrl={item.images?.[0] || "/images/placeholder.svg"}
+            imageUrl={projectCover(item) || "/images/placeholder.svg"}
             priority={index < 2}
             href={`${basePath}/${encodeURIComponent(item.seoSlug)}`}
           />

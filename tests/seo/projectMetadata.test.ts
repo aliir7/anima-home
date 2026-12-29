@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { projectMetadataText, projectDescription } from "../../lib/utils/projectSeo";
+import { projectCover, projectPreviewImages, projectMetadataText, projectDescription } from "../../lib/utils/projectSeo";
 import { insertProjectSchema, updateProjectSchema } from "../../lib/validations/projectsValidations";
 
 const project = {
@@ -29,4 +29,18 @@ test("clearing an override writes null, omitted updates preserve it, lifecycle f
   assert.ok(!("deletionStatus" in data || "deletedAt" in data));
   assert.deepEqual(updateProjectSchema.parse({ metaDescription: " ", id: project.categoryId }),
     { metaDescription: null });
+});
+
+test("covers belong to the same gallery and never reorder the gallery", () => {
+  const [a, b] = project.images;
+  assert.equal(projectCover({ ...project, coverImage: null }), a);
+  assert.equal(projectCover({ ...project, coverImage: "missing" }), a);
+  assert.equal(projectCover({ images: [] }), undefined);
+  const selected = insertProjectSchema.parse({ ...project, coverImage: b });
+  assert.equal(projectCover(selected), b);
+  assert.deepEqual(projectPreviewImages(selected), [b, a]);
+  assert.deepEqual(selected.images, [a, b]);
+  assert.equal(insertProjectSchema.safeParse({ ...project, coverImage: "missing" }).success, false);
+  assert.equal(updateProjectSchema.safeParse({ images: [a], coverImage: b }).success, false);
+  assert.deepEqual(updateProjectSchema.parse({ coverImage: "" }), { coverImage: null });
 });
