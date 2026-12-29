@@ -1,5 +1,3 @@
-"use client";
-
 import { Info, MessageCircleMore } from "lucide-react";
 import Link from "next/link";
 

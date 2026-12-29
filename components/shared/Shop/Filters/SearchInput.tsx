@@ -22,6 +22,9 @@ export default function SearchInput({
   // فقط وقتی مقدار debounce-شده تغییر کرد navigation انجام بده
   useEffect(() => {
     const trimmed = debouncedValue.trim();
+    // Initial hydration and URL-driven input sync are not user searches.
+    // Avoid a redundant router.push that would also drop ?page=...
+    if (trimmed === (initialValue ?? "").trim()) return;
     onSearch(trimmed.length > 0 ? trimmed : null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedValue]);

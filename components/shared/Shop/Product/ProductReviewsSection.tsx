@@ -17,7 +17,7 @@ type ReviewEligibility = {
 };
 
 type ProductReviewsSectionProps = {
-  product: ProductWithRelations;
+  product: Pick<ProductWithRelations, "id" | "rating" | "numReviews">;
   initialReviews: ReviewWithUser[];
   initialHasMore: boolean;
   eligibility: ReviewEligibility;

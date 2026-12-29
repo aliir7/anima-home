@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { categoryLandingPath, type ProjectCategoryLanding } from "@/lib/seo/projectCategoryLandings";
 import CollectionFrame from "@/components/shared/Page/CollectionFrame";
-import ClientWrapper from "@/components/shared/Wrapper/ClientWrapper";
+import ProjectList from "@/components/shared/Wrapper/ProjectList";
 import { Category, ProjectWithCategory } from "@/types";
 
 type ProjectContentProps = {
   categories: Category[];
   eligibleLandings: ProjectCategoryLanding[];
   projects: ProjectWithCategory[];
-  selectedCategory: string;
   currentPage: number;
   totalPages: number;
 };
@@ -17,7 +16,6 @@ function ProjectContent({
   categories,
   eligibleLandings,
   projects,
-  selectedCategory,
   currentPage,
   totalPages,
 }: ProjectContentProps) {
@@ -40,9 +38,8 @@ function ProjectContent({
           </ul>
         </nav>
       )}
-      <ClientWrapper
+      <ProjectList
         categories={categories}
-        selectedCategory={selectedCategory}
         currentPage={currentPage}
         totalPages={totalPages}
         basePath="/projects"

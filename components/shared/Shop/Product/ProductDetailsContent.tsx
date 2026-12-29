@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 
@@ -23,7 +21,6 @@ import { getStorageUrl } from "@/lib/utils/urlUtils";
 
 type ProductDetailsContentProps = {
   product: ProductWithRelations;
-  userId?: string | null;
   cart?: Cart;
   initialReviews: ReviewWithUser[];
   initialHasMore: boolean;
@@ -212,7 +209,7 @@ function ProductDetailsContent({
       {/* Reviews */}
       <div>
         <ProductReviewsSection
-          product={product}
+          product={{ id: product.id, rating: product.rating, numReviews: product.numReviews }}
           initialReviews={initialReviews}
           initialHasMore={initialHasMore}
           eligibility={eligibility}

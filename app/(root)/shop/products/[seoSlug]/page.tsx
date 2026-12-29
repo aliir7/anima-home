@@ -5,7 +5,6 @@ import {
   getProductReviews,
   getReviewEligibility,
 } from "@/lib/actions/review.actions";
-import { getCurrentSession } from "@/lib/auth/authGuard";
 import { ROOT_URL } from "@/lib/constants";
 import { absoluteProjectUrl, brandedSeoTitle, breadcrumbSchema, projectImageUrl, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 import { Cart } from "@/types";
@@ -74,11 +73,10 @@ export default async function ProductDetailsPage({
     notFound();
   }
   const product = productResult.data;
-  const session = await getCurrentSession();
-  const userId = session?.user?.id;
-  const cart = (await getMyCart()) as Cart;
-
-  const [reviewsResult, eligibility] = await Promise.all([
+  // These reads do not depend on one another. Keep the existing cart identity
+  // and review authorization semantics; do not put personalized data in a cache.
+  const [cart, reviewsResult, eligibility] = await Promise.all([
+    getMyCart(),
     getProductReviews(product.id, 1),
     getReviewEligibility(product.id),
   ]);
@@ -117,8 +115,7 @@ export default async function ProductDetailsPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }} />
       <ProductDetailsContent
         product={product}
-        userId={userId}
-        cart={cart}
+        cart={cart as Cart}
         initialReviews={initialReviews}
         initialHasMore={initialHasMore}
         eligibility={eligibility}

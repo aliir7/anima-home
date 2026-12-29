@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import type { ContactFormValues } from "@/types";
-import { contactFormSchema } from "@/lib/validations/usersValidations";
+import { contactFormSchema } from "@/lib/validations/contactValidations";
 import { submitContactForm } from "@/lib/actions/user.actions";
 import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
 

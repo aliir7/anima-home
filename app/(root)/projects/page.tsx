@@ -36,21 +36,26 @@ function parseFilters(params: Awaited<ProjectPageProps["searchParams"]>) {
 }
 
 const loadProjectList = cache(async (currentPage: number, category: string) => {
-  const [categoriesRes, totalCount] = await Promise.all([
+  const projectFilters = {
+    categoryId: category,
+    page: currentPage,
+    pageSize: PAGE_SIZE,
+    publishedOnly: true,
+  };
+  // The unfiltered first page is always a valid list, even when empty.
+  // Read its cards alongside the filter options and count; validate filtered
+  // or later pages before issuing their list query as before.
+  const [categoriesRes, totalCount, firstPageProjects] = await Promise.all([
     getAllProjectCategories(),
     getProjectsCount(category, undefined, true),
+    currentPage === 1 && !category ? getFilteredProjects(projectFilters) : null,
   ]);
   if (!categoriesRes.success) throw new Error("خطا در دریافت دسته‌بندی پروژه‌ها");
   if (category && !categoriesRes.data.some((item) => item.id === category)) return null;
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
   if (currentPage > Math.max(1, totalPages)) return null;
-  const projectsRes = await getFilteredProjects({
-    categoryId: category,
-    page: currentPage,
-    pageSize: PAGE_SIZE,
-    publishedOnly: true,
-  });
+  const projectsRes = firstPageProjects ?? await getFilteredProjects(projectFilters);
   if (!projectsRes.success) throw new Error("خطا در دریافت اطلاعات پروژه‌ها");
   if (currentPage > 1 && projectsRes.data.length === 0) return null;
 
@@ -108,7 +113,6 @@ async function ProjectsPage({ searchParams }: ProjectPageProps) {
         categories={categories}
         projects={projects}
         eligibleLandings={eligibleLandings}
-        selectedCategory={category}
         currentPage={currentPage}
         totalPages={totalPages}
       />

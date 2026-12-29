@@ -8,7 +8,7 @@ import {
   ShippingAddress,
   UsersPaginatedData,
 } from "@/types";
-import { contactFormSchema } from "../validations/usersValidations";
+import { contactFormSchema } from "../validations/contactValidations";
 import { sendGmailAction, sendMailAction } from "./mail.actions";
 import { db } from "@/db";
 import { count, desc, eq, ilike, or } from "drizzle-orm";

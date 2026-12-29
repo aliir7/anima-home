@@ -99,6 +99,7 @@ export default async function ProductsPage({
         totalPages={totalPages}
         totalItems={totalProductsCount}
         currentPage={currentPage}
+        currentQuery={query}
       />
     </CollectionFrame>
   );

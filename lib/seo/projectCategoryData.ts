@@ -14,16 +14,14 @@ export const getCategoryLandingPage = cache(async (slug: string, page: number) =
   const landing = categoryLandingBySlug(slug);
   if (!landing) return null;
 
-  const count = await getProjectsCount(landing.id, undefined, true);
+  const filters = { categoryId: landing.id, page, pageSize: PAGE_SIZE, publishedOnly: true };
+  const [count, firstPageResult] = await Promise.all([
+    getProjectsCount(landing.id, undefined, true),
+    page === 1 ? getFilteredProjects(filters) : null,
+  ]);
   const totalPages = Math.ceil(count / PAGE_SIZE);
   if (page > totalPages) return null;
-
-  const result = await getFilteredProjects({
-    categoryId: landing.id,
-    page,
-    pageSize: PAGE_SIZE,
-    publishedOnly: true,
-  });
+  const result = firstPageResult ?? await getFilteredProjects(filters);
   if (!result.success) throw new Error("Unable to load category projects");
   return result.data.length ? { landing, items: result.data, totalPages } : null;
 });
