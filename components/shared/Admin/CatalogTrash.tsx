@@ -30,8 +30,13 @@ export default async function CatalogTrash({ kind, page }: { kind: CatalogKind; 
             <div className="min-w-0 break-words">
               <strong>{row.title}</strong>
               <p className="text-muted-foreground text-sm">{row.date?.toLocaleDateString("fa-IR")}</p>
+              {row.status !== "trashed" && (
+                <p className="text-destructive text-sm">
+                  {row.status === "failed" ? "حذف فایل‌ها تأیید نشد" : "حذف در حال انجام یا متوقف شده"} · بازیابی ممکن نیست
+                </p>
+              )}
             </div>
-            <TrashActions kind={kind} id={row.id} canRestore={row.status === "trashed"} />
+            <TrashActions kind={kind} title={row.title} id={row.id} canRestore={row.status === "trashed"} />
           </li>
         ))}
       </ul>
