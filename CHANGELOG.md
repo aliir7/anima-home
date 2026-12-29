@@ -2,6 +2,23 @@
 
 Notable changes to Anima Home are documented here. This application uses product release versions; 2.0.0 marks a major redesign of the user experience, rather than a declared breaking public API change.
 
+## [2.1.0] — release pending
+
+### Added
+- Reversible project and product trash, verified object storage cleanup with retries, and order history protection.
+- Optional per-project metadata and gallery cover selection with existing defaults preserved.
+- Regression tests for SEO, accessibility markup, bundle size, cart ownership, database patches and storage failure handling.
+
+### Changed
+- Reduced public-page client work and redundant database reads, improved homepage accessibility and critical image loading, and isolated guest and account carts.
+- Corrected social metadata branding and heading hierarchy.
+
+### Deployment
+- Keep the SQL patches in `db/patches/` and apply them in order to the target database after a verified backup and before starting this version. See the accompanying README.
+- Keep regression tests in version control. No new runtime or development dependencies are required for the release; the optional in-memory integration fixture is installed outside the project.
+- Confirm the Arvan storage credentials and bucket match the target environment. Verify deployment and Lighthouse results before tagging this release.
+- This version remains pending until explicitly merged to main and deployed.
+
 ## [2.0.0] — Signature Edition (release pending)
 
 Compared with version 1.7.5.
