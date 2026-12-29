@@ -108,7 +108,7 @@ function ProjectTableClient({
                           className="flex justify-end gap-2"
                           onClick={() => setDeleteProjectId(project.id)}
                         >
-                          حذف <Trash2 className="h-4 w-4" />
+                          انتقال به سطل زباله <Trash2 className="h-4 w-4" />
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

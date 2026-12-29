@@ -1,6 +1,7 @@
 "use server";
 
 import { db } from "@/db";
+import { projects } from "@/db/schema/projects";
 import { categories } from "@/db/schema/categories";
 import slugify from "slugify";
 import { eq } from "drizzle-orm";
@@ -261,7 +262,15 @@ export async function deleteCategoryAction(
       };
     }
 
-    // deleting category from database
+    const linked = await db.query.projects.findFirst({
+      columns: { id: true },
+      where: eq(projects.categoryId, id),
+    });
+    if (linked) return {
+      success: false,
+      error: { type: "custom", message: "این دسته پروژه دارد. پروژه‌های سطل زباله را هم بررسی کنید." },
+    };
+    // The FK also rejects racing inserts.
     await db.delete(categories).where(eq(categories.id, id));
 
     // update page with fresh data

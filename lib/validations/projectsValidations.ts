@@ -46,11 +46,12 @@ const baseInsertProjectSchema = createInsertSchema(projects, {
   categoryId: isUUID("دسته‌بندی معتبر نیست."),
 });
 export const insertProjectSchema = baseInsertProjectSchema.omit({
+  deletedAt: true, deletionStatus: true,
   slug: true,
   createdAt: true,
 });
 
 // UPDATE (ویرایش) — همه فیلدها اختیاری و **بدون id**
 export const updateProjectSchema = baseInsertProjectSchema
-  .omit({ slug: true, createdAt: true })
+  .omit({ id: true, deletedAt: true, deletionStatus: true, slug: true, createdAt: true })
   .partial();

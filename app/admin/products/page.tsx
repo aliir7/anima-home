@@ -1,3 +1,5 @@
+import CatalogTrash from "@/components/shared/Admin/CatalogTrash";
+import Link from "next/link";
 import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import { getAllProductCategories } from "@/db/queries/categoriesQueries";
@@ -14,12 +16,13 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 type AdminProductsPageProps = {
-  searchParams: Promise<{ query?: string; page?: string }>;
+  searchParams: Promise<{ trash?: string; query?: string; page?: string }>;
 };
 
 async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   await requireAdmin();
   const resolvedParams = await searchParams;
+  if (resolvedParams.trash === "1") return <CatalogTrash kind="product" page={resolvedParams.page} />;
   const currentPage = Number(resolvedParams.page ?? 1);
   const query = resolvedParams.query ?? "";
 
@@ -35,6 +38,7 @@ async function AdminProductsPage({ searchParams }: AdminProductsPageProps) {
   return (
     <div className="min-w-0 space-y-6">
       <AdminPageHeading title="مدیریت محصولات" description="فهرست محصولات فروشگاه و اطلاعات آن‌ها." />
+      <Link className="inline-block text-sm underline" href="/admin/products?trash=1">سطل زباله</Link>
       <ProductTable
         products={products}
         categories={categories}

@@ -26,7 +26,7 @@ import {
   products,
   users,
 } from "@/db/schema";
-import { count, desc, eq, sql, sum, ilike, and } from "drizzle-orm";
+import { count, desc, eq, sql, sum, ilike, and, inArray } from "drizzle-orm";
 import { formatError } from "../utils/formatError";
 import { revalidatePath } from "next/cache";
 import { createPayment } from "./payment.actions";
@@ -129,6 +129,15 @@ export async function createOrder(): Promise<ActionResult<string>> {
 
     // اجرای تراکنش دیتابیس (Transaction)
     const insertedOrderId = await db.transaction(async (tx) => {
+      // Serialize checkout with moving products to trash, including stale carts.
+      const ids = [...new Set((cart.items as CartItem[]).map((item) => item.productId))];
+      const available = await tx.select({ id: products.id }).from(products)
+        .where(and(inArray(products.id, ids), eq(products.deletionStatus, "active")))
+        .orderBy(products.id).for("share");
+      if (available.length !== ids.length) {
+        throw new Error("یکی از محصولات دیگر در دسترس نیست. سبد خرید را بررسی کنید.");
+      }
+
       // 1. ایجاد سفارش
       const [newOrder] = await tx
         .insert(orders)
@@ -466,7 +475,7 @@ export async function getOrderSummary() {
 
   // 2. تعداد محصولات (تعداد کل واریانت‌ها یا تعداد رکوردهای محصولات)
   // اگر می‌خواهید تعداد "انواع محصول" را بدانید:
-  const productsCount = await db.select({ count: count() }).from(products);
+  const productsCount = await db.select({ count: count() }).from(products).where(eq(products.deletionStatus, "active"));
 
   // اگر می‌خواهید "موجودی کل انبار" (مجموع stock همه واریانت‌ها) را بدانید:
   // const totalStock = await db.select({ sum: sum(productVariants.stock) }).from(productVariants);

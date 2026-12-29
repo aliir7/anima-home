@@ -259,10 +259,6 @@ export async function removeItemFromCart(
       where: eq(products.id, productId),
     });
 
-    if (!product) {
-      throw new Error("محصول یافت نشد.");
-    }
-
     /* -------------------------------------------------------------------------- */
     /*                           2. Get Current Cart                              */
     /* -------------------------------------------------------------------------- */
@@ -316,13 +312,11 @@ export async function removeItemFromCart(
     /*                              5. Save Changes                               */
     /* -------------------------------------------------------------------------- */
 
-    await updateCart(cart, updatedItems, [
-      `/shop/products/${product.seoSlug}`,
-    ]);
+    await updateCart(cart, updatedItems, product ? [`/shop/products/${product.seoSlug}`] : []);
 
     return {
       success: true,
-      data: `${product.title} از سبد خرید حذف شد.`,
+      data: `${product?.title ?? currentItem.name} از سبد خرید حذف شد.`,
     };
   } catch (err) {
     return {

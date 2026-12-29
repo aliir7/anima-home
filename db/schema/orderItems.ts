@@ -15,7 +15,7 @@ export const orderItems = pgTable("order_items", {
 
   productId: uuid("product_id")
     .notNull()
-    .references(() => products.id, { onDelete: "cascade" }),
+    .references(() => products.id, { onDelete: "restrict" }),
   variantId: uuid("variantId").references(() => productVariants.id, {
     onDelete: "set null",
   }),

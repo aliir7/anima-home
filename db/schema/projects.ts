@@ -1,7 +1,9 @@
+import { catalogDeletion, deletionCheck } from "./catalogDeletion";
 import { pgTable, text, uuid, timestamp, jsonb } from "drizzle-orm/pg-core";
 import { categories } from "./categories";
 
 export const projects = pgTable("projects", {
+  ...catalogDeletion(),
   id: uuid("id").defaultRandom().primaryKey(),
   title: text("title").notNull(),
   description: text("description"),
@@ -11,6 +13,6 @@ export const projects = pgTable("projects", {
   videos: jsonb("videos").default([]), // Optional array of video URLs
   categoryId: uuid("category_id")
     .notNull()
-    .references(() => categories.id, { onDelete: "cascade" }),
+    .references(() => categories.id, { onDelete: "restrict" }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow(),
-});
+}, () => [deletionCheck("projects_deletion_state")]);

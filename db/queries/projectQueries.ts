@@ -31,7 +31,7 @@ export const getAllProjects = cache(
       const offset = (page - 1) * pageSize;
 
       const data = await db.query.projects.findMany({
-        where: query ? ilike(projects.title, `%${query}%`) : undefined,
+        where: and(eq(projects.deletionStatus, "active"), query ? ilike(projects.title, `%${query}%`) : undefined),
 
         with: {
           category: {
@@ -55,7 +55,7 @@ const PRIORITY_CATEGORY_ID = "8abb5243-62cf-4ca9-abe0-11efdd01f858";
 const hasSeoSlug = sql`${projects.seoSlug} ~ '[^[:space:]]'`;
 
 export const getPublishedProjectCategoryIds = cache(async () => {
-  const rows = await db.selectDistinct({ categoryId: projects.categoryId }).from(projects).where(hasSeoSlug);
+  const rows = await db.selectDistinct({ categoryId: projects.categoryId }).from(projects).where(and(hasSeoSlug, eq(projects.deletionStatus, "active")));
   return rows.map(({ categoryId }) => categoryId);
 });
 
@@ -77,6 +77,7 @@ export const getFilteredProjects = cache(
       const data = await db.query.projects.findMany({
         where: and(
           categoryId ? eq(projects.categoryId, categoryId) : undefined,
+          eq(projects.deletionStatus, "active"),
           publishedOnly ? hasSeoSlug : undefined,
         ),
 
@@ -117,6 +118,7 @@ export const getProjectsCount = cache(
       const whereClause = and(
         categoryId ? eq(projects.categoryId, categoryId) : undefined,
         query ? ilike(projects.title, `%${query}%`) : undefined,
+        eq(projects.deletionStatus, "active"),
         publishedOnly ? hasSeoSlug : undefined,
       );
 
@@ -139,7 +141,7 @@ export const getProjectsCount = cache(
 export const getProjectById = cache(
   async (id: string): Promise<QueryResult<ProjectWithCategory[]>> =>
     withDbError(async () => {
-      const data = await db.select().from(projects).where(eq(projects.id, id));
+      const data = await db.select().from(projects).where(and(eq(projects.deletionStatus, "active"), eq(projects.id, id)));
 
       return (data as Partial<ProjectWithCategory>[]).map(normalizeProject);
     }, "خطا در گرفتن پروژه با آیدی"),
@@ -152,14 +154,14 @@ export const getProjectBySlug = cache(
       let [project] = await db
         .select()
         .from(projects)
-        .where(eq(projects.seoSlug, slug));
+        .where(and(eq(projects.deletionStatus, "active"), eq(projects.seoSlug, slug)));
 
       // اگر پیدا نشد، اسلاگ قدیمی را بررسی کن
       if (!project) {
         [project] = await db
           .select()
           .from(projects)
-          .where(eq(projects.slug, slug));
+          .where(and(eq(projects.deletionStatus, "active"), eq(projects.slug, slug)));
       }
 
       if (!project) {
@@ -176,7 +178,7 @@ export const getProjectBySeoSlug = cache(
       const [data] = await db
         .select()
         .from(projects)
-        .where(eq(projects.seoSlug, seoSlug));
+        .where(and(eq(projects.deletionStatus, "active"), eq(projects.seoSlug, seoSlug)));
 
       if (!data) {
         return {

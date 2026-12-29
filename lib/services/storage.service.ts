@@ -1,14 +1,4 @@
-// این فایل عمداً "use server" ندارد و یک Server Action نیست — یک تابع
-// داخلی معمولی است. علتش این است که چند Server Action دیگر (مثلاً
-// deleteProductAction) نیاز دارند بعد از حذف رکورد دیتابیس، فایل‌های
-// مرتبط را هم از فضای ابری پاک کنند. قبلاً این کار را با یک fetch به
-// endpoint عمومی /api/storage/delete انجام می‌دادند — اما چون این یک
-// فراخوانی سرور-به-سرور بود، کوکی سشن ادمین را همراه نمی‌کرد و بعد از
-// اضافه‌شدن چک احراز هویت به آن endpoint، این فراخوانی‌ها همیشه با خطای
-// ۴۰۳ مواجه می‌شدند. راه‌حل درست: خودِ منطق حذف را اینجا نگه داریم و هم
-// endpoint عمومی و هم Server Actionهای داخلی مستقیماً همین تابع را صدا
-// بزنند — بدون HTTP round-trip غیرضروری به خودمان.
-
+// Direct removal is for non-catalog uploads only. Catalog files require verified purge.
 import { s3 } from "@/lib/s3";
 import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 
@@ -50,12 +40,12 @@ export function resolveStorageKey(value: string): string | null {
 export async function deleteStorageFiles(keys: string[]) {
   if (!keys || keys.length === 0) return [];
 
-  const invalidKey = keys.find(
-    (key) =>
-      !ALLOWED_STORAGE_FOLDERS.some((folder) => key.startsWith(`${folder}/`)),
-  );
-  if (invalidKey) {
-    throw new Error(`مسیر فایل مجاز نیست: ${invalidKey}`);
+  if (keys.some((key) =>
+    typeof key !== "string" ||
+    !/^(?:avatars|materials\/(?:images|pdfs))\/[^/\\%?#]+$/.test(key) ||
+    /\/\.{1,2}$/.test(key)
+  )) {
+    throw new Error("مسیر فایل مجاز نیست.");
   }
 
   return Promise.all(
