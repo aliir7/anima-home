@@ -1,13 +1,13 @@
 import ProductDetailsContent from "@/components/shared/Shop/Product/ProductDetailsContent";
 import { getProductBySeoSlug } from "@/db/queries/productQueries";
-import { getMyCart } from "@/lib/actions/cart.actions";
+import { getCartItems } from "@/lib/services/cart.service";
+import { getRenderSession } from "@/lib/auth/authGuard";
 import {
   getProductReviews,
   getReviewEligibility,
 } from "@/lib/actions/review.actions";
 import { ROOT_URL } from "@/lib/constants";
 import { absoluteProjectUrl, brandedSeoTitle, breadcrumbSchema, projectImageUrl, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
-import { Cart } from "@/types";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -73,10 +73,9 @@ export default async function ProductDetailsPage({
     notFound();
   }
   const product = productResult.data;
-  // These reads do not depend on one another. Keep the existing cart identity
-  // and review authorization semantics; do not put personalized data in a cache.
-  const [cart, reviewsResult, eligibility] = await Promise.all([
-    getMyCart(),
+  // Share the verified render session with the header and review eligibility.
+  const [cartItems, reviewsResult, eligibility] = await Promise.all([
+    getRenderSession().then(getCartItems),
     getProductReviews(product.id, 1),
     getReviewEligibility(product.id),
   ]);
@@ -115,7 +114,7 @@ export default async function ProductDetailsPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }} />
       <ProductDetailsContent
         product={product}
-        cart={cart as Cart}
+        cartItems={cartItems}
         initialReviews={initialReviews}
         initialHasMore={initialHasMore}
         eligibility={eligibility}

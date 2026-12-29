@@ -3,11 +3,10 @@
 import { db } from "@/db";
 import { carts, products, coupons } from "@/db/schema";
 import { ActionResult, CartItem } from "@/types";
-import { and, eq, isNull } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
-import type { Session } from "../auth";
 import { getCurrentSession } from "../auth/authGuard";
+import { getMyCart, getSessionCartId } from "../services/cart.service";
 import {
   calculateCartPrice,
   AppliedCoupon,
@@ -22,13 +21,6 @@ import { findProductWithVariants } from "./product.actions";
 /* -------------------------------------------------------------------------- */
 /*                               Private Helpers                              */
 /* -------------------------------------------------------------------------- */
-
-/**
- * شناسه سبد خرید مهمان را از Cookie دریافت می‌کند.
- */
-async function getSessionCartId() {
-  return (await cookies()).get("sessionCartId")?.value;
-}
 
 /**
  * به‌روزرسانی سبد خرید
@@ -161,7 +153,7 @@ export async function addItemToCart(
 
     const session = await getCurrentSession();
 
-    const sessionCartId = await getSessionCartId();
+    const sessionCartId = session?.user?.id ? null : await getSessionCartId();
 
     if (!session?.user?.id && !sessionCartId) {
       throw new Error("شناسه سبد خرید یافت نشد.");
@@ -180,7 +172,7 @@ export async function addItemToCart(
 
       const newCart = insertCartSchema.parse({
         userId: session?.user?.id,
-        sessionCartId,
+        sessionCartId: sessionCartId ?? null,
         items: [item],
         ...calculateCartPrice([item]),
       });
@@ -341,57 +333,4 @@ export async function removeItemFromCart(
       },
     };
   }
-}
-// =================================================================
-// GET MY CART ACTION (نسخه اصلاح شده)
-// =================================================================
-
-/**
- * دریافت سبد خرید کاربر جاری
- *
- * سناریوها:
- *
- * 1- اگر کاربر لاگین کرده باشد
- *    => جستجو بر اساس userId
- *
- * 2- اگر کاربر مهمان باشد
- *    => جستجو بر اساس sessionCartId
- *
- * نکته:
- * Merge سبد مهمان هنگام Login انجام می‌شود،
- * بنابراین این تابع فقط مسئول خواندن سبد خرید است.
- */
-async function getCartLookup(session?: Session | null) {
-  if (session?.user?.id) return eq(carts.userId, session.user.id);
-
-  const sessionCartId = await getSessionCartId();
-  if (!sessionCartId) return undefined;
-  return and(eq(carts.sessionCartId, sessionCartId), isNull(carts.userId));
-}
-
-export async function getMyCart(session?: Session | null) {
-  const where = await getCartLookup(session);
-  if (!where) return undefined;
-
-  return db.query.carts.findFirst({ where });
-}
-
-/**
- * تعداد آیتم‌های موجود در سبد خرید
- *
- * مناسب برای:
- * - Header
- * - Navbar
- * - Badge
- */
-export async function getCartItemsCount(session?: Session | null) {
-  const where = await getCartLookup(session);
-  if (!where) return 0;
-
-  // The header badge only needs the stored line items, never the whole cart.
-  const cart = await db.query.carts.findFirst({
-    where,
-    columns: { items: true },
-  });
-  return Array.isArray(cart?.items) ? (cart.items as CartItem[]).length : 0;
 }

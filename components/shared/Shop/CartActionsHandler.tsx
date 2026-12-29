@@ -3,18 +3,18 @@
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useCartActions } from "@/hooks/useCartActions";
-import { Cart, CartItem } from "@/types";
+import { CartItem } from "@/types";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
 
 type CartActionsHandlerProps = {
-  cart?: Cart | null;
+  cartItems: CartItem[];
   item: CartItem;
 };
 
-function CartActionsHandler({ cart, item }: CartActionsHandlerProps) {
+function CartActionsHandler({ cartItems, item }: CartActionsHandlerProps) {
   // use cart actions hook
   const { optimisticCart, removeFromCart, addToCart } = useCartActions(
-    cart?.items || [],
+    cartItems,
   );
   // Check if item is in cart
   const existItem = optimisticCart.find(

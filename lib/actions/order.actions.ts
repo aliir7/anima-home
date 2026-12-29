@@ -8,7 +8,7 @@ import {
   OrdersPaginatedData,
 } from "@/types";
 import { getCurrentSession, requireAdmin } from "../auth/authGuard";
-import { getMyCart } from "./cart.actions";
+import { getMyCart } from "../services/cart.service";
 import { getUserById } from "./user.actions";
 import { updateOrderToPaid } from "../services/order.service";
 import { validateCouponForUser } from "../services/coupon.service";
@@ -47,7 +47,7 @@ export async function createOrder(): Promise<ActionResult<string>> {
     if (!session?.user?.id) throw new Error("لطفا ابتدا وارد حساب کاربری شوید");
 
     const userId = session.user.id;
-    const cart = await getMyCart();
+    const cart = await getMyCart(session);
 
     // بررسی خالی نبودن سبد خرید
     if (!cart || (cart.items as CartItem[]).length === 0) {

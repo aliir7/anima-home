@@ -3,7 +3,7 @@ import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 
 import { ArrowLeft, Phone, ShoppingCart } from "lucide-react";
 
-import { Cart, ProductWithRelations, ReviewWithUser } from "@/types";
+import { CartItem, ProductWithRelations, ReviewWithUser } from "@/types";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ import { getStorageUrl } from "@/lib/utils/urlUtils";
 
 type ProductDetailsContentProps = {
   product: ProductWithRelations;
-  cart?: Cart;
+  cartItems: CartItem[];
   initialReviews: ReviewWithUser[];
   initialHasMore: boolean;
   eligibility: {
@@ -32,7 +32,7 @@ type ProductDetailsContentProps = {
 
 function ProductDetailsContent({
   product,
-  cart,
+  cartItems,
   initialReviews,
   initialHasMore,
   eligibility,
@@ -176,12 +176,12 @@ function ProductDetailsContent({
                       image: firstVariant.images?.[0],
                       variantId: firstVariant.id,
                     }}
-                    cart={cart}
+                    cartItems={cartItems}
                   />
                 )}
   
                 {/* Go To Cart */}
-                {cart?.items?.length! > 0 && (
+                {cartItems.length > 0 && (
                   <Button
                     className="w-full gap-2 rounded-full"
                     size="lg"

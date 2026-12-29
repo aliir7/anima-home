@@ -89,14 +89,13 @@ test("cart counts skip missing identity, retain guest/account isolation and read
   let cookiesRead = 0;
   const calls = [];
   const items = [{ qty: 3 }, { qty: 5 }];
-  const actions = loadModule("lib/actions/cart.actions.ts", {
+  const actions = loadModule("lib/services/cart.service.ts", {
+    "server-only": {},
+    react: { cache: (fn) => fn },
     "@/db": { db: { query: { carts: { findFirst: async (args) => { calls.push(args); return { items }; } } } } },
     "@/db/schema": { carts: { userId: "userId", sessionCartId: "sessionCartId" } },
     "drizzle-orm": { eq: (...args) => ["eq", ...args], and: (...args) => ["and", ...args], isNull: (arg) => ["null", arg] },
-    "next/cache": { revalidatePath: () => {} },
     "next/headers": { cookies: async () => { cookiesRead++; return { get: () => cartId && { value: cartId } }; } },
-    "../auth/authGuard": {}, "../utils/calculateCartPrice": {}, "../utils/formatError": {},
-    "../validations/cartValidations": {}, "./product.actions": {},
   });
   assert.equal(await actions.getCartItemsCount(null), 0);
   assert.equal(calls.length, 0);
@@ -119,12 +118,17 @@ test("header renders an ordinary guest link and verifies session cookies before 
   const counts = [];
   const linkProps = [];
   const Empty = () => null;
-  const Header = loadModule("components/shared/Header/Header.tsx", {
-    "react/jsx-runtime": jsxRuntime,
-    "@/lib/actions/cart.actions": { getCartItemsCount: async (value) => { counts.push(value); return 0; } },
-    "@/lib/auth/authGuard": { getCurrentSession: async () => { checks++; return session; } },
+  const authGuard = loadModule("lib/auth/authGuard.ts", {
+    "react": { cache: (fn) => fn },
     "better-auth/cookies": { getSessionCookie },
     "next/headers": { headers: async () => new Headers({ cookie }) },
+    "next/navigation": { redirect: () => { throw Error("redirect"); } },
+    "../auth": { auth: { api: { getSession: async () => { checks++; return session; } } } },
+  });
+  const Header = loadModule("components/shared/Header/Header.tsx", {
+    "react/jsx-runtime": jsxRuntime,
+    "@/lib/services/cart.service": { getCartItemsCount: async (value) => { counts.push(value); return 0; } },
+    "@/lib/auth/authGuard": authGuard,
     "lucide-react": { LogIn: Empty, ShoppingCart: Empty },
     "next/link": { default: ({ prefetch, children, ...props }) => { linkProps.push({ ...props, prefetch }); return createElement("a", props, children); }, __esModule: true },
     "./HeaderAccount": { default: ({ accountHref }) => createElement("span", { "data-account": accountHref }), __esModule: true },

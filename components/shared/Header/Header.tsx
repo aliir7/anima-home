@@ -1,8 +1,6 @@
-import { getCartItemsCount } from "@/lib/actions/cart.actions";
-import { getCurrentSession } from "@/lib/auth/authGuard";
-import { getSessionCookie } from "better-auth/cookies";
+import { getCartItemsCount } from "@/lib/services/cart.service";
+import { getRenderSession } from "@/lib/auth/authGuard";
 import { LogIn, ShoppingCart } from "lucide-react";
-import { headers } from "next/headers";
 import Link from "next/link";
 import HeaderAccount from "./HeaderAccount";
 import Logo from "./Logo";
@@ -15,11 +13,7 @@ const accountClass =
   "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-black/10 px-4 text-sm font-medium text-hero-cream transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold";
 
 export default async function Header() {
-  // Same cookie-presence check as proxy.ts; this is only a guest fast path.
-  // Every existing session still goes through Better Auth verification.
-  const session = getSessionCookie(await headers())
-    ? await getCurrentSession()
-    : null;
+  const session = await getRenderSession();
   const cartItemsNumber = await getCartItemsCount(session);
   const admin = session?.user?.role === "admin";
   const accountHref = !session?.user
