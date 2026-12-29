@@ -41,3 +41,14 @@ node tests/seo/renderedSeo.check.mjs http://localhost:3000
 ```
 
 Manually verify guest/customer/admin sessions, guest-to-user cart merge and checkout, then update a test site setting through admin and verify it becomes visible on public pages. Repeat mobile and desktop Lighthouse in identical clean production conditions, ideally three runs per device; compare medians and verify robots.txt on production. Review real-user CWV separately in Search Console when sufficient data is available. Merge/deploy only after approval.
+
+## Follow-up: local shop heading assertion
+
+The user's local performance unit and rendered-home checks all passed. Their rendered SEO run twice stopped at `/shop starts with H1` (actual 2). Reproduced on the existing production build with a read-only empty database fixture and delayed shop queries. The raw HTML included the shared footer (three H2s) before the streamed shop segment (H1, H2, H2); the page's main placeholder was mapped to that later segment. The original regex inspected the order of network-delivered markup instead of the independent page content hierarchy.
+
+The heading check now excludes the shared footer only for heading order, while retaining the whole-document single-H1 assertion, page H2 requirement and no-skipped-level assertion. No site component, style, metadata or runtime code changed. Four focused regression tests passed, including genuine failures and both footer delivery orders. The rendered SEO suite passed with the empty fixture (no product/project/category detail samples available); the three performance and four category landing unit tests also passed. Browser DOM confirmation was unavailable in this environment because the local Chromium executable was missing. Re-run the rendered suite against the real local database before merge:
+
+```bash
+node --test tests/seo/headingOrder.test.mjs
+node tests/seo/renderedSeo.check.mjs http://localhost:3000
+```

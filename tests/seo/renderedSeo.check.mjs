@@ -1,5 +1,6 @@
 // Run against a local production build: node tests/seo/renderedSeo.check.mjs http://localhost:3000
 import assert from "node:assert/strict";
+import { checkHeadingOrder } from "./headingOrder.mjs";
 
 const base = new URL(process.argv[2] ?? "http://localhost:3000");
 const origin = "https://anima-home.ir";
@@ -59,17 +60,6 @@ function checkBrandTitles(html, path) {
     const parts = value.trim().split(/\s*\|\s*/u);
     assert.equal(parts.at(-1), "آنیما هوم", path + " " + label + " ends with the brand");
     assert.equal(parts.filter((part) => part === "آنیما هوم").length, 1, path + " " + label + " brand appears once");
-  }
-}
-
-function checkHeadingOrder(html, path) {
-  const markup = withoutScripts(html);
-  const levels = [...markup.matchAll(/<h([1-6])\b[^>]*>/gi)].map(([, level]) => Number(level));
-  assert.equal(levels[0], 1, path + " starts with H1");
-  assert.equal(levels.filter((level) => level === 1).length, 1, path + " has one H1");
-  assert.ok(levels.includes(2), path + " has H2 headings");
-  for (let i = 1; i < levels.length; i++) {
-    assert.ok(levels[i] <= levels[i - 1] + 1, path + " heading levels do not skip");
   }
 }
 
