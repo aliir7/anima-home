@@ -1,11 +1,9 @@
-"use client";
-
 import Link from "next/link";
 import BreadcrumbSection from "@/components/shared/BreadcrumbSection";
 
 import { ArrowLeft, Phone, ShoppingCart } from "lucide-react";
 
-import { Cart, ProductWithRelations, ReviewWithUser } from "@/types";
+import { CartItem, ProductWithRelations, ReviewWithUser } from "@/types";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,8 +21,7 @@ import { getStorageUrl } from "@/lib/utils/urlUtils";
 
 type ProductDetailsContentProps = {
   product: ProductWithRelations;
-  userId?: string | null;
-  cart?: Cart;
+  cartItems: CartItem[];
   initialReviews: ReviewWithUser[];
   initialHasMore: boolean;
   eligibility: {
@@ -35,7 +32,7 @@ type ProductDetailsContentProps = {
 
 function ProductDetailsContent({
   product,
-  cart,
+  cartItems,
   initialReviews,
   initialHasMore,
   eligibility,
@@ -94,9 +91,14 @@ function ProductDetailsContent({
             <h1 className="text-foreground text-2xl leading-relaxed font-bold md:text-3xl">{product.title}</h1>
 
             {/* Rating */}
-            <div className="flex items-center">
-              <Rating rate={5} size={18} />
-            </div>
+            {product.numReviews > 0 && (
+              <div className="flex items-center gap-2">
+                <Rating rate={rating} size={18} />
+                <span className="text-muted-foreground text-sm">
+                  {rating.toLocaleString("fa-IR")} از ۵ ({product.numReviews.toLocaleString("fa-IR")} نظر)
+                </span>
+              </div>
+            )}
 
             <Separator />
 
@@ -174,12 +176,12 @@ function ProductDetailsContent({
                       image: firstVariant.images?.[0],
                       variantId: firstVariant.id,
                     }}
-                    cart={cart}
+                    cartItems={cartItems}
                   />
                 )}
   
                 {/* Go To Cart */}
-                {cart?.items?.length! > 0 && (
+                {cartItems.length > 0 && (
                   <Button
                     className="w-full gap-2 rounded-full"
                     size="lg"
@@ -207,7 +209,7 @@ function ProductDetailsContent({
       {/* Reviews */}
       <div>
         <ProductReviewsSection
-          product={product}
+          product={{ id: product.id, rating: product.rating, numReviews: product.numReviews }}
           initialReviews={initialReviews}
           initialHasMore={initialHasMore}
           eligibility={eligibility}

@@ -4,16 +4,15 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { verifyPassword } from "better-auth/crypto";
 import { nextCookies } from "better-auth/next-js";
 import { phoneNumber } from "better-auth/plugins";
-import { eq } from "drizzle-orm";
 import { cookies } from "next/headers";
 
 import { db } from "@/db";
 import * as schema from "@/db/schema";
-import { carts } from "@/db/schema";
 import { SERVER_URL } from "@/lib/constants";
 import { sendMailAction } from "./actions/mail.actions";
 import { NEXT_PUBLIC_OTP_TEMPLATE_ID } from "./constants";
 import { sendFastSms } from "./sms";
+import { adoptGuestCart } from "./services/cart.service";
 
 const trustedOrigins =
   process.env.NODE_ENV === "production"
@@ -181,18 +180,7 @@ export const auth = betterAuth({
 
             if (!sessionCartId) return;
 
-            const guestCart = await db.query.carts.findFirst({
-              where: eq(carts.sessionCartId, sessionCartId),
-            });
-
-            if (!guestCart) return;
-
-            await db.delete(carts).where(eq(carts.userId, session.userId));
-
-            await db
-              .update(carts)
-              .set({ userId: session.userId, sessionCartId: null })
-              .where(eq(carts.id, guestCart.id));
+            await adoptGuestCart(session.userId, sessionCartId);
           } catch (error) {
             console.error("Cart merge on sign-in failed:", error);
           }

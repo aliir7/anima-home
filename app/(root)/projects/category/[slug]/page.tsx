@@ -6,7 +6,7 @@ import ItemCard from "@/components/shared/Items/ItemCard";
 import PaginationControls from "@/components/shared/Pagination/PaginationControls";
 import { PAGE_SIZE } from "@/lib/constants";
 import { collectionMetadata, parseCollectionPage } from "@/lib/utils/collectionSeo";
-import { absoluteProjectUrl, breadcrumbSchema, projectPath, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
+import { absoluteProjectUrl, breadcrumbSchema, projectCover, projectPath, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 import { categoryLandingPath } from "@/lib/seo/projectCategoryLandings";
 import { getCategoryLandingPage } from "@/lib/seo/projectCategoryData";
 
@@ -27,7 +27,7 @@ async function resolvePage({ params, searchParams }: PageProps) {
 
 export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const result = await resolvePage(props);
-  if (!result) return { title: "دسته‌بندی پیدا نشد", robots: { index: false, follow: true } };
+  if (!result) notFound();
   const { landing, query } = result;
   return collectionMetadata(categoryLandingPath(landing.slug), landing.seoTitle, landing.description, query, []);
 }
@@ -42,13 +42,17 @@ export default async function CategoryPage(props: PageProps) {
   const breadcrumbs = [
     { label: "صفحه اصلی", href: "/" },
     { label: "پروژه‌ها", href: "/projects" },
-    { label: landing.label },
+    ...(page > 1
+      ? [{ label: landing.label, href: basePath }, { label: `صفحه ${page.toLocaleString("fa-IR")}` }]
+      : [{ label: landing.label }]),
   ];
   const schema = [
     breadcrumbSchema([
       { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
       { name: "پروژه‌ها", url: absoluteProjectUrl("/projects") },
-      { name: landing.label, url },
+      ...(page > 1
+        ? [{ name: landing.label, url: absoluteProjectUrl(basePath) }, { name: `صفحه ${page.toLocaleString("fa-IR")}`, url }]
+        : [{ name: landing.label, url }]),
     ]),
     {
       "@context": "https://schema.org",
@@ -58,8 +62,18 @@ export default async function CategoryPage(props: PageProps) {
       description: landing.description,
       url,
       inLanguage: "fa-IR",
-      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
+      isPartOf: [
+        { "@id": `${absoluteProjectUrl("/")}#website` },
+        { "@id": `${absoluteProjectUrl("/projects")}#webpage` },
+      ],
       publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
+      about: {
+        "@type": "Service",
+        "@id": `${absoluteProjectUrl(basePath)}#service`,
+        name: landing.seoTitle,
+        serviceType: landing.label,
+        provider: { "@id": `${absoluteProjectUrl("/")}#organization` },
+      },
       mainEntity: {
         "@type": "ItemList",
         itemListElement: items.map((item, index) => ({
@@ -84,8 +98,8 @@ export default async function CategoryPage(props: PageProps) {
             showDescription
             buttonText="مشاهده پروژه"
             eyebrow={landing.label}
-            imageUrl={item.images?.[0] || "/images/placeholder.svg"}
-            priority={index === 0}
+            imageUrl={projectCover(item) || "/images/placeholder.svg"}
+            priority={index < 2}
             href={projectPath(item.seoSlug)}
           />
         ))}
@@ -100,6 +114,7 @@ export default async function CategoryPage(props: PageProps) {
       <nav aria-label="لینک‌های مرتبط" className="text-primary flex flex-wrap gap-4 text-sm font-medium">
         <Link className="underline underline-offset-4" href="/projects">همه نمونه‌کارها</Link>
         <Link className="underline underline-offset-4" href="/materials">کاتالوگ متریال</Link>
+        <Link className="underline underline-offset-4" href="/faq">سؤالات متداول طراحی و اجرا</Link>
         <Link className="underline underline-offset-4" href="/contact">درخواست مشاوره طراحی و اجرا</Link>
       </nav>
     </CollectionFrame>

@@ -11,9 +11,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getMyCart } from "@/lib/actions/cart.actions";
+import { getMyCart } from "@/lib/services/cart.service";
 import { getUserById } from "@/lib/actions/user.actions";
-import { getCurrentSession } from "@/lib/auth/authGuard";
+import { getRenderSession } from "@/lib/auth/authGuard";
 import formatPrice from "@/lib/utils/formatPrice";
 import { getStorageUrl } from "@/lib/utils/urlUtils";
 import { CartItem, ShippingAddress } from "@/types";
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
 };
 
 async function PlaceOrderPage() {
-  const cart = await getMyCart();
-  const session = await getCurrentSession();
+  const session = await getRenderSession();
   const userId = session?.user?.id;
 
-  if (!userId) throw new Error("User not found");
+  if (!userId) redirect("/sign-in");
 
+  const cart = await getMyCart(session);
   const user = await getUserById();
 
   if (!cart || (cart.items as CartItem[]).length === 0) redirect("/shop/cart");

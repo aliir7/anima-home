@@ -6,7 +6,7 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 
 import { ActionResult, ReviewWithUser } from "@/types";
-import { getCurrentSession } from "../auth/authGuard";
+import { getCurrentSession, getRenderSession } from "../auth/authGuard";
 import { createReviewSchema } from "../validations/reviewValidations";
 import { formatError } from "../utils/formatError";
 
@@ -20,7 +20,7 @@ export async function getReviewEligibility(productId: string): Promise<{
   canReview: boolean;
   reason?: "NOT_LOGGED_IN" | "NOT_PURCHASED" | "ALREADY_REVIEWED";
 }> {
-  const session = await getCurrentSession();
+  const session = await getRenderSession();
   if (!session?.user?.id) {
     return { canReview: false, reason: "NOT_LOGGED_IN" };
   }

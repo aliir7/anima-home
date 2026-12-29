@@ -1,5 +1,3 @@
-"use client";
-
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import formatPrice from "@/lib/utils/formatPrice";
@@ -28,13 +26,20 @@ function ProductCard({ product, href, priority }: ProductCardProps) {
   const imageUrl = getSafeImageSrc(firstVariant.images?.[0]);
 
   const isOutOfStock = firstVariant.stock === 0;
+  // Include visible badge text in the accessible name of the image link.
+  const imageLinkLabel = [
+    product.title,
+    firstVariant.title !== product.title ? firstVariant.title : null,
+    product.category?.name,
+    discountPercent > 0 ? `${discountPercent}٪ تخفیف` : null,
+  ].filter(Boolean).join("، ");
 
   return (
     <Card className="group bg-card flex h-full min-w-0 flex-col gap-0 overflow-hidden rounded-2xl border py-0 shadow-none motion-safe:transition-shadow hover:shadow-sm focus-within:shadow-sm">
       {/* Image */}
       <Link
         href={href}
-        aria-label={product.title}
+        aria-label={imageLinkLabel}
         className="bg-muted/30 relative block aspect-4/3 w-full shrink-0 overflow-hidden"
       >
         <ResponsiveStorageImage

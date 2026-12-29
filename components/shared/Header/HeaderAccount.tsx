@@ -9,32 +9,20 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { userSignOut } from "@/lib/actions/auth.actions";
-import { ChevronDown, LayoutDashboard, LogIn, LogOut, Package, UserRound } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogOut, Package, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
 
 type HeaderAccountProps = {
-  accountHref: "/sign-in" | "/my-account" | "/admin";
+  accountHref: "/my-account" | "/admin";
+  className: string;
 };
-
-const accountClass =
-  "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-black/10 px-4 text-sm font-medium text-hero-cream transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold";
 
 const itemClass =
   "min-h-11 cursor-pointer gap-3 rounded-lg px-3 text-hero-cream transition-colors focus:bg-white/10 focus:text-hero-gold data-highlighted:bg-white/10 data-highlighted:text-hero-gold";
 
-export default function HeaderAccount({ accountHref }: HeaderAccountProps) {
+export default function HeaderAccount({ accountHref, className }: HeaderAccountProps) {
   const signOutForm = useRef<HTMLFormElement>(null);
-
-  if (accountHref === "/sign-in") {
-    return (
-      <Link href="/sign-in" className={accountClass} aria-label="ورود یا ثبت‌نام">
-        <LogIn aria-hidden="true" size={19} />
-        <span className="xl:hidden">ورود</span>
-        <span className="hidden xl:inline">ورود / ثبت‌نام</span>
-      </Link>
-    );
-  }
 
   const admin = accountHref === "/admin";
 
@@ -46,7 +34,7 @@ export default function HeaderAccount({ accountHref }: HeaderAccountProps) {
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className={`${accountClass} data-[state=open]:border-hero-gold/60 data-[state=open]:bg-white/10`}
+            className={`${className} data-[state=open]:border-hero-gold/60 data-[state=open]:bg-white/10`}
           >
             <UserRound aria-hidden="true" size={19} />
             حساب من

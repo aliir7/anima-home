@@ -1,6 +1,6 @@
-import { getCartItemsCount } from "@/lib/actions/cart.actions";
-import { getCurrentSession } from "@/lib/auth/authGuard";
-import { ShoppingCart } from "lucide-react";
+import { getCartItemsCount } from "@/lib/services/cart.service";
+import { getRenderSession } from "@/lib/auth/authGuard";
+import { LogIn, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import HeaderAccount from "./HeaderAccount";
 import Logo from "./Logo";
@@ -9,8 +9,11 @@ import ModeToggle from "./ModeToggle";
 import NavBar from "./NavBar";
 import { PublicHeaderFrame } from "./PublicShell";
 
+const accountClass =
+  "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/25 bg-black/10 px-4 text-sm font-medium text-hero-cream transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-gold";
+
 export default async function Header() {
-  const session = await getCurrentSession();
+  const session = await getRenderSession();
   const cartItemsNumber = await getCartItemsCount(session);
   const admin = session?.user?.role === "admin";
   const accountHref = !session?.user
@@ -33,6 +36,7 @@ export default async function Header() {
             <ModeToggle className="text-hero-cream bg-black/15 hover:bg-white/10 hover:text-white dark:hover:bg-white/10" />
             <Link
               href="/shop/cart"
+              prefetch={false}
               aria-label={`سبد خرید، ${cartItemsNumber} کالا`}
               className="text-hero-cream focus-visible:outline-hero-gold relative inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-black/15 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
@@ -48,7 +52,20 @@ export default async function Header() {
               )}
             </Link>
             <div className="hidden md:block">
-              <HeaderAccount accountHref={accountHref} />
+              {accountHref === "/sign-in" ? (
+                <Link
+                  href="/sign-in"
+                  prefetch={false}
+                  className={accountClass}
+                  aria-label="ورود / ثبت‌نام"
+                >
+                  <LogIn aria-hidden="true" size={19} />
+                  <span className="xl:hidden">ورود</span>
+                  <span className="hidden xl:inline">ورود / ثبت‌نام</span>
+                </Link>
+              ) : (
+                <HeaderAccount accountHref={accountHref} className={accountClass} />
+              )}
             </div>
           </div>
         </div>

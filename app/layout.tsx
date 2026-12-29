@@ -5,9 +5,7 @@ import { APP_DESCRIPTION, APP_NAME, ROOT_URL } from "@/lib/constants";
 import openGraphImg from "@/public/opengraph-image.png";
 
 import { ThemeProvider } from "next-themes";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/Toaster";
-import SchemaScript from "@/components/shared/SchemaScript";
 
 const dastkhat = localFont({
   src: "./fonts/DastkhatFaNum-Variable.woff2",
@@ -31,10 +29,8 @@ export const metadata: Metadata = {
   applicationName: APP_NAME,
   metadataBase: new URL(ROOT_URL),
   openGraph: {
-    title: {
-      template: `%s | آنیما هوم`,
-      default: APP_NAME,
-    },
+    // Public pages already supply branded Open Graph titles. Do not append the brand twice.
+    title: APP_NAME,
 
     description: `${APP_DESCRIPTION}`,
     images: [
@@ -46,7 +42,7 @@ export const metadata: Metadata = {
       },
     ],
 
-    siteName: APP_NAME,
+    siteName: "آنیما هوم",
 
     locale: "fa_IR",
     type: "website",
@@ -74,14 +70,11 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="font-sans font-normal scroll-smooth">
-        <SchemaScript />
-        <TooltipProvider>
-          <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-            {children}
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          {children}
 
-            <Toaster />
-          </ThemeProvider>
-        </TooltipProvider>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

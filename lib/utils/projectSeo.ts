@@ -1,9 +1,9 @@
 import { ROOT_URL } from "@/lib/constants";
 import { getStorageUrl } from "@/lib/utils/urlUtils";
 
-export const PROJECTS_TITLE = "نمونه‌کارهای دکوراسیون داخلی";
+export const PROJECTS_TITLE = "پروژه‌های کابینت و دکوراسیون داخلی";
 export const PROJECTS_DESCRIPTION =
-  "نمونه‌کارهای اجراشده آنیماهوم در طراحی و اجرای کابینت، کمد دیواری و دکوراسیون داخلی را همراه تصاویر پروژه‌ها مشاهده کنید.";
+  "پروژه‌های اجراشده آنیما هوم در طراحی و اجرای کابینت، کمد دیواری و دکوراسیون داخلی را همراه تصاویر پروژه‌ها مشاهده کنید.";
 
 export function projectPath(slug: string) {
   return `/projects/${encodeURIComponent(slug)}`;
@@ -23,7 +23,7 @@ export function absoluteProjectUrl(path: string) {
 
 export function projectDescription(title: string, description?: string | null) {
   const text = description?.replace(/\s+/gu, " ").trim() ||
-    `تصاویر و جزئیات اجرای «${title}» از تیم طراحی و اجرای دکوراسیون داخلی آنیما هوم.`;
+    `تصاویر و جزئیات پروژه «${title}» از تیم طراحی و اجرای دکوراسیون داخلی آنیماهوم.`;
   if (text.length <= 160) return text;
   const prefix = text.slice(0, 157);
   const boundary = prefix.lastIndexOf(" ");
@@ -63,4 +63,29 @@ export function brandedSeoTitle(title: string) {
   const brand = /^(?:آنیما[\s\u200c-]*هوم|anima[\s-]*home)$/iu;
   const parts = title.split(/\s*\|\s*/u).map((part) => part.trim()).filter((part) => part && !brand.test(part));
   return [...parts, "آنیما هوم"].join(" | ");
+}
+
+export function projectMetadataText(project: {
+  title: string;
+  description?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+}) {
+  return {
+    title: brandedSeoTitle(project.metaTitle?.trim() || project.title),
+    description: project.metaDescription?.trim() || projectDescription(project.title, project.description),
+  };
+}
+
+type Gallery = { images: string[]; coverImage?: string | null };
+
+export function projectCover({ images, coverImage }: Gallery) {
+  return coverImage && images.includes(coverImage) ? coverImage : images[0];
+}
+
+// Only sharing previews and structured data use this order. The gallery stays intact.
+export function projectPreviewImages(project: Gallery) {
+  const cover = projectCover(project);
+  if (!cover || project.images[0] === cover) return project.images;
+  return [cover, ...project.images.filter((image) => image !== cover)];
 }

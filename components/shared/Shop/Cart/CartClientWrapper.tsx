@@ -33,7 +33,7 @@ export default function CartClientWrapper({
 
   // ۴. ساختن آبجکت سبد خرید برای پاس دادن به CartSummary
   const optimisticCartObject: Cart = {
-    ...initialCart, // آیدی سبد خرید و بقیه اطلاعات حفظ شود
+    ...initialCart, // اطلاعات نمایشی سبد خرید حفظ شود
     items: optimisticCart, // لیست جدید
     itemsPrice: prices.itemsPrice, // قیمت محاسبه شده جدید
     taxPrice: prices.taxPrice, // مالیات محاسبه شده جدید

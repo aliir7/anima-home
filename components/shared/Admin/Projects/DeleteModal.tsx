@@ -56,19 +56,20 @@ export default function DeleteModal({
     <Dialog
       open={!!id}
       onOpenChange={(open) => {
-        if (!open) onClose();
+        if (!open && !isPending) onClose();
       }}
     >
       <DialogContent dir="rtl" data-admin-dialog-size="compact" className="admin-dialog">
         <DialogHeader>
           <DialogTitle className="text-start">
-            آیا از حذف {type === "project" ? "پروژه" : "محصول"} مطمئن هستید؟
+            {type === "project" ? "پروژه" : "محصول"} به سطل زباله منتقل شود؟
           </DialogTitle>
         </DialogHeader>
+        <p className="text-muted-foreground text-sm">از سایت پنهان می‌شود. فایل‌ها باقی می‌مانند و امکان بازیابی دارید.</p>
         <DialogFooter className="flex justify-end gap-2">
           <Button
             variant="outline"
-            onClick={onClose}
+            onClick={onClose} disabled={isPending}
             className="min-h-11 cursor-pointer rounded-full"
           >
             انصراف
@@ -79,7 +80,7 @@ export default function DeleteModal({
             disabled={isPending}
             className="min-h-11 cursor-pointer rounded-full disabled:cursor-not-allowed"
           >
-            {isPending ? <Spinner className="size-4 motion-reduce:animate-none" /> : "حذف"}
+            {isPending ? <Spinner className="size-4 motion-reduce:animate-none" /> : "انتقال به سطل زباله"}
           </Button>
         </DialogFooter>
       </DialogContent>

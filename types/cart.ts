@@ -4,8 +4,7 @@ import {
 } from "@/lib/validations/cartValidations";
 import z from "zod";
 
-export type Cart = z.infer<typeof insertCartSchema> & {
-  id: string;
+export type Cart = Omit<z.infer<typeof insertCartSchema>, "sessionCartId" | "userId"> & {
   discountAmount?: number;
   couponCode?: string | null;
   couponType?: "percent" | "fixed" | null;

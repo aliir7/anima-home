@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 
 import { ActionResult } from "@/types";
 import { getCurrentSession, requireAdmin } from "../auth/authGuard";
-import { getMyCart } from "./cart.actions";
+import { getMyCart } from "../services/cart.service";
 import { calculateCartPrice } from "../utils/calculateCartPrice";
 import { validateCouponForUser } from "../services/coupon.service";
 import {

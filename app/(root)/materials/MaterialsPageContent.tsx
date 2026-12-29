@@ -1,5 +1,3 @@
-"use client";
-
 import CollectionFrame from "@/components/shared/Page/CollectionFrame";
 import ItemCard from "@/components/shared/Items/ItemCard";
 import PaginationControls from "@/components/shared/Pagination/PaginationControls";

@@ -1,18 +1,13 @@
 import ProductDetailsContent from "@/components/shared/Shop/Product/ProductDetailsContent";
-import {
-  getProductBySeoSlug,
-  getProductBySlug,
-} from "@/db/queries/productQueries";
-import { getMyCart } from "@/lib/actions/cart.actions";
+import { getProductBySeoSlug } from "@/db/queries/productQueries";
+import { getCartItems } from "@/lib/services/cart.service";
+import { getRenderSession } from "@/lib/auth/authGuard";
 import {
   getProductReviews,
   getReviewEligibility,
 } from "@/lib/actions/review.actions";
-import { getCurrentSession } from "@/lib/auth/authGuard";
 import { ROOT_URL } from "@/lib/constants";
-import { brandedSeoTitle } from "@/lib/utils/projectSeo";
-import { getStorageUrl } from "@/lib/utils/urlUtils";
-import { Cart } from "@/types";
+import { absoluteProjectUrl, brandedSeoTitle, breadcrumbSchema, projectImageUrl, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -33,42 +28,34 @@ export async function generateMetadata({
 
   const res = await getProductBySeoSlug(seoSlug);
 
-  if (!res.success || !res.data) {
-    return {
-      title: "محصول پیدا نشد",
-      robots: { index: false, follow: true },
-    };
-  }
+  if (!res.success || !res.data.variants.length) notFound();
 
   const product = res.data;
-
-  const canonical = new URL(`/shop/products/${encodeURIComponent(product.seoSlug || seoSlug)}`, ROOT_URL).href;
-
-  const firstImage = product.variants.at(0)?.images.at(0);
+  const canonical = new URL(`/shop/products/${encodeURIComponent(product.seoSlug)}`, ROOT_URL).href;
+  const title = brandedSeoTitle(product.metaTitle?.trim() || product.title);
+  const description = product.metaDescription?.trim() ||
+    product.shortDescription?.trim() || product.description?.trim() || "";
+  const firstImage = product.variants[0].images.map(projectImageUrl).find(Boolean);
 
   return {
-    title: { absolute: brandedSeoTitle(product.title) },
-    description: product.description ?? "",
-
-    alternates: {
-      canonical,
-    },
-
+    title: { absolute: title },
+    description,
+    alternates: { canonical },
+    robots: { index: product.isIndexable && product.isActive, follow: true },
     openGraph: {
-      title: brandedSeoTitle(product.title),
-      description: product.description ?? "",
+      type: "website",
+      title,
+      description,
       url: canonical,
-
-      images: firstImage
-        ? [
-            {
-              url: getStorageUrl(firstImage),
-              width: 1200,
-              height: 630,
-              alt: product.title,
-            },
-          ]
-        : undefined,
+      locale: "fa_IR",
+      siteName: "آنیما هوم",
+      ...(firstImage ? { images: [{ url: firstImage, alt: product.title }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(firstImage ? { images: [firstImage] } : {}),
     },
   };
 }
@@ -81,16 +68,14 @@ export default async function ProductDetailsPage({
   params,
 }: ProductDetailsPageProps) {
   const { seoSlug } = await params;
-  const productResult = await getProductBySlug(seoSlug);
-  if (!productResult.success || !productResult.data) {
+  const productResult = await getProductBySeoSlug(seoSlug);
+  if (!productResult.success || !productResult.data.variants.length) {
     notFound();
   }
   const product = productResult.data;
-  const session = await getCurrentSession();
-  const userId = session?.user?.id;
-  const cart = (await getMyCart()) as Cart;
-
-  const [reviewsResult, eligibility] = await Promise.all([
+  // Share the verified render session with the header and review eligibility.
+  const [cartItems, reviewsResult, eligibility] = await Promise.all([
+    getRenderSession().then(getCartItems),
     getProductReviews(product.id, 1),
     getReviewEligibility(product.id),
   ]);
@@ -104,14 +89,36 @@ export default async function ProductDetailsPage({
       ? reviewsResult.data.hasMore
       : false;
 
+  const canonical = absoluteProjectUrl(`/shop/products/${encodeURIComponent(product.seoSlug)}`);
+  const schema = [
+    breadcrumbSchema([
+      { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
+      { name: "فروشگاه", url: absoluteProjectUrl("/shop") },
+      { name: product.title, url: canonical },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: product.title,
+      ...(product.description?.trim() ? { description: product.description.trim() } : {}),
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
+      publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
+    },
+  ];
+
   return (
-    <ProductDetailsContent
-      product={product}
-      userId={userId}
-      cart={cart}
-      initialReviews={initialReviews}
-      initialHasMore={initialHasMore}
-      eligibility={eligibility}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }} />
+      <ProductDetailsContent
+        product={product}
+        cartItems={cartItems}
+        initialReviews={initialReviews}
+        initialHasMore={initialHasMore}
+        eligibility={eligibility}
+      />
+    </>
   );
 }

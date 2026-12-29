@@ -28,10 +28,7 @@ import { revalidatePath } from "next/cache";
 import { insertCategorySchema } from "../validations/categoryValidations";
 import { calculateProductPrice } from "../utils/calculateProductPrice";
 import { requireAdmin } from "../auth/authGuard";
-import {
-  deleteStorageFiles,
-  resolveStorageKey,
-} from "../services/storage.service";
+import { changeTrashState } from "../services/catalogTrash";
 
 // =================================================================
 // CREATE PRODUCT CATEGORY ACTION
@@ -372,7 +369,7 @@ export async function updateProductAction(
     );
 
     await db.transaction(async (tx) => {
-      await tx
+      const [updated] = await tx
         .update(products)
         .set({
           title,
@@ -386,7 +383,9 @@ export async function updateProductAction(
           isIndexable,
           isActive,
         })
-        .where(eq(products.id, productId));
+        .where(and(eq(products.id, productId), eq(products.deletionStatus, "active")))
+        .returning({ id: products.id });
+      if (!updated) throw new Error("محصول در دسترس نیست");
 
       await tx
         .update(productVariants)
@@ -421,87 +420,17 @@ export async function updateProductAction(
 }
 
 // =================================================================
-// DELETE PRODUCT ACTION - COMPLETED
-// =================================================================
-export async function deleteProductAction(
-  productId: string,
-): Promise<ActionResult<unknown>> {
-  try {
-    // 🔒 این عملیات فقط برای ادمین مجاز است
-    await requireAdmin();
-
-    if (!productId) {
-      return {
-        success: false,
-        error: {
-          type: "custom",
-          message: formatError("شناسه محصول نامعتبر است"),
-        },
-      };
-    }
-
-    // 1. یافتن تمام واریانت‌های محصول برای استخراج آدرس فایل‌ها
-    const variantsToDelete = await db
-      .select({ images: productVariants.images })
-      .from(productVariants)
-      .where(eq(productVariants.productId, productId));
-
-    // 2. تجمیع تمام لینک‌های تصاویر از همه واریانت‌ها
-    const allImageUrls = variantsToDelete.flatMap((variant) =>
-      Array.isArray(variant.images) ? variant.images : [],
-    );
-
-    // 3. حذف فایل‌ها از فضای ابری (Storage) — مستقیم از سرویس داخلی،
-    // بدون fetch به endpoint خودمان (چون کوکی سشن را همراه نمی‌آورد)
-    const fileKeys = allImageUrls
-      .filter((url): url is string => typeof url === "string")
-      .map(resolveStorageKey)
-      .filter((key): key is string => key !== null);
-
-    if (fileKeys.length > 0) {
-      try {
-        await deleteStorageFiles(fileKeys);
-      } catch (storageErr) {
-        console.error("File Deletion Error:", storageErr);
-        throw new Error(
-          storageErr instanceof Error
-            ? storageErr.message
-            : "خطا در حذف فایل‌ها از فضای ابری",
-        );
-      }
-    }
-
-    // 4. حذف رکورد از دیتابیس
-    // نکته مهم: این کد فرض می‌کند که در تعریف schema شما برای جدول productVariants
-    // روی ستون productId یک foreign key با onDelete: 'cascade' تعریف شده است.
-    // این باعث می‌شود با حذف محصول، تمام واریانت‌های مرتبط با آن نیز خودکار حذف شوند.
-    await db.delete(products).where(eq(products.id, productId));
-
-    // 5. پاک کردن کش و بازگشت پیام موفقیت
-    revalidatePath("/admin/products");
-    return { success: true, data: { message: "محصول با موفقیت حذف شد" } };
-  } catch (err) {
-    console.error("Delete Product Error:", err);
-    return {
-      success: false,
-      error: {
-        type: "custom",
-        message: formatError(err),
-      },
-    };
-  }
+export async function deleteProductAction(productId: string) {
+  await requireAdmin();
+  return changeTrashState("product", productId);
 }
-
-// =================================================================
-// UPDATE PRODUCT ACTION
-// =================================================================
 
 export async function getProductById(
   productId: string,
 ): Promise<ActionResult<ProductWithRelations | null>> {
   try {
     const product = await db.query.products.findFirst({
-      where: eq(products.id, productId),
+      where: and(eq(products.id, productId), eq(products.deletionStatus, "active")),
 
       with: {
         variants: true,
@@ -551,7 +480,7 @@ export async function getProductById(
 
 export async function findProductWithVariants(productId: string) {
   return db.query.products.findFirst({
-    where: eq(products.id, productId),
+    where: and(eq(products.id, productId), eq(products.deletionStatus, "active")),
     with: {
       variants: true,
     },

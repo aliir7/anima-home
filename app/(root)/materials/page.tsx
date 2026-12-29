@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { collectionMetadata, collectionPath, parseCollectionPage } from "@/lib/utils/collectionSeo";
 import MaterialsPageContent from "./MaterialsPageContent";
-import { absoluteProjectUrl, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
+import { absoluteProjectUrl, breadcrumbSchema, serializeProjectJsonLd } from "@/lib/utils/projectSeo";
 
 export const revalidate = 86400; // 1 day
 
@@ -30,7 +30,7 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
   const materialsId = params.id ?? "";
   const [materialsResult, totalCount] = await Promise.all([
     getAllMaterials({ page: currentPage, pageSize: PAGE_SIZE }),
-    getMaterialsCount(materialsId),
+    getMaterialsCount(),
   ]);
 
   if (!materialsResult.success) {
@@ -54,7 +54,22 @@ async function MaterialsPage({ searchParams }: MaterialsPageProps) {
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
   const url = absoluteProjectUrl(collectionPath("/materials", currentPage, { id: materialsId }));
-  const schema = { "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${url}#webpage`, url, name: "کاتالوگ متریال آنیما هوم", inLanguage: "fa-IR" };
+  const schema = [
+    breadcrumbSchema([
+      { name: "صفحه اصلی", url: absoluteProjectUrl("/") },
+      { name: "متریال", url },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${url}#webpage`,
+      url,
+      name: "کاتالوگ متریال آنیما هوم",
+      inLanguage: "fa-IR",
+      isPartOf: { "@id": `${absoluteProjectUrl("/")}#website` },
+      publisher: { "@id": `${absoluteProjectUrl("/")}#organization` },
+    },
+  ];
   return (
     <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProjectJsonLd(schema) }} />

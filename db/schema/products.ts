@@ -1,3 +1,4 @@
+import { catalogDeletion, deletionCheck } from "./catalogDeletion";
 import {
   pgTable,
   text,
@@ -11,6 +12,7 @@ import {
 import { productCategories } from "./productCategories";
 
 export const products = pgTable("products", {
+  ...catalogDeletion(),
   id: uuid("id").defaultRandom().primaryKey(),
 
   categoryId: uuid("category_id")
@@ -36,4 +38,4 @@ export const products = pgTable("products", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),
-});
+}, () => [deletionCheck("products_deletion_state")]);

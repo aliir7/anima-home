@@ -11,15 +11,11 @@ import {
 } from "../validations/projectsValidations";
 import { db } from "@/db";
 import { projects } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 
-import { revalidatePath } from "next/cache";
 import { generateUniqueSlug } from "../utils/generateSlug";
 import { requireAdmin } from "../auth/authGuard";
-import {
-  deleteStorageFiles,
-  resolveStorageKey,
-} from "../services/storage.service";
+import { changeTrashState, revalidateCatalog } from "../services/catalogTrash";
 
 // action for create project
 export async function createProject(
@@ -77,13 +73,13 @@ export async function createProject(
     const [newProject] = await db
       .insert(projects)
       .values({
-        ...data,
+        ...validated.data,
         slug,
         seoSlug: seoSlug,
       })
       .returning();
 
-    revalidatePath("/admin/projects");
+    revalidateCatalog("project");
     return { success: true, data: newProject };
   } catch (error) {
     console.log(error);
@@ -129,6 +125,15 @@ export async function updateProject(
       };
     }
 
+    // A partial edit may send only the cover or only the gallery.
+    const images = validated.data.images ?? existing.images;
+    const requestedCover = validated.data.coverImage;
+    if (requestedCover && (!Array.isArray(images) || !images.includes(requestedCover))) {
+      return { success: false, error: { type: "custom", message: "تصویر کاور در گالری پروژه نیست." } };
+    }
+    const removedCover = validated.data.images && existing.coverImage &&
+      !validated.data.images.includes(existing.coverImage);
+
     // اگر seoSlug تغییر کرده بود چک کنیم یکتا باشه
     if (seoSlug && seoSlug !== existing.seoSlug) {
       const [seoExists] = await db
@@ -158,16 +163,19 @@ export async function updateProject(
       newSlug = await generateUniqueSlug(title);
     }
 
-    await db
+    const [updated] = await db
       .update(projects)
       .set({
         ...validated.data,
+        coverImage: requestedCover === undefined && removedCover ? null : requestedCover,
         slug: newSlug,
         seoSlug: seoSlug,
       })
-      .where(eq(projects.id, id));
+      .where(and(eq(projects.id, id), eq(projects.deletionStatus, "active")))
+      .returning({ id: projects.id });
+    if (!updated) throw new Error("پروژه در دسترس نیست");
 
-    revalidatePath("/admin/projects");
+    revalidateCatalog("project");
     return { success: true, data: "پروژه با موفقیت ویرایش شد" };
   } catch (error) {
     console.log(error);
@@ -178,55 +186,7 @@ export async function updateProject(
   }
 }
 
-//delete project action
-export async function deleteProject(id: string): Promise<ActionResult<string>> {
-  try {
-    // 🔒 این عملیات فقط برای ادمین مجاز است
-    await requireAdmin();
-
-    const [project] = await db
-      .select()
-      .from(projects)
-      .where(eq(projects.id, id));
-
-    if (!project) {
-      return {
-        success: false,
-        error: { type: "custom", message: "پروژه یافت نشد" },
-      };
-    }
-
-    const images: string[] = Array.isArray(project.images)
-      ? project.images
-      : [];
-    const videos: string[] = Array.isArray(project.videos)
-      ? project.videos
-      : [];
-
-    // فقط فایل‌هایی که واقعاً روی باکت ما ذخیره شدن حذف می‌کنیم — مستقیم
-    // از سرویس داخلی، بدون fetch به endpoint خودمان
-    const fileKeys = [...images, ...videos]
-      .filter((url): url is string => typeof url === "string")
-      .map(resolveStorageKey)
-      .filter((key): key is string => key !== null);
-
-    if (fileKeys.length > 0) {
-      await deleteStorageFiles(fileKeys);
-    }
-
-    await db.delete(projects).where(eq(projects.id, id));
-    revalidatePath("/admin/projects");
-
-    return {
-      success: true,
-      data: "پروژه با موفقیت حذف شد",
-      message: "پروژه با موفقیت حذف شد",
-    };
-  } catch (error) {
-    console.error("❌ خطا در حذف پروژه:", error);
-    return {
-      success: false,
-      error: { type: "custom", message: "خطا در حذف پروژه" },
-    };
-  }
+export async function deleteProject(id: string) {
+  await requireAdmin();
+  return changeTrashState("project", id);
 }

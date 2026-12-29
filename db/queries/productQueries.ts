@@ -33,6 +33,7 @@ export async function getAllProducts({
 
     // ترکیب فیلتر دسته‌بندی و جستجو با هم (هر دو با AND، هرکدام اختیاری)
     const whereClause = and(
+      eq(products.deletionStatus, "active"),
       categoryId ? eq(products.categoryId, categoryId) : undefined,
       query ? ilike(products.title, `%${query}%`) : undefined,
     );
@@ -114,6 +115,7 @@ export async function getProductsCount(
 ): Promise<number> {
   try {
     const whereClause = and(
+      eq(products.deletionStatus, "active"),
       categoryId ? eq(products.categoryId, categoryId) : undefined,
       query ? ilike(products.title, `%${query}%`) : undefined,
     );
@@ -136,7 +138,7 @@ export async function getProductBySlug(
 ): Promise<ActionResult<ProductWithRelations | null>> {
   try {
     const product = await db.query.products.findFirst({
-      where: eq(products.seoSlug, seoSlug),
+      where: and(eq(products.deletionStatus, "active"), eq(products.seoSlug, seoSlug)),
 
       with: {
         variants: true,
@@ -188,7 +190,7 @@ export const getProductBySeoSlug = cache(
   async (seoSlug: string): Promise<QueryResult<ProductWithRelations>> => {
     try {
       const product = await db.query.products.findFirst({
-        where: eq(products.seoSlug, seoSlug),
+        where: and(eq(products.deletionStatus, "active"), eq(products.seoSlug, seoSlug)),
 
         with: {
           variants: true,

@@ -11,7 +11,7 @@ import {
 } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth/authGuard";
 import { ActionResult, AdminSearchResult } from "@/types";
-import { ilike, or } from "drizzle-orm";
+import { and, eq, ilike, or } from "drizzle-orm";
 import { z } from "zod";
 
 const adminSearchSchema = z.string().trim().min(1).max(100);
@@ -69,12 +69,12 @@ export async function searchAdminAction(
           seoSlug: products.seoSlug,
         })
         .from(products)
-        .where(
+        .where(and(eq(products.deletionStatus, "active"),
           or(
             ilike(products.title, pattern),
             ilike(products.brand, pattern),
             ilike(products.seoSlug, pattern),
-          ),
+          )),
         )
         .limit(MAX_RESULTS_PER_TYPE),
 
@@ -145,7 +145,7 @@ export async function searchAdminAction(
         })
         .from(projects)
         .where(
-          or(ilike(projects.title, pattern), ilike(projects.seoSlug, pattern)),
+          and(eq(projects.deletionStatus, "active"), or(ilike(projects.title, pattern), ilike(projects.seoSlug, pattern))),
         )
         .limit(MAX_RESULTS_PER_TYPE),
     ]);

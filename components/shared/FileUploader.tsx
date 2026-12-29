@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
@@ -14,6 +14,8 @@ type FileUploaderProps = {
   multiple?: boolean;
   folderName: string;
   onUploaded: (files: { url: string; key: string }[]) => void;
+  disabled?: boolean;
+  onPendingChange?: (pending: boolean) => void;
 };
 
 function FileUploader({
@@ -22,15 +24,23 @@ function FileUploader({
   multiple = false,
   folderName,
   onUploaded,
+  disabled = false,
+  onPendingChange,
 }: FileUploaderProps) {
+  const inputId = useId();
   const [files, setFiles] = useState<File[]>([]);
   const [progress, setProgress] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
+
+  useEffect(() => {
+    onPendingChange?.(files.length > 0 || isUploading);
+  }, [files.length, isUploading, onPendingChange]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
     const selected = Array.from(e.target.files);
     setFiles((prev) => (multiple ? [...prev, ...selected] : selected));
+    e.target.value = "";
   };
 
   const handleRemoveFile = (index: number) => {
@@ -38,7 +48,7 @@ function FileUploader({
   };
 
   const handleUpload = () => {
-    if (files.length === 0) return;
+    if (files.length === 0 || isUploading || disabled) return;
 
     const formData = new FormData();
     files.forEach((file) => formData.append("files", file));
@@ -79,14 +89,15 @@ function FileUploader({
 
   return (
     <div className="space-y-3">
-      <Label>{label}</Label>
+      <Label htmlFor={inputId}>{label}</Label>
       <Input
+        id={inputId}
         type="file"
         accept={accept}
         className="outline-light dark:outline-dark rounded-full"
         multiple={multiple}
         onChange={handleFileChange}
-        disabled={isUploading}
+        disabled={isUploading || disabled}
       />
       {files.length > 0 && (
         <ul className="space-y-1">
@@ -99,6 +110,8 @@ function FileUploader({
               <Button
                 size="icon"
                 variant="ghost"
+                disabled={isUploading || disabled}
+                aria-label={`حذف فایل ${file.name}`}
                 onClick={() => handleRemoveFile(index)}
                 type="button"
               >
@@ -116,8 +129,9 @@ function FileUploader({
       )}
       {files.length > 0 && (
         <Button
+          type="button"
           onClick={handleUpload}
-          disabled={isUploading}
+          disabled={isUploading || disabled}
           variant={isUploading ? "secondary" : "default"}
         >
           {isUploading ? "در حال آپلود..." : "آپلود فایل‌ها"}

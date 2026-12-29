@@ -21,7 +21,7 @@ function ItemCard({
 }: ItemCardProps) {
   const firstImage = typeof imageUrl === "string" ? imageUrl : imageUrl?.[0];
   if (!firstImage) return null;
-  const imageSrc = getStorageUrl(firstImage);
+  const imageSrc = getSafeImageSrc(firstImage);
   const external = /^https?:\/\//i.test(href);
   const Destination = external ? "a" : Link;
 
