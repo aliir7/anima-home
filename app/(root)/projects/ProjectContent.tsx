@@ -1,8 +1,11 @@
-import Link from "next/link";
-import { categoryLandingPath, type ProjectCategoryLanding } from "@/lib/seo/projectCategoryLandings";
 import CollectionFrame from "@/components/shared/Page/CollectionFrame";
 import ProjectList from "@/components/shared/Wrapper/ProjectList";
+import {
+  categoryLandingPath,
+  type ProjectCategoryLanding,
+} from "@/lib/seo/projectCategoryLandings";
 import { Category, ProjectWithCategory } from "@/types";
+import Link from "next/link";
 
 type ProjectContentProps = {
   categories: Category[];
@@ -20,10 +23,21 @@ function ProjectContent({
   totalPages,
 }: ProjectContentProps) {
   return (
-    <CollectionFrame label="پروژه‌ها" eyebrow="SELECTED PROJECTS" heading={currentPage > 1 ? `پروژه‌های آنیماهوم؛ از ایده تا واقعیت - صفحه ${currentPage.toLocaleString("fa-IR")}` : "پروژه‌های آنیماهوم؛ از ایده تا واقعیت"} intro="نمونه‌هایی از طراحی و اجرای کابینت و دکوراسیون داخلی توسط تیم آنیماهوم.">
+    <CollectionFrame
+      label="پروژه‌ها"
+      eyebrow="SELECTED PROJECTS"
+      heading={
+        currentPage > 1
+          ? `پروژه‌های آنیماهوم؛ از ایده تا واقعیت - صفحه ${currentPage.toLocaleString("fa-IR")}`
+          : "پروژه‌های آنیماهوم؛ از ایده تا واقعیت"
+      }
+      intro="نمونه‌هایی از طراحی و اجرای کابینت و دکوراسیون داخلی توسط تیم آنیماهوم."
+    >
       {eligibleLandings.length > 0 && (
         <nav aria-label="دسته‌بندی پروژه‌ها" className="space-y-3">
-          <h2 className="text-foreground font-semibold">پروژه‌ها بر اساس نوع طراحی</h2>
+          <h2 className="text-foreground font-semibold">
+            پروژه‌ها بر اساس نوع طراحی
+          </h2>
           <ul className="flex flex-wrap gap-2">
             {eligibleLandings.map((landing) => (
               <li key={landing.id}>

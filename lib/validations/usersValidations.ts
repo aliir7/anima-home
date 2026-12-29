@@ -1,5 +1,6 @@
 import { users } from "@/db/schema";
 import { createInsertSchema } from "drizzle-zod";
+export { contactFormSchema } from "./contactValidations";
 import { z } from "zod/v4";
 
 // ساخت اسکیمای اصلی از جدول users
@@ -59,5 +60,3 @@ export const changePasswordSchema = z
 export const changeEmailSchema = z.object({
   newEmail: z.email("ایمیل معتبر نیست"),
 });
-
-export { contactFormSchema } from "./contactValidations";
