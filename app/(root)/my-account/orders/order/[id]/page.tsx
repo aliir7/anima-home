@@ -1,3 +1,4 @@
+import { OrderTools } from "@/components/shared/Account/OrderTools";
 import RetryPaymentButton from "@/components/shared/Shop/Order/RetryPaymentButton";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -86,6 +87,8 @@ export default async function UserOrderDetailsPage({
           </Badge>
         </div>
       </div>
+
+      <OrderTools id={order.id} />
 
       <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-3 xl:gap-6">
         {/* ستون راست: اطلاعات سفارش و آدرس */}

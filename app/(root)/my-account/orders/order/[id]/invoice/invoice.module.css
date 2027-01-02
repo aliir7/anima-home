@@ -1,0 +1,22 @@
+@media print {
+  :global(body):has(.invoice) :global(*):has(.invoice) {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  :global(body):has(.invoice) :global(*):not(:has(.invoice)):not(.invoice):not(.invoice *) {
+    display: none !important;
+  }
+  .invoice {
+    background: white;
+    color: black;
+    border: none;
+    padding: 0;
+  }
+  .invoice tr, .invoice dl {
+    break-inside: avoid;
+  }
+}
