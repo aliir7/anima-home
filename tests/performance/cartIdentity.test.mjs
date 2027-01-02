@@ -168,6 +168,7 @@ test("order creation reads only the verified account cart and rejects an unauthe
     "../auth/authGuard": { getCurrentSession: async () => session },
     "../services/cart.service": { getMyCart: async (value) => { reads.push(value); return undefined; } },
     "./user.actions": { getUserById: () => assert.fail("empty cart must stop checkout") },
+    "../services/address-book": { checkoutAddress: () => assert.fail("empty cart must stop checkout") },
     "../services/order.service": {},
     "../services/coupon.service": {},
     "../validations/orderValidations": {},

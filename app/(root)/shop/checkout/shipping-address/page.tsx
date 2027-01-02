@@ -1,10 +1,10 @@
+import AddressBook from "@/components/shared/Account/AddressBook";
+import { db } from "@/db";
+import { addressBook } from "@/lib/services/address-book";
 import { Metadata } from "next";
-import { getUserById } from "@/lib/actions/user.actions";
 import { getCurrentSession } from "@/lib/auth/authGuard";
 import { redirect } from "next/navigation";
 import CheckoutSteps from "@/components/shared/Shop/Checkout/CheckoutSteps";
-import { ShippingAddress } from "@/types";
-import ShippingAddressForm from "@/components/shared/Shop/Checkout/ShippingAddressForm";
 
 export const metadata: Metadata = {
   title: "آدرس ارسال سفارش",
@@ -18,12 +18,13 @@ async function CheckoutPage() {
     redirect("/sign-in");
   }
 
-  const user = await getUserById();
+  const items = await addressBook(db,session.user.id);
 
   return (
     <section className="wrapper">
       <CheckoutSteps current={1} />
-      <ShippingAddressForm address={user.address as ShippingAddress} />
+      <h1 className="mb-6 text-center text-xl font-bold">انتخاب آدرس ارسال</h1>
+      <AddressBook items={items} checkout />
     </section>
   );
 }

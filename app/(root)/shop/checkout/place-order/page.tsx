@@ -16,7 +16,9 @@ import { getUserById } from "@/lib/actions/user.actions";
 import { getRenderSession } from "@/lib/auth/authGuard";
 import formatPrice from "@/lib/utils/formatPrice";
 import { getStorageUrl } from "@/lib/utils/urlUtils";
-import { CartItem, ShippingAddress } from "@/types";
+import { db } from "@/db";
+import { checkoutAddress } from "@/lib/services/address-book";
+import { CartItem } from "@/types";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
   title: "ثبت نهایی سفارش",
 };
 
-async function PlaceOrderPage() {
+async function PlaceOrderPage({searchParams}:{searchParams:Promise<{address?:string}>}) {
   const session = await getRenderSession();
   const userId = session?.user?.id;
 
@@ -36,15 +38,16 @@ async function PlaceOrderPage() {
   const user = await getUserById();
 
   if (!cart || (cart.items as CartItem[]).length === 0) redirect("/shop/cart");
-  if (!user.address) redirect("/shop/checkout/shipping-address");
-  if (!user.paymentMethod) redirect("/shop/checkout/payment-method");
+  const selection=await checkoutAddress(db,userId,(await searchParams).address);
+  if (!selection?.address) redirect("/shop/checkout/shipping-address");
+  if (!user.paymentMethod) redirect(`/shop/checkout/payment-method?address=${selection.key}`);
 
-  const userAddress = user.address as ShippingAddress;
+  const userAddress = selection.address;
 
   return (
     // تغییر 1: ریسپانسیو کردن پدینگ‌ها برای جلوگیری از هدر رفتن فضا در موبایل و جلوگیری از اسکرول افقی کل صفحه
     <section className="wrapper w-full max-w-full overflow-hidden px-3 py-8 md:px-6 md:py-12">
-      <CheckoutSteps current={3} />
+      <CheckoutSteps current={3} addressKey={selection.key} />
 
       <h2 className="text-primary py-4 text-xl font-semibold md:text-2xl">
         بررسی نهایی و ثبت سفارش
@@ -101,7 +104,7 @@ async function PlaceOrderPage() {
                     ? "پرداخت آنلاین (درگاه بانکی)"
                     : "کارت به کارت"}
                 </p>
-                <Link href="/shop/checkout/payment-method">
+                <Link href={`/shop/checkout/payment-method?address=${selection.key}`}>
                   <Button
                     variant="outline"
                     size="sm"
@@ -226,7 +229,7 @@ async function PlaceOrderPage() {
                 </span>
               </div>
 
-              <PlaceOrderForm />
+              <PlaceOrderForm addressKey={selection.key} />
             </CardContent>
           </Card>
         </div>

@@ -8,13 +8,13 @@ import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 
-function PlaceOrderForm() {
+function PlaceOrderForm({addressKey}:{addressKey:string}) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
   const handleSubmit = async () => {
     startTransition(async () => {
-      const res = await createOrderAndHandlePayment();
+      const res = await createOrderAndHandlePayment(addressKey);
 
       if (!res?.success) {
         // ✅ اینجا یک پیام پیش‌فرض قرار می‌دهیم تا اگر سرور message نداد، توست خالی نشود

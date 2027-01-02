@@ -9,6 +9,7 @@ import {
 } from "@/types";
 import { getCurrentSession, requireAdmin } from "../auth/authGuard";
 import { getMyCart } from "../services/cart.service";
+import { checkoutAddress } from "../services/address-book";
 import { getUserById } from "./user.actions";
 import { updateOrderToPaid } from "../services/order.service";
 import { validateCouponForUser } from "../services/coupon.service";
@@ -41,7 +42,7 @@ import {
 // 1. CREATE ORDER (ایجاد سفارش اولیه)
 // =================================================================
 
-export async function createOrder(): Promise<ActionResult<string>> {
+export async function createOrder(addressKey?:string): Promise<ActionResult<string>> {
   try {
     const session = await getCurrentSession();
     if (!session?.user?.id) throw new Error("لطفا ابتدا وارد حساب کاربری شوید");
@@ -63,7 +64,8 @@ export async function createOrder(): Promise<ActionResult<string>> {
     }
 
     const user = await getUserById();
-    if (!user.address) {
+    const selected = await checkoutAddress(db,userId,addressKey);
+    if (!selected?.address) {
       return {
         success: false,
         message: "لطفا آدرس خود را تکمیل کنید",
@@ -77,7 +79,7 @@ export async function createOrder(): Promise<ActionResult<string>> {
 
     // address validations
     const addressValidationResult = shippingAddressSchema.safeParse(
-      user.address,
+      selected.address,
     );
     if (!addressValidationResult.success) {
       return {
@@ -118,7 +120,7 @@ export async function createOrder(): Promise<ActionResult<string>> {
     const orderData = insertOrderSchema.parse({
       userId: userId, // اصلاح شد
       refNumber,
-      shippingAddress: user.address,
+      shippingAddress: addressValidationResult.data,
       paymentMethod: user.paymentMethod || PAYMENT_METHOD.ONLINE,
       itemsPrice: cart.itemsPrice,
       taxPrice: cart.taxPrice,
@@ -211,12 +213,12 @@ export async function createOrder(): Promise<ActionResult<string>> {
 // =================================================================
 // 2. CREATE ORDER AND HANDLE PAYMENT (مدیریت پرداخت و هدایت نهایی)
 // =================================================================
-export async function createOrderAndHandlePayment(): Promise<
+export async function createOrderAndHandlePayment(addressKey?:string): Promise<
   ActionResult<any>
 > {
   try {
     // ۱. ساخت سفارش (این مرحله دیتا را در جدول orders و orderItems ثبت می‌کند)
-    const orderRes = await createOrder();
+    const orderRes = await createOrder(addressKey);
 
     if (!orderRes.success || !orderRes.redirectTo) {
       return {

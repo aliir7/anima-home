@@ -28,10 +28,11 @@ import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 
 type PaymentMethodFormProps = {
+  addressKey?:string;
   preferredPaymentMethod: PaymentMethod | null;
 };
 
-function PaymentMethodForm({ preferredPaymentMethod }: PaymentMethodFormProps) {
+function PaymentMethodForm({ preferredPaymentMethod, addressKey }: PaymentMethodFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -55,7 +56,7 @@ function PaymentMethodForm({ preferredPaymentMethod }: PaymentMethodFormProps) {
       }
 
       showSuccessToast(res.message || "روش پرداخت ثبت شد", "bottom-right");
-      router.push("/shop/checkout/place-order");
+      router.push("/shop/checkout/place-order"+(addressKey ? "?address="+encodeURIComponent(addressKey) : ""));
     });
   };
 

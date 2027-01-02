@@ -3,6 +3,7 @@ import Link from "next/link";
 import React from "react";
 
 type CheckoutStepsProps = {
+  addressKey?:string;
   current: 1 | 2 | 3;
 };
 
@@ -13,7 +14,7 @@ const steps = [
   { id: 3, title: "ثبت سفارش", link: "/shop/checkout/place-order" },
 ];
 
-function CheckoutSteps({ current }: CheckoutStepsProps) {
+function CheckoutSteps({ current,addressKey }: CheckoutStepsProps) {
   return (
     <div className="mb-8 flex w-full justify-center px-4">
       <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
@@ -24,7 +25,7 @@ function CheckoutSteps({ current }: CheckoutStepsProps) {
           return (
             <React.Fragment key={step.id}>
               <Link
-                href={isClickable ? step.link : "#"}
+                href={isClickable ? step.link+(addressKey && step.id>1 ? "?address="+encodeURIComponent(addressKey):"") : "#"}
                 className={cn(
                   "flex items-center gap-2 transition-opacity md:gap-3",
                   // اگر مرحله آینده است، موس غیرفعال شود و کمی کمرنگ شود

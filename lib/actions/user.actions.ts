@@ -5,7 +5,6 @@ import {
   ContactFormValues,
   PaymentMethod,
   PaymentMethodFormValues,
-  ShippingAddress,
   UsersPaginatedData,
 } from "@/types";
 import { contactFormSchema } from "../validations/contactValidations";
@@ -16,7 +15,6 @@ import { users } from "@/db/schema";
 import { getCurrentSession, requireAdmin } from "../auth/authGuard";
 import {
   paymentMethodSchema,
-  shippingAddressSchema,
 } from "../validations/orderValidations";
 import { formatError } from "../utils/formatError";
 import { checkRateLimit, rateLimitMessage } from "../rate-limit";
@@ -126,65 +124,6 @@ export async function getUserById() {
 }
 
 // =================================================================
-//  UPDATE USER ADDRESS
-// =================================================================
-
-export async function updateUserAddress(
-  data: ShippingAddress,
-): Promise<ActionResult<string>> {
-  try {
-    const session = await getCurrentSession();
-    const userId = session?.user?.id;
-
-    // find user by id
-    const currentUser = await db.query.users.findFirst({
-      where: eq(users.id, userId!),
-    });
-
-    if (!currentUser) {
-      throw new Error("کاربر یافت نشد");
-    }
-
-    // address validation
-    const validation = shippingAddressSchema.safeParse(data);
-
-    if (!validation.success) {
-      return {
-        success: false,
-        message: formatError(validation.error.issues),
-        error: {
-          type: "zod",
-          issues: validation.error.issues,
-        },
-      };
-    }
-    const address = validation.data;
-
-    // update address
-    await db
-      .update(users)
-      .set({
-        address,
-      })
-      .where(eq(users.id, currentUser.id));
-
-    return {
-      success: true,
-      message: `آدرس شما با موفقیت ثبت شد`,
-    };
-  } catch (err) {
-    return {
-      success: false,
-      message: formatError(err),
-      error: {
-        type: "custom",
-        message: formatError(err),
-      },
-    };
-  }
-}
-
-// =================================================================
 //  UPDATE USER PAYMENT METHOD
 // =================================================================
 
@@ -195,9 +134,9 @@ export async function updateUserPaymentMethod(
     const session = await getCurrentSession();
     const userId = session?.user?.id;
 
-    // find user by id
+    if (!userId) throw new Error("ابتدا وارد حساب شوید");
     const currentUser = await db.query.users.findFirst({
-      where: eq(users.id, userId!),
+      where: eq(users.id, userId),
     });
 
     if (!currentUser) {
@@ -229,7 +168,7 @@ export async function updateUserPaymentMethod(
 
     return {
       success: true,
-      message: `آدرس شما با موفقیت ثبت شد`,
+      message: `روش پرداخت با موفقیت ثبت شد`,
     };
   } catch (err) {
     return {

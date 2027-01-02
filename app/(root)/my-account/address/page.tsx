@@ -1,10 +1,10 @@
+import AddressBook from "@/components/shared/Account/AddressBook";
+import { db } from "@/db";
+import { addressBook } from "@/lib/services/address-book";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import AccountAddressForm from "@/components/shared/Account/AccountAddressForm";
-import { getUserById } from "@/lib/actions/user.actions";
 import { getCurrentSession } from "@/lib/auth/authGuard";
-import { ShippingAddress } from "@/types";
 
 export const metadata: Metadata = {
   title: "آدرس",
@@ -19,7 +19,7 @@ async function AddressSettingsPage() {
     redirect("/");
   }
 
-  const user = await getUserById();
+  const items = await addressBook(db,session.user.id);
 
   return (
     <section className="space-y-6">
@@ -27,7 +27,7 @@ async function AddressSettingsPage() {
         آدرس
       </h2>
 
-      <AccountAddressForm address={user.address as ShippingAddress | null} />
+      <AddressBook items={items} />
     </section>
   );
 }

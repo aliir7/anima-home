@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { updateUserAddress } from "@/lib/actions/user.actions";
+import { useRouter } from "next/navigation";
+import { addressAction } from "@/lib/actions/address.actions";
 import { shippingAddressDefaultValues } from "@/lib/constants";
 import { showErrorToast, showSuccessToast } from "@/lib/utils/showToastMessage";
 import { shippingAddressSchema } from "@/lib/validations/orderValidations";
@@ -24,9 +25,12 @@ import { ShippingAddress } from "@/types";
 
 type AccountAddressFormProps = {
   address: ShippingAddress | null;
+  addressKey?: string;
+  checkout?: boolean;
 };
 
-function AccountAddressForm({ address }: AccountAddressFormProps) {
+function AccountAddressForm({ address, addressKey, checkout }: AccountAddressFormProps) {
+  const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<ShippingAddress>({
@@ -37,14 +41,13 @@ function AccountAddressForm({ address }: AccountAddressFormProps) {
 
   const onSubmit: SubmitHandler<ShippingAddress> = (values) => {
     startTransition(async () => {
-      const res = await updateUserAddress(values);
-
-      if (!res.success) {
-        showErrorToast(res.message || "خطایی رخ داد", "top-right");
+      const key = await addressAction({action:"save",key:addressKey,address:values});
+      if (!key) {
+        showErrorToast("آدرس تکراری یا نامعتبر است یا تغییر کرده است.", "top-right");
         return;
       }
-
-      showSuccessToast(res.message || "آدرس با موفقیت ثبت شد", "bottom-right");
+      showSuccessToast("آدرس ذخیره شد.", "bottom-right");
+      if (checkout) router.push("/shop/checkout/payment-method?address="+key);
     });
   };
 
@@ -155,7 +158,7 @@ function AccountAddressForm({ address }: AccountAddressFormProps) {
               type="submit"
               disabled={isPending}
             >
-              {isPending ? "در حال ثبت..." : "ذخیره آدرس"}
+              {isPending ? "در حال ثبت..." : checkout ? "ذخیره و ادامه خرید" : "ذخیره آدرس"}
             </Button>
           </CardContent>
         </Card>

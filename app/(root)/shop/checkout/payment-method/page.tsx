@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "روش پرداخت",
 };
 
-async function PaymentMethodPage() {
+async function PaymentMethodPage({searchParams}:{searchParams:Promise<{address?:string}>}) {
   const session = await getCurrentSession();
   const userId = session?.user?.id;
 
@@ -18,13 +18,14 @@ async function PaymentMethodPage() {
     redirect("/sign-in");
   }
 
+  const {address}=await searchParams;
   const user = await getUserById();
 
   return (
     <section className="wrapper px-6 py-12">
-      <CheckoutSteps current={2} />
+      <CheckoutSteps current={2} addressKey={address} />
       <PaymentMethodForm
-        preferredPaymentMethod={user.paymentMethod as PaymentMethod}
+        addressKey={address} preferredPaymentMethod={user.paymentMethod as PaymentMethod}
       />
     </section>
   );

@@ -18,3 +18,4 @@ export { reviews } from "./reviews";
 export { coupons, couponTypeEnum } from "./coupons";
 export { couponUsages } from "./couponUsages";
 export { siteSettings } from "./siteSettings";
+export { customerAddresses } from "./customerAddresses";
