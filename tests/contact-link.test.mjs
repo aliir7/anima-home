@@ -11,6 +11,12 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { phoneNumber } from "better-auth/plugins";
 import * as schema from "../db/schema/index.ts";
+import {
+  customerOverview,
+  customerAccess,
+  revokeDevice,
+  saveCustomerName,
+} from "../lib/services/customer-account.ts";
 import { linkContact } from "../lib/services/contact-link.ts";
 import { tempEmail, contactEmail } from "../lib/auth/contact.ts";
 import { guardContact } from "../lib/auth/contact-guard.ts";
@@ -342,6 +348,121 @@ test("customer login methods", async (t) => {
       );
       assert.equal((await login(target)).user.id, claimant.user.id);
       assert.equal((await login(old)).user.id, who.userId);
+    },
+  );
+
+  await t.test(
+    "profile accepts compound names and counts only owner orders",
+    async () => {
+      assert.equal(await saveCustomerName(db, actor.userId, "علی"), false);
+      assert.equal(
+        await saveCustomerName(db, actor.userId, "علی <test>"),
+        false,
+      );
+      assert.equal(
+        await saveCustomerName(db, actor.userId, "  علی   رضایی‌نیا  "),
+        true,
+      );
+      const [profile] = await db
+        .select({ name: schema.users.name })
+        .from(schema.users)
+        .where(eq(schema.users.id, actor.userId));
+      assert.equal(profile.name, "علی رضایی‌نیا");
+      await db
+        .update(schema.orders)
+        .set({ isPaid: true })
+        .where(eq(schema.orders.userId, actor.userId));
+      assert.deepEqual(await customerOverview(db, actor.userId), {
+        total: 1,
+        pending: 1,
+        delivered: 0,
+      });
+      assert.deepEqual(await customerOverview(db, other.userId), {
+        total: 0,
+        pending: 0,
+        delivered: 0,
+      });
+      await db
+        .update(schema.orders)
+        .set({ isDelivered: true })
+        .where(eq(schema.orders.userId, actor.userId));
+      assert.deepEqual(await customerOverview(db, actor.userId), {
+        total: 1,
+        pending: 0,
+        delivered: 1,
+      });
+    },
+  );
+  await t.test(
+    "sessions omit tokens and cannot revoke self or another owner's session",
+    async () => {
+      const session = await actorFor(await login(first.user.phoneNumber));
+      const access = await customerAccess(db, actor.userId);
+      assert.equal(access.hasPassword, true);
+      assert.equal((await customerAccess(db, other.userId)).hasPassword, false);
+      assert.ok(
+        access.devices.every(
+          (item) => !("token" in item) && item.id !== other.sessionId,
+        ),
+      );
+      assert.equal(
+        await revokeDevice(db, actor.userId, actor.sessionId, other.sessionId),
+        false,
+      );
+      assert.equal(
+        await revokeDevice(db, actor.userId, actor.sessionId, actor.sessionId),
+        false,
+      );
+      assert.equal(
+        await revokeDevice(
+          db,
+          actor.userId,
+          actor.sessionId,
+          session.sessionId,
+        ),
+        true,
+      );
+      assert.equal(
+        await attempt(session, { ...phone, step: "start" }),
+        "invalid",
+      );
+    },
+  );
+  await t.test(
+    "password rotation rejects wrong password and invalidates previous sessions",
+    async () => {
+      const address = "replacement@example.test";
+      const signed = await auth.api.signInEmail({
+        body: { email: address, password },
+        returnHeaders: true,
+      });
+      const headers = new Headers({
+        cookie: signed.headers.get("set-cookie").split(";")[0],
+      });
+      const newPassword = randomBytes(16).toString("hex");
+      const change = (currentPassword) =>
+        auth.api.changePassword({
+          headers,
+          body: { newPassword, currentPassword, revokeOtherSessions: true },
+        });
+      await assert.rejects(change("wrong-password"));
+      await change(password);
+      assert.equal(await auth.api.getSession({ headers }), null);
+      const access = await customerAccess(db, actor.userId);
+      assert.equal(access.devices.length, 1);
+      assert.ok(
+        (await customerAccess(db, other.userId)).devices.some(
+          (d) => d.id === other.sessionId,
+        ),
+      );
+      assert.equal(
+        (
+          await auth.api.signInEmail({
+            body: { email: address, password: newPassword },
+          })
+        ).user.id,
+        actor.userId,
+      );
     },
   );
 });

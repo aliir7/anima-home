@@ -1,4 +1,8 @@
 import { contactEmail } from "@/lib/auth/contact";
+import { db } from "@/db";
+import { customerOverview } from "@/lib/services/customer-account";
+import SettingsForm from "./SettingsForm";
+import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { ChevronLeft, Mail, MapPin, Smartphone } from "lucide-react";
 import { redirect } from "next/navigation";
@@ -81,6 +85,7 @@ async function UserDetails() {
     redirect("/");
   }
 
+  const overview = await customerOverview(db, session.user.id);
   const address = user.address as ShippingAddress | null;
 
   return (
@@ -114,6 +119,29 @@ async function UserDetails() {
           تغییر عکس
         </Link>
       </div>
+
+      <Link href="/my-account/orders" className="bg-card hover:bg-accent grid grid-cols-3 gap-2 rounded-2xl border p-4 text-center">
+        {[
+          { title: "کل سفارش‌ها", count: overview.total },
+          { title: "پرداخت‌شده و در انتظار تحویل", count: overview.pending },
+          { title: "تحویل‌شده", count: overview.delivered },
+        ].map(({title,count}) => (
+          <div key={title}>
+            <strong className="block text-xl">{count.toLocaleString("fa-IR")}</strong>
+            <span className="text-muted-foreground text-xs">{title}</span>
+          </div>
+        ))}
+      </Link>
+
+      <details className="bg-card rounded-2xl border px-5 pb-3">
+        <summary className="cursor-pointer pt-4 pb-2 font-medium">ویرایش نام و نام خانوادگی</summary>
+        <SettingsForm action="name" label="ذخیره نام">
+          <label className="block text-sm">نام و نام خانوادگی
+            <Input name="name" autoComplete="name" required maxLength={100}
+              defaultValue={user.name === "NO_NAME" || user.name === user.phoneNumber ? "" : user.name ?? ""} />
+          </label>
+        </SettingsForm>
+      </details>
 
       {/* وضعیت اطلاعات حساب */}
       <div className="bg-card border-border divide-y divide-border rounded-2xl border px-4 md:px-6">
