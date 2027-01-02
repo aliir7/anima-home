@@ -1,3 +1,4 @@
+import * as support from "../lib/services/support.ts";
 import { customerInvoice, reorder } from "../lib/services/customer-orders.ts";
 // No application pool, transport, storage or payment provider is loaded.
 import { test } from "node:test";
@@ -83,6 +84,13 @@ test("customer commerce", async (t) => {
     { encoding: "utf8" },
   );
   await pg.exec(ddl);
+  // Rebuild only these empty fixture tables from the actual proposed SQL files.
+  await pg.exec(
+    "DROP TABLE ticket_messages, support_tickets, customer_notifications, customer_addresses",
+  );
+  for (const file of ["01-customer-addresses", "02-customer-support"]) {
+    await pg.exec(readFileSync("docs/database/" + file + ".sql", "utf8"));
+  }
   const db = drizzle(pg, { schema });
   const legacy = {
     city: "شهر نمونه",
@@ -293,6 +301,108 @@ test("customer commerce", async (t) => {
         (await customerInvoice(db, a.id, order.id)).items[0].name,
         line.name,
       );
+    },
+  );
+  const [admin] = await db.insert(users).values({ role: "admin" }).returning();
+  const make = {
+    action: "create",
+    submissionId: crypto.randomUUID(),
+    subject: "پرسش درباره سفارش",
+    body: "نمونه پیام",
+  };
+  const ticket = await support.writeTicket(db, a.id, make);
+  const inbox = (owner, staff = false, id) =>
+    support.ticketInbox(db, owner, staff, 1, id);
+  const reply = {
+    action: "reply",
+    id: ticket,
+    submissionId: crypto.randomUUID(),
+    body: "پاسخ نمونه",
+  };
+  await t.test(
+    "ticket creation validates, deduplicates and enforces the database role",
+    async () => {
+      assert.ok(ticket);
+      assert.equal(
+        await support.writeTicket(db, a.id, { ...make, subject: " " }),
+        undefined,
+      );
+      assert.equal(await support.writeTicket(db, a.id, make), ticket);
+      assert.equal((await inbox(a.id)).rows.length, 1);
+      assert.equal((await inbox(b.id)).rows.length, 0);
+      assert.equal(await inbox(b.id, true), undefined);
+      assert.equal(await inbox(b.id, false, ticket), undefined);
+      assert.equal(
+        await support.writeTicket(db, b.id, { ...reply, staff: true }),
+        undefined,
+      );
+      assert.equal(
+        await support.writeTicket(db, b.id, { action: "close", id: ticket }),
+        undefined,
+      );
+      assert.equal((await inbox(admin.id, true, ticket)).messages.length, 1);
+    },
+  );
+  await t.test(
+    "staff reply changes state and produces exactly one private notification",
+    async () => {
+      const placed = await support.notificationInbox(db, a.id, 1);
+      assert.equal(placed.rows.length, 1);
+      assert.equal(placed.rows[0].href, "/my-account/orders/order/" + order.id);
+      assert.equal(await support.writeTicket(db, admin.id, reply), ticket);
+      assert.equal(await support.writeTicket(db, admin.id, reply), ticket);
+      const thread = await inbox(a.id, false, ticket);
+      assert.equal(thread.ticket.status, "answered");
+      assert.deepEqual(
+        thread.messages.map((m) => m.staff),
+        [false, true],
+      );
+      const notifications = await support.notificationInbox(db, a.id, 1);
+      assert.equal(notifications.rows.length, 2);
+      const notice = notifications.rows.find((n) => n.href.endsWith(ticket));
+      assert.equal(await support.unreadCount(db, a.id), 2);
+      assert.equal(
+        (await support.notificationInbox(db, b.id, 1)).rows.length,
+        0,
+      );
+      assert.equal(await support.markRead(db, b.id, notice.id), false);
+      assert.equal(await support.markRead(db, a.id, notice.id), true);
+      assert.equal(await support.markRead(db, a.id, notice.id), false);
+      assert.equal(await support.unreadCount(db, a.id), 1);
+    },
+  );
+  await t.test(
+    "customer follow-up reopens queue, closed threads are immutable",
+    async () => {
+      await support.writeTicket(db, a.id, {
+        ...reply,
+        submissionId: crypto.randomUUID(),
+        staff: true,
+      });
+      const thread = await inbox(admin.id, true, ticket);
+      assert.equal(thread.messages.at(-1).staff, false);
+      assert.equal(thread.ticket.status, "open");
+      assert.equal(
+        await support.writeTicket(db, admin.id, {
+          action: "close",
+          id: ticket,
+        }),
+        ticket,
+      );
+      assert.equal(
+        await support.writeTicket(db, a.id, {
+          ...reply,
+          submissionId: crypto.randomUUID(),
+        }),
+        undefined,
+      );
+      assert.equal((await inbox(a.id, false, ticket)).ticket.status, "closed");
+      assert.equal(await support.unreadCount(db, a.id), 2);
+      await db
+        .update(users)
+        .set({ role: "user" })
+        .where(eq(users.id, admin.id));
+      assert.equal(await inbox(admin.id, true, ticket), undefined);
     },
   );
 });

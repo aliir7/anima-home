@@ -24,6 +24,7 @@ import {
   couponUsages,
   orderItems,
   orders,
+  notifications,
   products,
   users,
 } from "@/db/schema";
@@ -174,6 +175,12 @@ export async function createOrder(addressKey?:string): Promise<ActionResult<stri
           .set({ usedCount: appliedCoupon.usedCount + 1 })
           .where(eq(coupons.id, appliedCoupon.id));
       }
+
+      await tx.insert(notifications).values({
+        userId,
+        title: `سفارش ${refNumber} ثبت شد`,
+        href: `/my-account/orders/order/${newOrder.id}`,
+      });
 
       // 3. خالی کردن سبد خرید
       await tx

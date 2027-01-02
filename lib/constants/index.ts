@@ -18,6 +18,8 @@ import {
   Mail,
   Smartphone,
   ShieldCheck,
+  Bell,
+  MessagesSquare,
   Image as ImageIcon,
   MapPin,
   DraftingCompass,
@@ -97,6 +99,8 @@ export const menu = [
 // my-account sidebar — لیست کامل بخش‌های حساب کاربری، مشابه adminRoutes
 export const accountRoutes = [
   { label: "حساب کاربری", href: "/my-account", icon: User },
+  { label: "اعلان‌ها", href: "/my-account/notifications", icon: Bell },
+  { label: "تیکت‌های من", href: "/my-account/tickets", icon: MessagesSquare },
   { label: "ایمیل", href: "/my-account/email", icon: Mail },
   { label: "شماره موبایل", href: "/my-account/phone", icon: Smartphone },
   { label: "امنیت و نشست‌ها", href: "/my-account/security", icon: ShieldCheck },
@@ -251,6 +255,7 @@ export const adminRoutes = [
   { label: "یراق آلات", href: "/admin/tools", icon: Drill },
   { label: "محصولات", href: "/admin/products", icon: Boxes },
   { label: "سفارش‌ها", href: "/admin/orders", icon: Package },
+  { label: "تیکت‌ها", href: "/admin/tickets", icon: MessagesSquare },
   { label: "کاربران", href: "/admin/users", icon: Users },
   { label: "کدهای تخفیف", href: "/admin/coupons", icon: Ticket },
   { label: "دسته‌بندی‌ها", href: "/admin/categories", icon: Layers3 },
