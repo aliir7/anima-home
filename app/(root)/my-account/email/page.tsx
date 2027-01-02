@@ -1,6 +1,8 @@
+import { contactEmail } from "@/lib/auth/contact";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 
+import ContactForm from "@/components/shared/Account/ContactForm";
 import ChangeEmailForm from "@/components/shared/Account/ChangeEmailForm";
 import { getCurrentSession } from "@/lib/auth/authGuard";
 
@@ -17,16 +19,25 @@ async function EmailSettingsPage() {
     redirect("/");
   }
 
+  const email = contactEmail(session.user.email);
   return (
     <section className="space-y-6">
       <h2 className="text-primary text-xl font-semibold dark:text-neutral-100">
         مدیریت ایمیل
       </h2>
 
-      <ChangeEmailForm
-        currentEmail={session.user.email}
-        emailVerified={session.user.emailVerified}
-      />
+      {email ? (
+        <ChangeEmailForm
+          currentEmail={email}
+          emailVerified={session.user.emailVerified}
+        />
+      ) : (
+        <ContactForm
+          kind="email"
+          currentPhone={session.user.phoneNumber ?? null}
+          phoneVerified={!!session.user.phoneNumberVerified}
+        />
+      )}
     </section>
   );
 }

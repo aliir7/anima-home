@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/auth/contact";
 import AdminPageHeading from "@/components/shared/Admin/AdminPageHeading";
 import { Metadata } from "next";
 import {
@@ -85,7 +86,7 @@ export default async function AdminUsersPage({
                     className="w-56 text-right whitespace-nowrap"
                     dir="ltr"
                   >
-                    {user.email || "—"}
+                    {contactEmail(user.email) || "—"}
                   </TableCell>
 
                   <TableCell

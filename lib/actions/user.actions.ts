@@ -114,6 +114,7 @@ export async function getUserById() {
   }
 
   const user = await db.query.users.findFirst({
+    columns: { password: false },
     where: eq(users.id, session.user.id),
   });
 

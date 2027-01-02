@@ -30,8 +30,8 @@ export async function sendFastSms({
     const response = await sms.sendVerifyCode(mobile, templateId, parameters);
 
     return response;
-  } catch (error) {
-    console.error("SMS Sending Error:", error);
+  } catch {
+    // Provider errors may contain the recipient or OTP.
     return null;
   }
 }

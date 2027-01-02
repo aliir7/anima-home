@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/auth/contact";
 import Link from "next/link";
 import { ChevronLeft, Mail, MapPin, Smartphone } from "lucide-react";
 import { redirect } from "next/navigation";
@@ -120,8 +121,8 @@ async function UserDetails() {
         <AccountRow
           icon={Mail}
           label="ایمیل"
-          value={user.email ?? "ثبت نشده"}
-          badge={<VerifiedBadge verified={!!user.emailVerified} />}
+          value={contactEmail(user.email) ?? "ثبت نشده"}
+          badge={contactEmail(user.email) && <VerifiedBadge verified={!!user.emailVerified} />}
           href="/my-account/email"
           actionLabel="مدیریت"
         />

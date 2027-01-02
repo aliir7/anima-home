@@ -1,5 +1,6 @@
 "use server";
 
+import { contactEmail } from "@/lib/auth/contact";
 import { db } from "@/db";
 import {
   coupons,
@@ -167,11 +168,11 @@ export async function searchAdminAction(
       // ------------------------------------------------------------
       ...userResults.map((user) => ({
         id: user.id,
-        title: user.name || user.email || user.phoneNumber || "کاربر",
-        description: user.email || user.phoneNumber || undefined,
+        title: user.name || contactEmail(user.email) || user.phoneNumber || "کاربر",
+        description: contactEmail(user.email) || user.phoneNumber || undefined,
         type: "user" as const,
         href: `/admin/users?query=${encodeURIComponent(
-          user.email || user.phoneNumber || user.name || "",
+          contactEmail(user.email) || user.phoneNumber || user.name || "",
         )}`,
       })),
 

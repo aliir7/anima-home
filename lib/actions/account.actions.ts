@@ -15,9 +15,8 @@ import {
   deleteStorageFiles,
   resolveStorageKey,
 } from "../services/storage.service";
-import { mobileSchema, otpSchema } from "../validations/smsValidations";
+import { contactEmail } from "../auth/contact";
 import { changeEmailSchema } from "../validations/usersValidations";
-import { getAuthErrorCode } from "../utils/authError";
 
 // ------------------------------------------------------------------
 // نکته‌ی مهم امنیتی: چک احراز هویت در لایوت my-account فقط جلوی نمایش
@@ -53,7 +52,11 @@ export async function changeEmailAction(
       };
     }
 
-    if (validated.data.newEmail === session.user.email) {
+    if (!contactEmail(session.user.email) || !session.user.emailVerified || !contactEmail(validated.data.newEmail)) {
+      return { success: false, error: { type: "custom", message: "ابتدا ایمیل معتبر خود را تأیید کنید." } };
+    }
+
+    if (contactEmail(validated.data.newEmail) === contactEmail(session.user.email)) {
       return {
         success: false,
         error: { type: "custom", message: "این آدرس همان ایمیل فعلی شماست" },
@@ -118,7 +121,7 @@ export async function resendEmailVerificationAction(): Promise<
     const session = await getLoggedInSession();
     if (!session) return NOT_LOGGED_IN_ERROR;
 
-    if (!session.user.email) {
+    if (!contactEmail(session.user.email)) {
       return {
         success: false,
         error: { type: "custom", message: "ایمیلی برای این حساب ثبت نشده است" },
@@ -158,144 +161,6 @@ export async function resendEmailVerificationAction(): Promise<
     return {
       success: false,
       error: { type: "custom", message: "ارسال ایمیل تایید انجام نشد." },
-    };
-  }
-}
-
-// ================================================================
-// تغییر شماره موبایل — مرحله ۱: ارسال کد به شماره‌ی جدید
-// ================================================================
-export async function sendChangePhoneOtpAction(
-  newPhone: string,
-): Promise<ActionResult<string>> {
-  try {
-    const session = await getLoggedInSession();
-    if (!session) return NOT_LOGGED_IN_ERROR;
-
-    const parsed = mobileSchema.safeParse({ mobile: newPhone });
-    if (!parsed.success) {
-      return {
-        success: false,
-        error: { type: "zod", issues: parsed.error.issues },
-      };
-    }
-    const { mobile: phoneNumber } = parsed.data;
-
-    if (phoneNumber === session.user.phoneNumber) {
-      return {
-        success: false,
-        error: { type: "custom", message: "این شماره همان شماره فعلی شماست" },
-      };
-    }
-
-    const rateLimit = await checkRateLimit(
-      "change-phone-otp",
-      { windowMs: 10 * 60 * 1000, max: 3 },
-      session.user.id,
-    );
-    if (!rateLimit.allowed) {
-      return {
-        success: false,
-        error: {
-          type: "custom",
-          message: rateLimitMessage(rateLimit.retryAfterSeconds),
-        },
-      };
-    }
-
-    await auth.api.sendPhoneNumberOTP({
-      body: { phoneNumber },
-    });
-
-    return { success: true, data: "کد تایید برای شماره جدید ارسال شد." };
-  } catch (error) {
-    console.error("sendChangePhoneOtpAction error:", error);
-    return {
-      success: false,
-      error: { type: "custom", message: "ارسال کد تایید انجام نشد." },
-    };
-  }
-}
-
-// ================================================================
-// تغییر شماره موبایل — مرحله ۲: تایید کد و اعمال تغییر
-// ================================================================
-
-// پیام فارسی مناسب برای هر کد خطای شناخته‌شده‌ی پلاگین phoneNumber
-const PHONE_VERIFY_ERROR_MESSAGES: Record<string, string> = {
-  PHONE_NUMBER_EXIST: "این شماره موبایل قبلاً برای حساب دیگری ثبت شده است.",
-  INVALID_OTP: "کد وارد شده اشتباه است.",
-  OTP_EXPIRED: "کد تایید منقضی شده است؛ دوباره درخواست کد دهید.",
-  OTP_NOT_FOUND: "کد تایید یافت نشد؛ دوباره درخواست کد دهید.",
-  TOO_MANY_ATTEMPTS:
-    "تعداد تلاش‌های مجاز به پایان رسید؛ دوباره درخواست کد دهید.",
-};
-
-export async function verifyChangePhoneOtpAction(data: {
-  newPhone: string;
-  code: string;
-}): Promise<ActionResult<string>> {
-  try {
-    const session = await getLoggedInSession();
-    if (!session) return NOT_LOGGED_IN_ERROR;
-
-    const parsed = otpSchema.safeParse({
-      mobile: data.newPhone,
-      code: data.code,
-    });
-    if (!parsed.success) {
-      return {
-        success: false,
-        error: { type: "zod", issues: parsed.error.issues },
-      };
-    }
-    const { mobile: phoneNumber, code } = parsed.data;
-
-    const rateLimit = await checkRateLimit(
-      "verify-change-phone-otp",
-      { windowMs: 5 * 60 * 1000, max: 5 },
-      session.user.id,
-    );
-    if (!rateLimit.allowed) {
-      return {
-        success: false,
-        error: {
-          type: "custom",
-          message: rateLimitMessage(rateLimit.retryAfterSeconds),
-        },
-      };
-    }
-
-    await auth.api.verifyPhoneNumber({
-      body: {
-        phoneNumber,
-        code,
-        updatePhoneNumber: true,
-      },
-      headers: await headers(),
-    });
-
-    revalidatePath("/my-account/phone");
-    revalidatePath("/my-account");
-
-    return { success: true, data: "شماره موبایل شما با موفقیت تغییر و تایید شد." };
-  } catch (error) {
-    console.error("verifyChangePhoneOtpAction error:", error);
-
-    if (isAPIError(error)) {
-      const code = getAuthErrorCode(error);
-      const message =
-        (code && PHONE_VERIFY_ERROR_MESSAGES[code]) ||
-        "کد وارد شده اشتباه یا منقضی شده است.";
-
-      return {
-        success: false,
-        error: { type: "custom", message },
-      };
-    }
-    return {
-      success: false,
-      error: { type: "custom", message: "تایید شماره موبایل انجام نشد." },
     };
   }
 }

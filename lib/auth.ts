@@ -10,8 +10,9 @@ import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { SERVER_URL } from "@/lib/constants";
 import { sendMailAction } from "./actions/mail.actions";
-import { NEXT_PUBLIC_OTP_TEMPLATE_ID } from "./constants";
-import { sendFastSms } from "./sms";
+import { sendContactSms } from "./services/contact-sms";
+import { guardContact } from "./auth/contact-guard";
+import { tempEmail, contactEmail } from "./auth/contact";
 import { adoptGuestCart } from "./services/cart.service";
 
 const trustedOrigins =
@@ -22,6 +23,9 @@ const trustedOrigins =
 export const auth = betterAuth({
   baseURL: isProduction ? process.env.BETTER_AUTH_URL : "http://localhost:3000",
   trustedOrigins: trustedOrigins,
+  // users.id is uuid, while sessions and accounts use text without defaults.
+  advanced: { database: { generateId: () => crypto.randomUUID() } },
+  hooks: { before: guardContact },
   database: drizzleAdapter(db, {
     provider: "pg",
 
@@ -136,6 +140,7 @@ export const auth = betterAuth({
     },
 
     sendResetPassword: async ({ user, token }) => {
+      if (!contactEmail(user.email)) return;
       const resetLink = `${SERVER_URL}/reset-password/${token}`;
       const subject = "بازیابی رمز عبور";
       const html = `<p>درخواست بازیابی رمز عبور ثبت شده است.</p><p>برای بازیابی رمز عبور روی لینک زیر کلیک کنید:</p><a href="${resetLink}">${resetLink}</a><p>این لینک فقط تا ۳۰ دقیقه اعتبار دارد.</p><br /><p>اگر این درخواست از طرف شما نبوده، این پیام را نادیده بگیرید.</p>`;
@@ -151,6 +156,7 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
 
     sendVerificationEmail: async ({ user, url }) => {
+      if (!contactEmail(user.email)) return;
       const subject = "تأیید ایمیل شما در انیما هوم";
       const html = `
         <div style="direction: rtl; font-family: sans-serif;">
@@ -195,29 +201,9 @@ export const auth = betterAuth({
       expiresIn: 120,
       allowedAttempts: 5,
 
-      sendOTP: async ({ phoneNumber, code }) => {
-        const currentTime = new Date().toLocaleTimeString("fa-IR", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-
-        const result = await sendFastSms({
-          mobile: phoneNumber,
-          templateId: Number(NEXT_PUBLIC_OTP_TEMPLATE_ID),
-          parameters: [
-            { name: "VERIFICATIONCODE", value: code },
-            { name: "TIME", value: currentTime },
-          ],
-        });
-
-        if (!result) {
-          throw new Error("Failed to send OTP SMS");
-        }
-      },
-
-      signUpOnVerification: {
-        getTempEmail: (phoneNumber) => `${phoneNumber}@phone.anima-home.ir`,
-      },
+      phoneNumberValidator: (phone) => /^09\d{9}$/.test(phone),
+      sendOTP: ({ phoneNumber, code }) => sendContactSms(phoneNumber, code),
+      signUpOnVerification: { getTempEmail: tempEmail },
     }),
 
     nextCookies(),

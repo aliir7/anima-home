@@ -1,5 +1,6 @@
 "use client";
 
+import { contactEmail } from "@/lib/auth/contact";
 import { ChevronUp, House, LogOut, UserRound } from "lucide-react";
 import { useRef } from "react";
 import Link from "next/link";
@@ -72,7 +73,7 @@ export function NavUser({ user }: NavUserProps) {
               <UserAvatar user={user} className="size-11 rounded-xl" />
               <div className="min-w-0 flex-1 space-y-1 text-start">
                 <p className="text-foreground truncate text-sm font-semibold">{user.name || "مدیر سایت"}</p>
-                <p dir="ltr" className="text-muted-foreground break-all text-end text-xs leading-5">{user.email}</p>
+                <p dir="ltr" className="text-muted-foreground break-all text-end text-xs leading-5">{contactEmail(user.email)}</p>
                 <p className="text-ring text-xs font-medium">پنل مدیریت</p>
               </div>
             </DropdownMenuLabel>

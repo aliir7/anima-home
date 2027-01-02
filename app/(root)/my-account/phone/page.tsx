@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import ChangePhoneForm from "@/components/shared/Account/ChangePhoneForm";
+import ContactForm from "@/components/shared/Account/ContactForm";
 import { getCurrentSession } from "@/lib/auth/authGuard";
 
 export const metadata: Metadata = {
@@ -23,7 +23,8 @@ async function PhoneSettingsPage() {
         مدیریت شماره موبایل
       </h2>
 
-      <ChangePhoneForm
+      <ContactForm
+        kind="phone"
         currentPhone={session.user.phoneNumber ?? null}
         phoneVerified={!!session.user.phoneNumberVerified}
       />

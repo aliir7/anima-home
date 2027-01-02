@@ -1,5 +1,6 @@
 "use client";
 
+import { contactEmail } from "@/lib/auth/contact";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, UserRound } from "lucide-react";
@@ -38,12 +39,12 @@ function SidebarMenu({ user }: SidebarMenuProps) {
           <p className="truncate text-sm font-medium text-foreground">
             {user.name || "کاربر"}
           </p>
-          {user.email && (
+          {contactEmail(user.email) && (
             <p
               dir="ltr"
               className="text-muted-foreground truncate text-left text-xs"
             >
-              {user.email}
+              {contactEmail(user.email)}
             </p>
           )}
         </div>

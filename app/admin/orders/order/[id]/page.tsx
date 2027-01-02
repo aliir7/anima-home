@@ -1,3 +1,4 @@
+import { contactEmail } from "@/lib/auth/contact";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -101,7 +102,7 @@ export default async function AdminDetailsOrder({
                 <div className="flex items-start gap-2">
                   <Mail className="text-muted-foreground mt-1 h-4 w-4 shrink-0" />
                   <span dir="ltr" className="w-full text-right">
-                    {order.user.email}
+                    {contactEmail(order.user.email) ?? "—"}
                   </span>
                 </div>
               )}
